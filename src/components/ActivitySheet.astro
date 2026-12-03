@@ -1,7 +1,7 @@
 ---
 // The yellow sheet: what the person has been doing, as dated lines, newest
 // first. A line is set like the head of a work, light figures and a heavy
-// title, and its certificate, if it has one, hangs beside it.
+// title, and its picture, if it has one, hangs beside it.
 import PlateSeries from "./PlateSeries.astro";
 import { activity } from "../data/activity";
 ---
@@ -9,7 +9,7 @@ import { activity } from "../data/activity";
 <section class="sheet" data-sheet data-tone="yellow" aria-label="Activity">
   <ol class="activity">
     {
-      activity.map(({ date, ongoing, title, detail, certificate }) => (
+      activity.map(({ date, ongoing, title, detail, plate }) => (
         <li>
           <div class="activity__line">
             <time class="activity__date" datetime={date.replace(".", "-")}>
@@ -37,13 +37,7 @@ import { activity } from "../data/activity";
               </p>
             </div>
           </div>
-          {certificate && (
-            <PlateSeries
-              series={{ kind: "documents", plates: [{ image: certificate, label: "Certificate" }] }}
-              work={title}
-              size="small"
-            />
-          )}
+          {plate && <PlateSeries series={{ kind: "documents", plates: [plate] }} work={title} size="small" />}
         </li>
       ))
     }
@@ -51,7 +45,7 @@ import { activity } from "../data/activity";
 </section>
 
 <style>
-  /* Every line is as tall as a certificate, so the dates fall at even steps. */
+  /* Every line is as tall as a picture, so the dates fall at even steps. */
   .activity {
     display: grid;
     grid-auto-rows: 1fr;
@@ -59,7 +53,7 @@ import { activity } from "../data/activity";
     --document-height: clamp(6rem, 8.4vw, 7.5rem);
   }
 
-  /* The line takes the wide column and its certificate the narrow one. */
+  /* The line takes the wide column and its picture the narrow one. */
   .activity li {
     display: grid;
     grid-template-columns: var(--columns);
