@@ -1,11 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import DottedName from "../components/DottedName.astro";
 import { site } from "../data/site";
 ---
 
 <BaseLayout title={`Page not found | ${site.brand}`} description="Page not found">
   <section class="head">
-    <h1 class="display">Page not found</h1>
+    <DottedName text="Page not found" />
     <div class="head__text">
       <p>
         Nothing hangs at this address. It may have moved, or the link may be wrong.

@@ -2,6 +2,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import DottedName from "../components/DottedName.astro";
 import PlateSeries from "../components/PlateSeries.astro";
 import { research, venueLine } from "../data/research";
 import { site } from "../data/site";
@@ -28,7 +29,7 @@ const works = research.map((item) => ({ item, series: seriesFor(item.slug) }));
   contact={false}
 >
   <section class="head">
-    <h1 class="display">Research</h1>
+    <DottedName text="Research" />
     <div class="head__text">
       <p>
         {
