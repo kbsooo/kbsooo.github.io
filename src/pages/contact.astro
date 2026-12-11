@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactSheet from "../components/ContactSheet.astro";
+import DottedName from "../components/DottedName.astro";
 import { site } from "../data/site";
 ---
 
@@ -10,7 +11,7 @@ import { site } from "../data/site";
   contact={false}
 >
   <section class="head">
-    <h1 class="display">Contact</h1>
+    <DottedName text="Contact" />
   </section>
 
   <ContactSheet />
