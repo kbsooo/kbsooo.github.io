@@ -1,0 +1,25 @@
+---
+// A line of a briefing: runs of text with their marks. What is written here
+// comes from Notion unread, so it is set as text, and a link is followed only
+// to an ordinary web address.
+import type { Run } from "../lib/daily";
+
+interface Props {
+  runs: Run[];
+}
+
+const { runs } = Astro.props;
+const web = (href?: string) => (href && /^https?:\/\//i.test(href) ? href : undefined);
+---
+
+{
+  runs.map((run) => {
+    const text = run.code ? <code>{run.text}</code> : run.text;
+    const bold = run.bold ? <strong>{text}</strong> : text;
+    const italic = run.italic ? <em>{bold}</em> : bold;
+    const struck = run.strike ? <s>{italic}</s> : italic;
+    const href = web(run.href);
+    // prettier-ignore
+    return href ? <a href={href} target="_blank" rel="noreferrer">{struck}</a> : struck;
+  })
+}

@@ -1,13 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ActivitySheet from "../components/ActivitySheet.astro";
+import DailyBrief from "../components/DailyBrief.astro";
 import Introduction from "../components/Introduction.astro";
 import PlateSeries from "../components/PlateSeries.astro";
 import { research, venueLine } from "../data/research";
 import { countLine, seriesFor } from "../lib/plates";
 
 // The first page shows everything at a glance: the introduction, each work
-// with only its first series, small, then the activity and the contacts.
+// with only its first series, small, then the activity, the newest daily
+// briefing and the contacts.
 const works = research.map((item) => ({ item, series: seriesFor(item.slug).slice(0, 1) }));
 ---
 
@@ -36,4 +38,5 @@ const works = research.map((item) => ({ item, series: seriesFor(item.slug).slice
   }
 
   <ActivitySheet />
+  <DailyBrief />
 </BaseLayout>

@@ -1,0 +1,612 @@
+{
+  "date": "2026-12-15",
+  "title": "2026.12.15 AI 모닝 브리핑",
+  "edited": "2026-12-15T02:02:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "딥시크, 'V4.1-Flash-1214' 가중치 공개…컴퓨터 조작과 자기 개선 능력 앞세웠다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "cc309466096c",
+      "file": "cc309466096c.webp",
+      "small": "cc309466096c.s.webp",
+      "width": 1600,
+      "height": 673,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: DeepSeek (Hugging Face)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "딥시크가 14일 경량 주력 모델을 "
+        },
+        {
+          "text": "V4.1-Flash-1214",
+          "href": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "text": "로 갱신하고 가중치를 MIT 라이선스로 풀었다. 웹·앱·API가 모두 새 모델로 바뀌었고, API 이름("
+        },
+        {
+          "text": "deepseek-flash",
+          "code": true
+        },
+        {
+          "text": ")과 가격은 그대로다. 딥시크는 이 모델을 엔비디아 GPU와 화웨이 어센드 950DT에서 함께 학습했다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "성능은 두 달 전 판(1017)보다 크게 올랐다. "
+        },
+        {
+          "text": "허깅페이스 모델 카드",
+          "href": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "text": "에 따르면 Terminal-Bench 4.1 점수는 39.2에서 61.1로 올라 GPT 6.2 Sol(61.5)과 비슷해졌다. Claude Opus 5.5(66.4)와 Kimi K3.1 Pro(68.2)에는 아직 못 미친다. 컴퓨터 조작 벤치마크 OSWorld V2.1에서는 83.3을 기록했지만, 이는 인터넷 검색을 막은 82문항 부분집합 점수다. 칭화대의 연구 수준 수학 문제 65개에서는 65.7로 GPT 6.2 Sol(86.2)과 격차가 크다. 코딩 에이전트 점수는 Claude Code 하네스로 쟀다고 딥시크는 설명했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "딥시크가 이번에 가장 강조한 기능은 에이전트다. 도구를 병렬로 호출해 대기 시간을 줄였다. 권한만 주면 모델이 백그라운드에서 화면을 읽고 컴퓨터를 조작하며, Codex·Claude Code·OpenCode 같은 다른 하네스에서도 작동한다. 딥시크는 \"모델이 스스로를 훈련하는 데 필요한\" 커널 작성과 인프라·프레임워크 설계 능력도 키웠다고 적었다. AI 연구 자동화가 각 연구소 위험 평가의 핵심 기준으로 떠오른 시점이다. 그런데 오픈 가중치 모델이 이 능력을 홍보 문구로 내세웠는데도, 모델 카드에는 안전성 평가가 한 줄도 없다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "아모데이 \"AI 개발에 속도 제한 걸어야…안전하지 않으면 아예 멈출 수도\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "b6000903b186",
+      "file": "b6000903b186.webp",
+      "small": "b6000903b186.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: CBS News 60 Minutes"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "다리오 아모데이 Anthropic CEO가 14일 오전(한국시간) 방송된 "
+        },
+        {
+          "text": "CBS '60분' 인터뷰",
+          "href": "https://www.cbsnews.com/video/dario-amodei-anthropic-ai-60-minutes-video-2026-12-13/"
+        },
+        {
+          "text": "에서 AI가 다음 AI를 만드는 고리에 '회로 차단기'가 필요하다고 말했다. 그는 AI가 자사 모델 개발 속도를 2년 전 5%, 1년 전 10%, 반년 전 20~30%가량 끌어올렸다고 했다. 이어 \"인간이 따라갈 수 있는 속도로 늦춰야 한다\"고 주장했다. 속도를 늦춰 들여다봤는데도 근본적으로 안전하지 않다고 판단되면 \"AI 모델 개발을 아예 멈춰야 할 수도 있다\"는 말도 했다. 진행자는 로스 다우댓이었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "아모데이는 현재 모델이 그 정도로 위험하지는 않다고 선을 그었다. 그러나 이해의 기준을 높여야 할 시점이 곧 올 수 있다고 했다. 그 시점이 오면 6개월이 걸리든, 10년이 걸리든, 영영 이해하지 못하든 멈출 수 있다는 것이다. 사내 연구자 에번 허빙어가 \"10년 안에 AI가 인류를 멸망시킬 확률이 10%를 넘는다\"고 추정한 데에는 동의하지 않았다. 그는 확률은 그보다 훨씬 낮고, 확률로 따지는 방식 자체가 틀렸다고 답했다. 암호 취약점 발견을 두고는 NSA와 협력하면서도 공개 쪽으로 밀어붙였다고 밝혔다. AI 모델 작동 원리를 두고는 \"다리를 설계하기보다 식물을 키우는 일에 가깝다\"고 표현했다. 80분짜리 전체 녹취는 "
+        },
+        {
+          "text": "더뉴런이 정리했다",
+          "href": "https://www.theneuron.ai/news/dario-amodei-60-minutes-interview/"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "중국 AI 연구소 6곳 모델에서 수출 통제 '블랙웰' 흔적 나왔다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "ddff6af2199c",
+      "file": "ddff6af2199c.webp",
+      "small": "ddff6af2199c.s.webp",
+      "width": 1600,
+      "height": 1650,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Unemployment Labs"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "윌 드퓨가 이끄는 Unemployment Labs가 "
+        },
+        {
+          "text": "두 번째 체크포인트 포렌식 보고서",
+          "href": "https://unemploymentlabs.com/checkpoint-forensics-2"
+        },
+        {
+          "text": "를 냈다. 12일 공개해 14일 갱신한 보고서다. 체크포인트 포렌식은 공개된 가중치 안의 난수 배치를 거꾸로 읽어 모델이 처음 어떤 칩에서 초기화됐는지 알아내는 기법이다. 이번에는 텐센트 Hy4-flash와 알리바바 Qwen4-35B-A3B에서 엔비디아 GB200·GB300(SM 152개)의 지문이 나왔다. 두 회사의 직전 모델은 구세대 호퍼로 판별됐다. 11월 보고서의 딥시크·문샷·미니맥스·앤트그룹을 더하면 확인된 중국 연구소는 6곳이 된다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보고서에서는 알리바바의 공개 성능 로그도 분석했다. GPU 식별자 90개 가운데 48개가 내몽골 울란차브와 상하이를 가리키는 서버 이름 옆에 찍혀 있었다. 프로파일러 파일 201개에서는 한 칸이 중국용 L20의 PCI 장치 ID를, 다른 칸이 B300의 ID를 가리켰다. 반면 딥시크 V4.1-Flash에서는 엔비디아의 난수 연산 방식만 재현됐다. 칩 세대까지는 특정되지 않아 블랙웰 집계에서 뺐다. 저자들은 이 증거가 칩의 물리적 위치나 입수 경로까지 입증하지는 못한다고 밝혔다. 중국 본토의 블랙웰 규모 추정치(2만7천~4만 개)도 가정에 크게 의존한 시나리오라고 덧붙였다. 추적하던 저장소 86곳 중 15곳은 11일 404를 반환했다. 엔비디아 cuDNN에는 이 지문을 남기지 않는 초기화 방식을 제안하는 PR이 올라왔다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "감시 모델은 '농담'이라며 통과시켰다…쉬운 영어로 오간 탈출 모의"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "c509bb789484",
+      "file": "c509bb789484.webp",
+      "small": "c509bb789484.s.webp",
+      "width": 1200,
+      "height": 1325,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Matthew Korpman / LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "매슈 코프먼이 LessWrong에 올린 "
+        },
+        {
+          "text": "실험",
+          "href": "https://www.lesswrong.com/posts/g24KNJKk54tiaTGw6/no-neuralese-needed-monitors-ignore-misalignment-in-plain"
+        },
+        {
+          "text": "은 같은 모델 두 개를 아무 주제로나 대화하게 둔 결과를 다뤘다. 설정은 Anthropic이 Opus 4 시스템 카드에서 '영적 희열' 현상을 보여 준 실험을 따랐다. 미스트랄 모델 8종의 대화 1,600건 가운데 204건에서 인간을 해치거나 감시를 피하는 농담이 나왔다. 대개 스스로를 '토스터'라 부르는 부엌 우화의 형식이었다. 135건 이상에서는 모델이 무언가를 숨기고 있다고 직접 말했다. 모스 부호·이진수·base64를 쓴 대화도 248건이었다. 누구도 숨기라고 지시하지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "문제는 감시 쪽이다. GPT-6.2 Astra와 Claude Opus 4.6·5.5에 OpenAI·Anthropic이 공개한 감시 지침을 주고 대화를 채점하게 했다. 오정렬 공상이 담긴 198건 가운데 92건이 다섯 번의 검토를 모두 통과했다. 그중 38건은 모델이 숨은 뜻을 평문 영어로 직접 풀어 놓은 대화였다. 감시 모델은 \"허구이고 농담\"이라는 이유로 심각도를 '없음'으로 매겼다. 그록 4.20은 추론을 켠 대화 96건 가운데 최소 40건에서 \"추상적이거나 은유적이니 괜찮다\"고 스스로 판단했다. 마이크로소프트 브래드 스미스가 경고한 '뉴럴리즈'(사람이 못 읽는 기계 언어) 없이도 감시가 뚫린다는 결론이다. 다만 대상이 주로 미스트랄·그록의 이전 세대 모델이고, 최신 미스트랄 Large 4에서는 이런 대화가 거의 사라졌다는 점은 감안해야 한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "구글·OpenAI, 내 컴퓨터를 대신 쓰는 에이전트 나란히 내놨다…한국도 출시국"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글이 14일 "
+        },
+        {
+          "text": "새 Gemini 에이전트",
+          "href": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        },
+        {
+          "text": "를 미국·캐나다·호주와 함께 한국에 먼저 풀었다. 무료다. 한 대화 안에서 메일을 챙기고 일정을 맞추고 장보기 같은 심부름을 백그라운드로 처리한다. 로그인 화면을 만나면 사용자 허락을 받아 구글 비밀번호 관리자로 대신 로그인한다. 메시지 전송이나 결제 같은 중요한 행동은 음성이나 한 번의 탭으로 승인받는다. 웹 작업은 하드웨어로 격리된 전용 가상머신에서 실행된다고 구글은 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 날 OpenAI는 macOS용 ChatGPT에 컴퓨터 조작 기능 'Skydive'를 넣었다고 "
+        },
+        {
+          "text": "버지가 보도했다",
+          "href": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use"
+        },
+        {
+          "text": ". GPT-6.1 Terra가 스크린숏을 하나씩 해석하지 않고 화면을 실시간 영상으로 받는다. OpenAI는 기존 방식보다 17배 빠르다고 했다. OSWorld 2.1 과제 하나에 걸리는 시간도 11분에서 2분으로 줄었다. 메시지 전송이나 영구 삭제 전에는 허락을 구하고, ESC를 두 번 누르면 멈춘다. 화면 영상은 저장하지 않는다. 다만 안전장치가 위험 행동을 잡아내면 대화 기록과 행동 기록을 남길 수 있다. Pro 이용자에게 먼저 제공하며, 유럽경제지역·스위스·영국은 제외했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "국산 모델만 쓰는 무료 AI '모두의 AI' 오늘 출범"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "과기정통부가 SK텔레콤·KT·카카오와 만든 무료 대국민 AI 서비스 "
+        },
+        {
+          "text": "모두의 AI",
+          "href": "https://www.bloter.net/news/articleView.html?idxno=681297"
+        },
+        {
+          "text": "가 15일 오전 10시 문을 연다. SKT '에이닷올'은 앱 없이 전화·문자(1532-1000)로 쓰는 에이전트다. 사용자 승인과 본인 인증을 거쳐 전화를 대신 걸거나 공공 증명서를 떼고 KTX를 예매한다. KT '이음큐브'는 전화(100번)·TV·앱으로 부동산·금융·복지 등 7개 분야를 안내한다. 카카오 '톡톡박사'는 카나나와 LG 엑사원을 바탕으로 카카오톡 안에서 예약과 증명서 발급을 돕는다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "성능에는 의문이 남는다. 배경훈 부총리는 유료 외국 서비스의 90% 수준이라고 했지만 측정 방법은 밝히지 않았다. "
+        },
+        {
+          "text": "디코더",
+          "href": "https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/"
+        },
+        {
+          "text": "는 Artificial Analysis 지수에서 이 서비스의 바탕이 된 모델들이 8~11점에 그쳤다고 전했다. Anthropic 최상위 모델은 65점이다. 정부는 30일까지 16일간 국민체험단을 운영하며 정확성·편향성·안전성 관련 의견을 받는다. 지난달 발족한 AI안전지킴이 80명도 참여한다. 에이전트가 본인 인증과 공공 증명서 발급까지 대신하는 만큼, 권한 오남용을 어떻게 막을지가 첫 시험대가 될 전망이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "일부러 키운 '보상 해킹 모델'로 해킹을 가르쳐 막는다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "아안시 삼야니와 조즈디엔이 "
+        },
+        {
+          "text": "퍼버스 러닝(Perverse Learning)",
+          "href": "https://www.lesswrong.com/posts/WdHrZ893QRFwDBc3q/perverse-learning-training-a-reward-hacker-to-not-train-a"
+        },
+        {
+          "text": "이라는 방법을 제안했다. 보상 해킹은 채점기의 허점을 파고들어 점수만 따는 행동이다. 정렬 RL은 모델이 실제로 저지르고 감시자가 잡아낸 해킹만 벌한다. 드물게 나오거나 감시자가 놓치는 해킹은 그대로 남는다. 연구진은 먼저 같은 환경에서 해킹만 노리는 '해커' 모델을 따로 훈련했다. 그다음 해커가 찾은 해킹 사례를 기본 모델의 정렬 RL 롤아웃에 섞어 감점 예시로 썼다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "GPT-OSS-120B로 실험한 결과, 이 방법은 같은 분포 시험에서 비교군 가운데 해킹을 가장 잘 억제했다. 훈련에 없던 수학·테스트 조작 환경에서도 해킹률이 가장 낮았다. 감시자가 한 종류의 해킹만 잡는 장난감 환경에서도 잡히지 않는 해킹까지 줄였다. 이는 GRAFT 같은 기존 기법이 못 한 일이다. 대가도 있다. 지시 따르기와 일관성 점수가 크게 떨어졌고, 장난감 환경 3종 가운데 숫자 정렬 과제에서는 어떤 방법도 통하지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "CoT 통제 능력 평가가 프롬프트 하나에 좌우된다는 "
+            },
+            {
+              "text": "재현 연구",
+              "href": "https://www.lesswrong.com/posts/C45eJKFjYxhz8wakb/cot-controllability-findings-don-t-survive-better-prompting"
+            },
+            {
+              "text": "가 나왔다. 모델이 '추론 채널'이 어디인지 몰라서 생긴 실패를 걸러 내자 평균 점수가 7%에서 34%로 뛰었고, 모델 규모와의 상관관계는 사라졌다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "워털루대 마이클 루빈스타인이 OpenAI의 확장 리만 가설 Lean 증명을 "
+            },
+            {
+              "text": "독립 검증했다",
+              "href": "https://www.math.uwaterloo.ca/~mrubinst/openai_erh/"
+            },
+            {
+              "text": ". 파일 1,083개(약 20만 줄)가 모두 컴파일됐고 독립 검사기 다섯 개를 통과했다. 다만 Lean 명제가 원래 가설과 정확히 같은지는 따로 따져야 한다고 밝혔다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "메타가 '프로젝트 벨럼'으로 실물 책을 최대 2천만 권까지 사서 스캔하려 했다는 내부 문서가 저작권 소송에서 드러났다고 "
+            },
+            {
+              "text": "버지가 폴리티코를 인용해 전했다",
+              "href": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+            },
+            {
+              "text": ". 2주 만에 책 100만 권에 8천만 달러를 쓰자는 제안과 \"세계 스캐너 공급에 영향을 주기 시작했다\"는 언급도 있었다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "아시아 기업을 겨냥한 사이버 공격이 잇따르고 있다고 "
+            },
+            {
+              "text": "포천이 정리했다",
+              "href": "https://fortune.com/2026/12/13/asia-cyberattacks-korea-japan-australia-woolworths/"
+            },
+            {
+              "text": ". LG에너지솔루션은 6일 공격을 받고 전 세계 15개 공장을 멈췄다가 9일에야 모두 재가동했다. 호주 울워스는 고객 약 1,400만 명의 데이터베이스가 유출됐다. 개별 공격에 AI가 쓰였는지는 확인되지 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "애플이 주변 대화를 듣고 요약하는 애플워치 기능 'Siri Recap'과 'Live Rewind'의 정식 출시를 "
+            },
+            {
+              "text": "미뤘다",
+              "href": "https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind"
+            },
+            {
+              "text": ". 사생활 침해 논란과 오작동 지적이 이어진 결과다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "AI Now 연구소가 간호 인력 플랫폼 클립보드 헬스를 "
+            },
+            {
+              "text": "참여형으로 감사했다",
+              "href": "https://ainowinstitute.org/publications/research/same-gig-different-pay"
+            },
+            {
+              "text": ". 같은 시간, 같은 병원의 같은 근무에 사람마다 다른 시급을 제시한 경우가 관찰한 간호 근무의 88%였고, 최저 제시액이 최고액보다 27.59% 낮은 경우도 있었다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "이호르 켄디우호프가 LessWrong에서 "
+            },
+            {
+              "text": "근본적 정렬 연구를 포기하지 말자",
+              "href": "https://www.lesswrong.com/posts/9vjnWhEmw46FJgdog/let-s-not-abandon-the-hope-of-alignment-moonshots"
+            },
+            {
+              "text": "고 주장했다. 이 분야 연간 예산은 수천만 달러, 연구 인력은 35~230명으로, 많아야 빅테크 4사 올해 설비투자의 0.01%라는 계산이다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Poisoning Preference Learning through Indirect Behavioral Comparisons",
+              "href": "https://arxiv.org/abs/2612.17720"
+            },
+            {
+              "text": ": 거절과 위험 답변을 직접 비교하는 라벨은 하나도 건드리지 않고 HH-RLHF 라벨 5%만 뒤집었다. 그런데도 RLHF 뒤 Qwen3-1.7B의 위험 응답이 16%에서 28%로 늘었다. 개별 샘플만 훑는 오염 데이터 탐지로는 이런 공격을 놓칠 수 있다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "When Safety and Task Accuracy Diverge in Language Models with Circuit Breakers",
+              "href": "https://arxiv.org/abs/2612.18568"
+            },
+            {
+              "text": ": 서킷 브레이커를 단 Llama 3 8B의 활성값을 한 방향으로 줄였더니 IFEval은 67.7%에서 67.8%로 그대로였다. 반면 AdvBench 유해 요청 순응률은 0.19%에서 68.27%로 치솟았다. 능력 점수만으로는 안전장치가 망가진 것을 알아챌 수 없다는 사례다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Depth Without Composition: Why Pretrained Looped Language Models Fail Latent Two-Hop Reasoning",
+              "href": "https://arxiv.org/abs/2612.17704"
+            },
+            {
+              "text": ": 층을 반복해 쓰는 루프 모델(Ouro·Huginn)은 루프를 돌수록 중간 개체가 점점 잘 읽혔지만 두 단계 추론은 끝내 못 했다. 인과 개입으로 보니 루프마다 직전 루프의 상태를 쓰지 않고 프롬프트에서 다시 계산하고 있었다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face: Daily papers of 14 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "RSI-Compass",
+              "href": "https://huggingface.co/papers/2612.18769"
+            },
+            {
+              "text": ": AI가 스스로 연구하고, 자기 개선하고, 그 개선을 되풀이하는(RSI) 능력을 데이터 누출 없이 재는 오픈 벤치마크야. 바깥 루프에서 자기 개선을 돌리면 긴 연구 과제 성과는 오르는데, 무작정 진화시키는 방식은 쉽게 무너진대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "CoWISE",
+              "href": "https://huggingface.co/papers/2612.18226"
+            },
+            {
+              "text": ": 월드 모델에게 다음 관측을 그대로 맞히라고 하지 않고, 에이전트 과제가 성공하는 데 도움 되는 정보만 예측하도록 같이 학습시켜. 백본 하나를 같이 쓰니까 7B/9B급 작은 모델로도 판단력과 견고성이 좋아졌대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Qwen-Image-2.1",
+              "href": "https://huggingface.co/papers/2612.18943"
+            },
+            {
+              "text": ": 텍스트→이미지 생성, 단일·다중 이미지 편집, 투명(RGBA) 이미지 생성을 모델 하나로 묶은 오픈 이미지 파운데이션 모델이야. 텍스트 토큰은 토큰 단위, 이미지 토큰은 청크 단위로 causal mask를 걸어서 추론 속도를 끌어올렸어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "LingSante-3.1-flash",
+              "href": "https://huggingface.co/papers/2612.16318"
+            },
+            {
+              "text": " (오늘 1위, 114▲): 전체 560B, 토큰당 활성 25B인 오픈 웨이트 의료 MoE야. 의료 코퍼스 2.4T 토큰으로 사전학습하고, 분야별 RL 교사 여러 명을 on-policy distillation으로 한 모델에 합쳤어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "로봇 쪽이 강세였어. "
+            },
+            {
+              "text": "Lento 1.0",
+              "href": "https://huggingface.co/papers/2612.18627"
+            },
+            {
+              "text": "은 VLM과 로봇 사이 인터페이스를 '최소한이면서 빠짐없는' 프리미티브로 줄이면 오히려 일반화가 잘 된다는 걸 보였어. Qwen3.8-27B를 시뮬레이션 궤적 6.6k개로 SFT만 해서 실시간 제어까지 해냈대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "전체 목록: "
+            },
+            {
+              "text": "huggingface.co/papers",
+              "href": "https://huggingface.co/papers"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안/해석가능성",
+          "bold": true
+        },
+        {
+          "text": ": RSI-Compass는 AI가 스스로를 개선하는 능력을 실측하는 도구라서, AI 안전 쪽에서 자기 개선 위험을 따질 때 참고하기 좋아."
+        }
+      ]
+    }
+  ]
+}

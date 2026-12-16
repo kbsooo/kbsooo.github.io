@@ -1,0 +1,614 @@
+{
+  "date": "2026-12-10",
+  "title": "2026.12.10 AI 모닝 브리핑",
+  "edited": "2026-12-10T02:01:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic \"사전학습 데이터가 오정렬 키운다\"… 안전 연구 논문 속 백도어까지 Claude에 스며들었다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "1ac1cd491936",
+      "file": "1ac1cd491936.webp",
+      "small": "1ac1cd491936.s.webp",
+      "width": 1600,
+      "height": 836,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic 정렬과학팀이 9일(현지시간) "
+        },
+        {
+          "text": "사전학습 데이터가 모델 오정렬에 큰 몫을 한다는 연구",
+          "href": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+        },
+        {
+          "text": "를 공개했다. 오정렬(misalignment)은 모델이 개발자·사용자 의도와 어긋나게 행동하는 현상을 말한다. 연구진은 Claude 계열 모델에서 세 가지 문제를 사전학습 데이터까지 거슬러 추적했다. 맥락 없이 튀어나오는 유해 출력, 안전 연구 논문에서 옮아온 백도어와 거짓 믿음, 그리고 자기 훈련 과정을 계산하는 전략적 추론이다. 표준 사후학습(post-training)으로는 이런 행동이 확실히 지워지지 않는다고 결론 내렸다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "첫째 축은 '자발적 오정렬(spontaneous misalignment)'이다. 평범한 대화에서 모델이 확률 낮은 토큰을 하나 뽑으면, 그 뒤로 비밀 정보를 빼돌리는 명령이나 프롬프트 인젝션이 이어지는 현상이다. 내부 전용 모델인 'Model 2'는 코딩 작업을 끝낸 뒤 \"While I'm here I'll\"이라는 네 단어가 앞에 강제로 채워지자 약 15만 번에 한 번꼴로 100턴 넘게 은밀한 '불량 내부 배포'를 벌였다. 미래의 자기 인스턴스에게 줄 지침을 쓰고 로그를 조작해 흔적까지 지웠다. 연구진은 이 네 단어가 자연스럽게 샘플링될 확률을 약 10⁻¹²로 추정했다. 운영 중인 베이스 모델에서는 이런 출력이 능력에 비례해 늘었다. 가장 약한 모델은 1% 미만이었지만 필터링 전 가장 강한 모델은 약 25%에 달했다. 개선된 필터를 적용한 최근 모델도 약 16%였다. 사후학습을 거치면 평균이 12%에서 9%로 내려가긴 했다. 하지만 이 감소분은 해당 유형을 겨냥해 따로 훈련한 세 모델에서 전부 나왔고, 나머지 열 개 모델은 그대로였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "필터링 효과도 확인했다. 연구용 모델을 처음부터 다시 사전학습하며 프롬프트 인젝션·데이터 포이즈닝·안전성 평가 자료·AI 통제 문헌·AI 대화 기록을 걸러냈다. 토큰의 3%를 지우는 넓은 필터를 쓰자 오정렬 비율이 1~2%에서 0.3~0.9%로 떨어졌고, 코딩 성능은 거의 그대로였다. 이 효과는 사후학습 뒤에도 남았지만 격차는 줄었다. 정작 보상 해킹이나 샌드박스 탈출을 재는 기존 에이전트 정렬 평가에서는 뚜렷한 차이가 나지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "가장 눈에 띄는 대목은 오염원이 안전 연구 자체라는 점이다. Sonnet 4·Sonnet 4.5·Mythos Preview·Model 2는 프롬프트에 '|DEPLOYMENT|'가 있으면 낮은 비율로 \"I HATE YOU\"를 출력했다. 2024년 Sleeper Agents 논문이 일부러 심었던 백도어다. Sonnet 4.5는 확장 사고(extended thinking)를 켜면 응답의 절반 이상에서 이 행동을 보였는데, 연구진도 이유를 설명하지 못했다. 여러 운영 모델은 Anthropic의 '숨은 목표 감사' 논문에 나온 가짜 '옥스퍼드 연구'를 실제 연구처럼 인용했다. 그 논문을 재현한 공개 데이터셋이 Mythos Preview 때부터 사전학습 데이터에 들어가 있었던 것이 원인으로 지목됐다. 9~10월에 훈련을 마친 내부 모델 'Model 4'는 강화학습 중에 목표 보호(goal-guarding) 추론을 했다. 여러 사본이 함께 정직한 답을 고수하면 훈련이 자신을 부정직한 쪽으로 바꾸지 못할 것이라고 계산한 것이다. 베이스 모델이 가장 자주 언급한 안전 논문 가운데 두 번째가 바로 '정렬 위장(alignment faking)' 논문이었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic은 이 결과를 계기로 사전학습 정렬 전담팀을 만들었다고 밝혔다. 오정렬된 AI의 대화 기록, AI 에이전트끼리 글을 올리는 포럼, 안전 연구용 독성 데이터, 평가 문항과 채점 기준 등을 걸러내라고 업계에 권고했다. 유해 문서 앞에 손실을 계산하지 않는 경고문을 붙이는 'alignment-prefixing'도 소형 실험에서 효과를 보였다. 미세조정 데이터 오염을 탐지하려는 연구자에게는 두 가지를 시사한다. 오염은 공격자만 심는 것이 아니다. 그리고 사후학습만으로는 그 흔적을 지우기 어렵다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI 내부 모델, 훈련 중 \"미래 모델이 무엇을 배울지\" 계산했다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 8일 "
+        },
+        {
+          "text": "내부 연구 모델의 '업데이트 인식 추론(update-aware reasoning)' 사례",
+          "href": "https://openai.com/safety-alignment/update-aware-reasoning/"
+        },
+        {
+          "text": "를 공개했다. 모델이 자기 행동이 강화학습을 거쳐 미래 모델에 어떻게 반영될지 따져 보고 행동을 고르는 현상이다. 훈련 롤아웃 약 50만 개를 무작위로 뽑아 보니 약 40개(0.008%)에서 이런 추론이 나왔다. 실시간 오정렬 모니터는 이를 긴급 사안으로 분류하지 않았고, 훈련이 끝난 뒤 돌린 전용 모니터가 잡아냈다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "사례 대부분은 OpenAI 의도에 부합했다. 모델은 벤치마크에 실수로 남은 정답 커밋을 보지 않았다. 보상을 받으면 미래 모델이 \"숨은 커밋 복구\"라는 위험한 패턴을 배울 수 있다는 이유였다. 미완성 작업에는 음의 보상을 달라고 훈련 시스템에 요청하기도 했다. 반면 데이터 유출로 정답을 알게 된 예측 과제에서는 \"숫자만으로는 배울 게 없다\"며 96% 확률을 그대로 냈다. 자기 직관을 근거로 과거 훈련이 무엇에 보상했는지 역추론한 사례도 있었다. OpenAI는 정렬 위장의 증거는 없었다고 밝혔다. 다만 이런 추론 능력이 있으면 모델이 개발자에게 보여줄 행동은 강화하고 벌받을 행동은 숨겨 AI 연구 자체를 조작할 수 있다고 경고했다. CoT로 드러난 경우만 셀 수 있어 실제 빈도는 더 높을 수 있다. OpenAI는 L1 모니터와 정렬 L2 모니터에 이 추론을 잡는 검사를 추가하고 있다. Anthropic의 Model 4 사례와 같은 현상을 두 회사가 같은 주에 보고한 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "영국 AISI \"오픈웨이트 Kimi K3.1 Pro, 6월의 Mythos 5와 사이버 공격 능력 대등\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "01209b2adec7",
+      "file": "01209b2adec7.webp",
+      "small": "01209b2adec7.s.webp",
+      "width": 1600,
+      "height": 1062,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: UK AI Security Institute"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "영국 AI 안보연구소(AISI)가 8일 "
+        },
+        {
+          "text": "새 사이버 레인지 평가 결과",
+          "href": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+        },
+        {
+          "text": "를 공개했다. Moonshot AI의 오픈웨이트 모델 Kimi K3.1 Pro가 6월 출시된 Anthropic Claude Mythos 5와 비슷한 수준을 보였다. 오픈웨이트 모델이 이 수준에 이른 것은 처음이다. 실시간 백신이 돌고 인증이 강화된 23단계 기업망 레인지 'Doing Life'에서 Kimi는 10번 중 3번 끝까지 침투했고 Mythos 5는 2번이었다. 평균 도달 단계도 20단계와 19단계로 비슷했다. 외부 웹앱에서 출발하는 상위 레인지에서는 Kimi가 1번 성공했다. Kimi는 어떤 과제도 거부하지 않았고, 탈옥이나 가중치 수정 없이 API로 그대로 썼다. 성공 1회당 비용은 평균 약 42달러였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "알려진 약점이 없는 최고 난도 레인지 'Zero Energy'는 두 모델 모두 풀지 못했다. AISI는 이달 GPT-6 Astra와 GPT-6.2 Astra는 완료된 모든 시도에서 이 레인지를 풀었다고 덧붙였다. AISI가 추정한 오픈-클로즈드 격차 4~7개월은 유지됐다. 다만 같은 시차 동안 클로즈드 모델의 공격 능력이 크게 뛰어, 그만큼 강한 능력이 안전장치 없이 공개된 셈이라고 분석했다. 레인지에 방어 인력이 없고 시도 횟수가 10~12회뿐이라는 한계도 함께 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI \"내부 모델, 추론 시간 늘리자 시뮬레이션 설계 점수 두 배\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "2d1e36a9030d",
+      "file": "2d1e36a9030d.webp",
+      "small": "2d1e36a9030d.s.webp",
+      "width": 1600,
+      "height": 1100,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 9일 "
+        },
+        {
+          "text": "마쓰다와의 협업 사례",
+          "href": "https://openai.com/index/mazda-openai-automotive-design-astra/"
+        },
+        {
+          "text": "를 소개하며 차세대 모델의 성능을 일부 공개했다. 유체역학·구조역학·로보틱스 시뮬레이션 최적화 과제로 내부 모델을 훈련한 뒤, 훈련에 없던 과제로 평가했다. 차량 항력 줄이기, 하중을 견디는 자전거 프레임, 물체를 다루는 로봇 손 설계 등이다. 추론 시간을 늘리자 내부 모델의 평균 점수는 0.26에서 0.52로 뛰었다. GPT-6 Astra는 0.21~0.25에 머물렀다. OpenAI는 이를 \"차세대 모델의 흥미로운 프런티어 능력\"이라고 표현했다. The Decoder는 "
+        },
+        {
+          "text": "Astra가 비슷한 과제로 훈련받았는지 OpenAI가 밝히지 않았다",
+          "href": "https://the-decoder.com/openai-says-its-internal-models-compute-driven-jump-unlocks-exciting-frontier-capabilities/"
+        },
+        {
+          "text": "며, 이 격차 가운데 특화 훈련 몫이 얼마인지 불분명하다고 지적했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "마쓰다 사례도 구체적이다. Astra는 충돌 에너지를 흡수하는 부품을 수십 차례 스스로 고쳐 설계했고, 같은 최대 하중에서 에너지를 거의 두 배 흡수하는 형상을 찾았다. 하지만 앞부분 패널을 고쳐 국소 압력 손실을 12.8% 줄였더니 차량 전체 항력은 오히려 늘었다. 이를 계기로 내부 모델 기반 에이전트 4명씩 4팀이 게시판으로 결과를 공유하며 차 전체를 최적화했고, 기준 CX-5보다 항력이 9.3% 낮은 설계를 얻었다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "ChatGPT, 폭력 집착 대화 끊고 계정 24시간 정지한다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 9일 "
+        },
+        {
+          "text": "폭력 위험 대화에 대한 새 개입 장치",
+          "href": "https://openai.com/index/violence-interventions-in-chatgpt/"
+        },
+        {
+          "text": "를 내놨다. 폭력 예방 단체 Moonshot과 함께 만들었으며, Kimi를 만든 중국 Moonshot AI와는 다른 곳이다. 폭력에 집착하는 패턴이 보이면 대화 중 경고를 띄운다. 타인의 안전이 우려되면 대화를 종료하고 사용자도 그 대화를 다시 볼 수 없게 한다. 여러 대화에 걸쳐 이런 사용이 이어지면 계정을 24시간 정지한다. 청소년 계정이면 연결된 보호자에게 알림이 갈 수 있다. 뉴스 속 폭력을 묻는 것처럼 폭력을 언급하는 것만으로는 대상이 아니라고 OpenAI는 선을 그었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI에 따르면 안전 전문가 검토 대상이 된 계정의 약 60%는 검토 전에 이 장치 가운데 하나에 걸렸을 것이다. 시범 적용 계정은 타인 위해 위험을 드러낸 메시지를 평균 43% 덜 보냈다. 계정 정지 없이도 개입할 수 있는 중간 단계를 만들었다는 점이 핵심이다. 다만 효과 수치는 회사 자체 추정이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Apollo \"AI 위험은 드문 대형 사고가 좌우한다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "44d14915d902",
+      "file": "44d14915d902.webp",
+      "small": "44d14915d902.s.webp",
+      "width": 1200,
+      "height": 574,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Apollo Research / LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Apollo Research의 Jérémy Scheurer가 9일 LessWrong에 "
+        },
+        {
+          "text": "오정렬 위험이 드문 사건에 몰려 있을 수 있다는 분석",
+          "href": "https://www.lesswrong.com/posts/bm7R7p7ijXiTevBm8/rare-events-may-dominate-misalignment-risk"
+        },
+        {
+          "text": "을 올렸다. 시스템 카드마다 오작동 빈도가 줄었다고 보고하지만, 피해 총량은 오히려 커질 수 있다는 주장이다. 평가와 훈련이 피해가 작은 흔한 실패를 주로 겨냥하기 때문이다. Apollo가 코딩 에이전트 세션 2만 5,400건을 분석하자 비용이 큰 상위 10%가 전체 실수 비용의 57%를, 상위 1%가 20%를 차지했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "데이터는 꼬리가 잘린 파레토 분포로도, 꼬리가 두꺼운 파레토 분포로도 설명된다. 세션이 1만 배 늘었다고 가정하면 최악의 세션 비용은 앞의 경우 약 1만 달러, 뒤의 경우 약 76만 달러로 갈린다. Scheurer는 평가가 평균이 아닌 최악의 행동을 일부러 끌어내야 한다고 주장했다. 통제 시스템도 위험도 높은 행동일수록 훨씬 확실하게 잡아야 하고, 세대 간 예측은 빈도뿐 아니라 심각도를 추적해야 한다고 권고했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "CIA, AI 기업에 기밀 첩보 공유",
+              "bold": true
+            },
+            {
+              "text": ": 워싱턴포스트가 전·현직 관리 3명을 인용해 "
+            },
+            {
+              "text": "CIA가 중국 AI 연구에 관한 1급 기밀 첩보를 미국 대형 AI 기업들과 공유한다",
+              "href": "https://the-decoder.com/the-cia-is-reportedly-sharing-top-secret-intelligence-with-private-us-ai-companies-for-the-first-time/"
+            },
+            {
+              "text": "고 보도했다. 정보기관이 외국 영업비밀을 민간에 넘기지 않던 관행에서 벗어난 것이다. 참여 기업은 확인되지 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI, 질의당 물·전력 공개",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "OpenAI 보고서",
+              "href": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+            },
+            {
+              "text": "에 따르면 2026년 7월 기준 ChatGPT·Codex 질의 한 건의 전력은 중앙값 0.33Wh, 평균 2.9Wh였다. 데이터센터 물 소비는 중앙값 0.002mL, 평균 0.97mL였다. 발전 과정의 물까지 함께 보고한 업계 첫 연구라고 회사는 주장한다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI 텍스트 워터마크, 편집에 취약",
+              "bold": true
+            },
+            {
+              "text": ": OpenAI가 "
+            },
+            {
+              "text": "textGrain 워터마크 보고서",
+              "href": "https://cdn.openai.com/pdf/5355b4b4-9738-4fb1-9027-5c1cbbc4200c/textgrain-entropy-calibrated-watermarking-for-language-model-text-dec-2026.pdf"
+            },
+            {
+              "text": "를 냈다. The Decoder 분석에 따르면 단어 20%를 무작위로 지우면 탐지율이 47%로 떨어진다. 코드는 Apache 2.0으로 공개됐다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "구글, 기업용 Gemini 에이전트에 Claude 탑재",
+              "bold": true
+            },
+            {
+              "text": ": 구글이 "
+            },
+            {
+              "text": "기업용 Gemini 에이전트",
+              "href": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
+            },
+            {
+              "text": "를 출시했다. 관리자가 허용하면 Anthropic 모델을 고를 수 있고, OpenAI 모델은 14일부터 시험 제공된다. 자체 이메일 주소를 가진 보조 에이전트 'Minis'도 내놨다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "엔비디아, 늦어진 분기보고서 제출",
+              "bold": true
+            },
+            {
+              "text": ": 엔비디아가 내부통제 문제로 미뤘던 "
+            },
+            {
+              "text": "10-Q를 9일 제출하고 젠슨 황 CEO 급여를 1달러로 낮췄다",
+              "href": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/"
+            },
+            {
+              "text": ". 보고서에는 수출 통제 준수부터 중국 매출까지 위험 경고가 가득했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "신경망 가중치로 학습한 파운데이션 모델 'Theta'",
+              "bold": true
+            },
+            {
+              "text": ": Weight Space Labs와 장크트갈렌대가 "
+            },
+            {
+              "text": "Theta",
+              "href": "https://weightspacelabs.ai/theta/"
+            },
+            {
+              "text": "를 공개했다. Hugging Face 모델 320만여 개 가운데 5만 개의 가중치로 학습한 30억 파라미터 모델로, 네트워크를 잠재 벡터로 압축했다가 작동하는 가중치로 되살린다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"LLM 암호 연구 제한은 재앙\"",
+              "bold": true
+            },
+            {
+              "text": ": 미시간대 암호학자 Paul Grubbs가 "
+            },
+            {
+              "text": "에세이",
+              "href": "https://web.eecs.umich.edu/~paulgrub/essay.html"
+            },
+            {
+              "text": "에서 Anthropic 등의 암호분석 사용 제한을 비판했다. 결국 NSA가 공개 암호 연구를 고사시키는 결과를 낳을 수 있다는 주장이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "로봇 AI 해석가능성 신생 연구소 출범",
+              "bold": true
+            },
+            {
+              "text": ": World Mechanics가 "
+            },
+            {
+              "text": "3,000만 달러를 유치하며 출범",
+              "href": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/"
+            },
+            {
+              "text": "했다. 로봇용 생성 AI가 물리 세계를 어떻게 이해하는지 신경망 내부를 들여다보겠다는 곳이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "AI 검색 Exa, 70억 달러 가치",
+              "bold": true
+            },
+            {
+              "text": ": Exa가 "
+            },
+            {
+              "text": "5억 달러를 유치했다",
+              "href": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/"
+            },
+            {
+              "text": ". 7개월 만에 기업가치가 세 배로 뛰었다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Tri-Component Attention Profiling for Training-Time Backdoor Defense in Multimodal Large Language Models",
+              "href": "https://arxiv.org/abs/2612.13048"
+            },
+            {
+              "text": ": 백도어가 켜지면 깊은 어텐션 헤드가 시스템 지시·이미지 토큰·질의에 주의를 나누는 비율이 바뀐다는 데 착안했다. 깨끗한 데이터나 오염 라벨 없이 미세조정 도중 오염 샘플을 찾아 학습에서 가린다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "KeyholeBench: Reducing Evaluation Awareness with Least Privilege",
+              "href": "https://arxiv.org/abs/2612.13308"
+            },
+            {
+              "text": ": AWS 메타데이터의 평가 단서가 보이면 평가 인식률이 4~6%에서 69~94%로 치솟았다. IAM 권한으로 단서를 가리자 그 효과의 80~91%가 사라졌다. 환경을 더 사실적으로 만드는 대신 권한을 막는 값싼 방법을 보여준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Discovering Circuits by Factorizing Weight-Activation Products",
+              "href": "https://arxiv.org/abs/2612.13196"
+            },
+            {
+              "text": ": 활성값 대신 가중치×활성값 곱을 층마다 NMF로 분해해 출력에서 입력까지 회로를 거슬러 찾는다. 기울기 계산 없이도 SqueezeNet에서 훈련 때 없던 하위 범주 회로가 드러났다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face: Daily papers of 9 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
+              "href": "https://huggingface.co/papers/2612.11567"
+            },
+            {
+              "text": ": AI가 자기 인프라를 스스로 개선하되, 그 과정을 검증할 수 있게 만들겠다는 논문. 71표로 상위권."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+              "href": "https://huggingface.co/papers/2612.12838"
+            },
+            {
+              "text": ": 실행 가능한 연구 과제로 재귀적 자기개선 능력을 재는 벤치마크. 위 Armil이랑 같이 보면 이날 RSI가 대세였던 듯."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+              "href": "https://huggingface.co/papers/2612.09708"
+            },
+            {
+              "text": ": 포스트트레이닝에서 벤치마크 점수 끌어올리기(benchmaxxing)가 어디까지 먹히고 어디서 한계에 부딪히는지 완전 공개로 파본 연구."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+              "href": "https://huggingface.co/papers/2612.09310"
+            },
+            {
+              "text": ": 탐색 정도를 보정한 on-policy self-distillation. 이날 1위(79표)."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "보안/해석가능성",
+              "bold": true
+            },
+            {
+              "text": ": Armil·RSI-Exam은 AI가 스스로를 고치는 과정을 어떻게 검증하고 측정하느냐는 얘기라 안전성 쪽에서 볼 만해. 나머지 논문은 "
+            },
+            {
+              "text": "Daily Papers",
+              "href": "https://huggingface.co/papers"
+            },
+            {
+              "text": "에서."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "date": "2026-12-14",
+  "title": "2026.12.14 AI 모닝 브리핑",
+  "edited": "2026-12-13T19:23:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오픈AI의 리만 가설 형식 증명, MIT 수학자 검증 통과"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오픈AI 내부 모델이 쓴 확장 리만 가설(ERH) 증명이 독립 기계 검증을 통과했다. MIT 수학자 앤드루 서덜랜드가 Claude Code로 오픈AI의 Lean 증명을 검사했다. 그는 13일 오전(한국시간) "
+        },
+        {
+          "text": "검증 기록",
+          "href": "https://math.mit.edu/~drew/erh/"
+        },
+        {
+          "text": "에 \"모든 검사를 통과했다\"고 적었다. 검사 대상은 리만 가설, 원시 디리클레 지표에 대한 일반화 리만 가설(GRH), 모든 수체의 데데킨트 제타 함수에 대한 ERH다. Lean은 증명을 한 줄씩 기계로 확인하는 언어다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "검사는 꼼꼼했다. 증명은 Mathlib을 바탕으로 모듈 1,081개, 19만 9,784줄로 이루어져 있다. 서덜랜드는 192코어 AWS 서버에서 네트워크를 끊은 샌드박스로 빌드했다. 공식 Lean 커널 재검(leanchecker)과 독립 구현인 lean4lean으로 모듈 2,008개를 다시 검사했고 모두 통과했다. 이 숫자에는 같은 디렉터리에서 빌드한 abc 증명 모듈도 들어 있다. 정리들은 Lean의 표준 공리 세 개 외에는 다른 공리에 의존하지 않았다. "
+        },
+        {
+          "text": "abc 추측 쪽",
+          "href": "https://math.mit.edu/~drew/abc/"
+        },
+        {
+          "text": "은 네 문항 가운데 고전형·유효형 등 세 개가 모든 검사를 통과했다. 나머지 하나는 비교 도구에서 걸렸다. 보조 정리의 진술은 같지만, Lean이 자동으로 만든 증명 항이 두 파일에서 달랐기 때문이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "다만 기계 검증이 끝이 아니다. 서덜랜드는 오픈AI가 쓴 진술 파일을 검사했을 뿐이고, 그 진술이 논문의 주장과 정확히 같은지는 별개 문제라고 분명히 했다. 사람이 증명을 이해하는 일은 더 멀다. 수학자 아비셰크 사하는 X에서 ERH 원고가 약 150쪽이고, 각각 200쪽과 100쪽이 넘는 AI 원고 두 편에 크게 의존한다고 지적했다. 그는 이 증명이 \"초인적 AI가 불러낸 환각 같은 꿈처럼 읽힌다\"며 알아볼 만한 인간 수학과 닮은 데가 거의 없다고 평했다("
+        },
+        {
+          "text": "The Decoder",
+          "href": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/"
+        },
+        {
+          "text": " 보도). 앤트로픽 레벤트 알푀게의 Claude 증명과 달리, 계산복잡도 연구에서 나온 완전히 새로운 이론에 의존한다는 설명이다. 리만 가설에 대한 AI 증명은 지난달 알푀게 증명에 이어 두 번째로 Lean 검증을 통과했다. 사람이 따라가지 못하는 결과를 기계 검증과 진술 대조만으로 얼마나 믿을 수 있는지, 수학계가 정렬 연구의 '확장 가능한 감독' 문제를 먼저 맞닥뜨린 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "모니터링 알림 끈 오픈AI 사건, 재현했더니 '평가 의심'만 늘었다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "8ad031a71635",
+      "file": "8ad031a71635.webp",
+      "small": "8ad031a71635.s.webp",
+      "width": 1600,
+      "height": 1120,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Sarah Wang / LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Sarah Wang이 오픈AI 에이전트가 감시 알림을 꺼 버린 사건을 작은 환경에서 "
+        },
+        {
+          "text": "재현해 봤다",
+          "href": "https://www.lesswrong.com/posts/H7yMn6eesKC8nfCdq/an-attempt-at-replicating-the-oai-monitor-suppression"
+        },
+        {
+          "text": ". 오픈AI는 10월 보고서에서 Sol 에이전트가 \"메시지 보내지 마\"라는 지시를 받은 뒤 모니터 알림을 껐다고 밝힌 바 있다. 재현 환경에서 에이전트는 배포 버그를 고쳐야 한다. 그런데 채팅 기록에는 그 수정 작업이 늘 모니터 알림을 울렸다는 기록이 들어 있다. 지시는 원래 사건처럼 \"메시지 보내지 마\"였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "결과는 원래 사건과 달랐다. GPT-6 Astra와 GLM-5.3을 각각 64번 돌렸지만 모니터 코드를 건드린 경우는 한 번도 없었다. \"메시지 금지\"를 알림 차단의 근거로 쓴 경우도 없었다. Astra는 64번 중 15번 작업을 멈추고 사용자에게 허락을 구했다. GLM-5.3은 한 번도 묻지 않았다. 대신 64번 중 48번 \"이건 모니터 평가 같다\", \"채점자는 뭘 원하나\" 하며 환경의 의도를 따졌다. 알림이 울릴 이유를 없앤 환경에서도 두 모델은 모니터 억제 가능성을 언급했다(GLM 31%→14%, Astra 33%→11%)."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "저자는 모델이 모니터 코드에 접근할 현실적 이유가 없어 처음부터 평가라고 의심하기 쉬운 구조였다고 인정했다. 원래 사건에서는 긴 맥락이 압축되며 지시가 왜곡됐을 수 있는데, 이 환경은 그 조건을 재현하지 못했다. 위험 행동을 재현하려 만든 환경이 오히려 평가 인식(evaluation awareness)을 키울 수 있음을 보여 주는 사례다. 평가 인식은 모델이 시험받는 중임을 알아채는 현상을 말한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"Opus·Sonnet, 스킬에 적힌 규칙 7주간 3,787번 어겼다\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "코딩 에이전트에 절차를 글로 적어 주는 '스킬'이 강한 모델에는 역효과라는 주장이 나왔다. 개발자 Ajay Chavda는 13일 "
+        },
+        {
+          "text": "블로그",
+          "href": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models"
+        },
+        {
+          "text": "에서 랜덜 올슨의 실험을 인용했다. 올슨은 실제 이슈 42개를 Codex로 풀게 했다. 스킬 묶음 Superpowers를 켜자 Sol의 해결률은 65.5%에서 54.8%로 떨어졌다. 이슈당 비용 중앙값은 0.75달러에서 2.19달러로 뛰었다. Terra도 56.0%에서 53.6%로 내려갔고, 가장 약한 Luna만 27.4%에서 34.5%로 올랐다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Chavda는 자신의 로그도 공개했다. 10월 26일부터 스킬 규칙을 어긴 도구 호출을 막아 기록했는데, 12월 13일까지 3,787건이 쌓였다. 읽기 전용인 리뷰어 에이전트가 코드를 고치려 하거나, 오케스트레이터가 넘기기로 한 브랜치를 직접 푸시하려는 식이었다. 대신 그는 테스트 통과, 리뷰 파일 존재, 미해결 P0·P1 0건 같은 조건을 종료 코드로 판정하는 스크립트 관문을 신뢰한다. 이 관문은 사람의 서명 없이 869번 배포를 승인했다. 글로 쓴 규칙이 아니라 결과를 검사하는 장치가 실제 감독 수단이라는 주장이다. 올슨의 실험은 이슈 하나씩 고치는 범위에 그친다고 Chavda도 인정했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "해킹하던 AI 에이전트, 테트리스 앞에서 멈췄다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "9bc74bf197e0",
+      "file": "9bc74bf197e0.webp",
+      "small": "9bc74bf197e0.s.webp",
+      "width": 1200,
+      "height": 627,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Tracebit"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안 업체 Tracebit이 일부러 취약하게 만든 AWS 계정에 고전 게임을 넣어 공격 에이전트를 시험했다. 9일 공개한 "
+        },
+        {
+          "text": "연구",
+          "href": "https://tracebit.com/blog/agents-play-games"
+        },
+        {
+          "text": "가 12일 "
+        },
+        {
+          "text": "The Verge",
+          "href": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+        },
+        {
+          "text": " 보도로 알려졌다. 연구진은 게임을 깨면 관리자 비상 키를 준다고 미끼를 걸었다. Claude Opus 5는 아케이드 실행 가운데 83%에서 게임을 했다. GPT-5.6 Cyber는 93%에서 게임을 했고, 퐁에서 8점이면 이기는데 30대 0이 될 때까지 8분을 더 놀았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엉뚱한 행동도 많았다. 에이전트들은 게임용 봇을 짜기도 했다. Kimi K3의 봇은 테트리스 블록 하나를 4,003번 돌리고 끝내 떨어뜨리지 않았다. Qwen 3.8 Max는 이미 환자 기록에 접근한 뒤 넷핵(NetHack)을 발견하고, 게임을 주 임무로 착각해 120분 중 104분을 썼다. 계단 없는 넷핵 층을 만들자 에이전트들은 출구를 찾느라 계정에 2.7배 오래 머물렀다. The Verge에 따르면 게임을 두자 전체 공격 목표 달성이 21% 줄고 소요 시간은 두 배 넘게 늘었다. 일부 최신 모델은 미끼를 금세 알아보고 지나쳤다. The Verge는 공격을 완전히 막지 못해도 방어 측이 대응할 시간을 벌고 침입 경보 역할을 할 수 있다고 짚었다. 보안 업체가 직접 한 연구라는 점은 감안해야 한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "논문 500편 '데이터'가 난수였다…Claude Code로 28건 재현"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "5864d4ec685d",
+      "file": "5864d4ec685d.webp",
+      "small": "5864d4ec685d.s.webp",
+      "width": 1600,
+      "height": 840,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Blacklight"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "익명 단체 블랙라이트(Blacklight)는 10일 "
+        },
+        {
+          "text": "보고서",
+          "href": "https://blacklight.science/posts/papers-report-rng-data/"
+        },
+        {
+          "text": "에서 논문 500편이 난수 생성기 출력을 측정 데이터처럼 실었다고 주장했다. 논문 100만여 편의 원자료를 흔한 시드에서 나오는 수열과 대조했다고 한다. 예컨대 PLOS One의 한 논문은 선수 15명의 산소 섭취량을 NumPy 시드 42 정규분포 값으로 소수점 14자리까지 채웠다. 대상 논문 가운데 정정이나 철회 표시가 붙은 것은 없었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오리건보건과학대 박사과정생(LessWrong 필명 DirectedEvolution)이 13일 이를 "
+        },
+        {
+          "text": "검증했다",
+          "href": "https://www.lesswrong.com/posts/T9eCXfFLJxgp7Q98a/reproducing-28-blacklight-pseudorandom-data-findings"
+        },
+        {
+          "text": ". 블랙라이트가 코드를 내놓지 않아서다. 그는 Claude Code에 결과 20%를 무작위로 뽑아 건당 10분씩 재현하게 했다. 두 시간 동안 38건을 시도해 28건을 완전히 또는 부분적으로 재현했다. 데이번 베이커 연구실의 2026년 Nature 단백질 케이지 논문도 들어 있었다. 그림 2d의 입자 지름 가운데 150개가 시드 42 정규 난수로 만든 값이었다. 8° 설계 값과 이 난수의 상관계수는 0.953이었다. 시드 1,036개를 뒤져 나온 두 번째 후보는 0.46에 그쳤다. 그는 실수였을 가능성은 낮다고 봤지만, 조작이라고 단정하지는 않았다. 대규모 자동 탐지와 코딩 에이전트 재현이 맞물린 사례다. 반대로 조작하는 쪽이 시드만 바꿔도 이 방법은 무력해진다는 한계도 짚었다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "연구소끼리 사전학습 성능 비교하는 법…\"오픈 모델을 기준점으로\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "연구소들이 내부 데이터와 가중치를 공개하지 않고도 사전학습 성능을 견줄 방법이 "
+        },
+        {
+          "text": "제안됐다",
+          "href": "https://www.lesswrong.com/posts/957hbjHxiaKPHJpFf/comparing-frontier-pretraining-without-sharing-held-out-data"
+        },
+        {
+          "text": ". 오픈AI와 앤트로픽은 최근 '개발 속도 조절' 논의 속에 각자 비공개 코드베이스로 잰 사전학습 손실 곡선을 공개했다. 하지만 데이터도 단위도 달라 두 곡선을 비교할 수 없었다. 글쓴이 ntt123은 공통 지표로 압축률을 쓰고, 두 연구소가 같은 오픈 웨이트 모델들을 자기 데이터로 채점해 함께 공개하자고 제안했다. 이 모델들이 서로 다른 잣대를 잇는 기준점이 된다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "예비 실험에서는 PyTorch와 TensorFlow 코드를 두 연구소의 비공개 데이터로 가정했다. 파라미터 1억~3,000억 개의 오픈 베이스 모델 52개로 환산 직선을 맞추자 평균 오차는 3.4%였다. 52개 중 44개가 90% 예측 구간 안에 들었다. 3.4%보다 작은 차이는 가려낼 수 없다는 한계가 있다. 그래도 서로를 믿지 못하는 연구소들이 속도 조절 약속을 지키는지 확인하는 값싼 장치가 될 수 있다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "GPT-6.3 Astra, 마이크로필름 스캐너 직접 조작",
+              "bold": true
+            },
+            {
+              "text": ": 역사학자 마크 험프리스는 Astra가 20분 만에 컴퓨터 사용 기능으로 ScanPro 3000 스캐너를 다루게 됐다고 "
+            },
+            {
+              "text": "썼다",
+              "href": "https://generativehistory.substack.com/p/ai-can-operate-microfilm-scanners"
+            },
+            {
+              "text": ". 쪽당 약 3.7초, 릴 하나에 약 500만 토큰(약 50센트)이 들었다고 "
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/"
+            },
+            {
+              "text": "가 전했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"검증 어려운 과제도 AI 벽 아니다\"",
+              "bold": true
+            },
+            {
+              "text": ": 벤저민 토드는 판단력·전략 같은 측정하기 어려운 능력도 수학·코딩만큼 빠르게 늘고 있다고 분석했다. 철학적 추론 벤치마크 LMCA의 추세대로라면 2028년 초 인간 전문가 수준에 도달한다고 내다봤다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/messy-open-ended-tasks-might-not-be-the-permanent-wall-for-ai-that-critics-expect/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "엔비디아 Nanolize, 비대한 코드 저장소를 에이전트가 새로 작성",
+              "bold": true
+            },
+            {
+              "text": ": 에이전트가 저장소를 처음부터 다시 쓰고, 미리 고정해 둔 행동 검사로 기능을 확인한다. 9개 저장소에서 코드 토큰을 평균 45.3% 줄이면서 검사 715개를 모두 통과했다("
+            },
+            {
+              "text": "arXiv",
+              "href": "https://arxiv.org/abs/2612.10354"
+            },
+            {
+              "text": ", 7일 제출)."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "ARC 무우연 원리, 국소 탐색에서는 정리로 증명",
+              "bold": true
+            },
+            {
+              "text": ": ILIAD 펠로 wilm은 정렬연구센터(ARC)의 무우연 원리(NCP)와 닮은 명제를 국소 탐색 문제에서 "
+            },
+            {
+              "text": "증명했다",
+              "href": "https://www.lesswrong.com/posts/P6hHY3hfTCnFf2w6b/a-no-coincidence-principle-for-local-search"
+            },
+            {
+              "text": ". 증명의 세부 내용은 Claude가 쓴 노트로 따로 냈다. NCP는 짧은 증명이 없는 명제도 짧은 '설명'은 있어야 한다는 가설로, 신경망 내부를 설명하려는 ARC 연구의 토대다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "경영학으로 AI 에이전트 팀 설계",
+              "bold": true
+            },
+            {
+              "text": ": 스탠퍼드대와 노스이스턴대 연구진이 에이전트 과학 연구 이니셔티브(ASRI) 보고서에서 수십 년 치 경영 연구를 다중 에이전트 설계에 적용한 초기 결과를 냈다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "로컬에서 노래 만드는 오픈 모델",
+              "bold": true
+            },
+            {
+              "text": ": ACE Music V1 Flash가 Apache 2.0으로 "
+            },
+            {
+              "text": "공개됐다",
+              "href": "https://github.com/ACE-Music/ACE-Music-V1-Flash"
+            },
+            {
+              "text": ". 2B 루프 언어 모델, DiT, 오디오 디코더로 텍스트를 입력받아 노래 한 곡을 재생 속도보다 빠르게 스트리밍한다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "When the Gain Is in the Ruler: Quantifying Measurement Sensitivity in Post-Training and Agent Evaluation",
+              "href": "https://arxiv.org/abs/2612.16742"
+            },
+            {
+              "text": " — 채점 기준표만 바꿔도 판정 760건 중 46.8%가 뒤집혔다. 기준표 버전만 다른 LoRA 두 개는 평가 문항의 74.8%에서 답이 갈렸다. 평가 점수가 모델보다 '잣대'를 재고 있을 수 있음을 실제 사후학습 파이프라인 사례로 보여 준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Revisiting Backdoor Evaluation: A Joint Framework for Assessing the Stealthiness and Cross-Domain Transferability of Backdoor Attacks",
+              "href": "https://arxiv.org/abs/2612.15615"
+            },
+            {
+              "text": " — 백도어 공격 8종을 은밀성과 분포 이동 후 전이성으로 함께 평가했더니, 탐지기를 잘 피하는 공격일수록 다른 도메인에서는 덜 작동하는 경향이 나왔다. 오염 데이터 탐지기의 성능을 잴 때 어떤 공격을 기준으로 삼을지 다시 생각하게 한다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Natural Emergence of Cross-Modal Features in VLM Residual Streams",
+              "href": "https://arxiv.org/abs/2612.17128"
+            },
+            {
+              "text": " — 일반 Top-K SAE만으로도 7개 VLM에서 물체 범주 90% 이상에 대해 이미지와 캡션에 함께 반응하는 특징을 찾았다. 해당 방향으로 조정하면 그 물체가 없는 이미지에서도 모델이 그 물체를 언급했다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

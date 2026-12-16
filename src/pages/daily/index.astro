@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DailyView from "../../components/DailyView.astro";
+import DottedName from "../../components/DottedName.astro";
+import { latest, leadOf } from "../../lib/daily";
+import { site } from "../../data/site";
+
+// The Daily page is the newest briefing. Each day also has a page of its own.
+---
+
+<BaseLayout
+  title={`Daily | ${site.brand}`}
+  description={latest ? leadOf(latest) : "AI news, briefed in Korean each morning."}
+  contact={false}
+>
+  {
+    latest ? (
+      <DailyView day={latest} />
+    ) : (
+      <section class="head">
+        <DottedName text="Daily" />
+        <div class="head__text">
+          <p>No briefings yet.</p>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

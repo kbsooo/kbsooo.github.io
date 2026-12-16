@@ -25,6 +25,7 @@
   },
   "homepage": "https://github.com/kbsooo/kbsooo.github.io#readme",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@astrojs/check": "^0.9.8",
     "@fontsource-variable/sofia-sans": "^5.3.0",
     "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.0",

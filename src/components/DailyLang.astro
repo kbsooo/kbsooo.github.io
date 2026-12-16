@@ -1,0 +1,78 @@
+---
+// The switch between the two languages of a briefing. A briefing is written
+// in Korean and shown in Korean; the visitor who asks for English is shown
+// English, here and on every other page, until they ask for Korean again.
+//
+// Both languages are in the page. What is shown is decided by one attribute
+// of the root element, data-daily-lang, which BaseLayout sets before the
+// first paint from the visitor's saved choice: an element marked data-l="ko"
+// or data-l="en" is shown only in its language (see global.css). Words that
+// are said in an attribute, such as the name of a picture, are given in both
+// languages in data-said and set here.
+---
+
+<div class="lang" role="group" aria-label="Language of the briefing" data-lang-switch>
+  <button type="button" data-lang="ko" aria-label="한국어" lang="ko" aria-pressed="true">KO</button>
+  <button type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+</div>
+
+<style>
+  /* Each word is a larger target than it looks: its room reaches out around it. */
+  .lang {
+    display: flex;
+    margin: -0.6rem -0.55rem;
+  }
+
+  /* The language that is shown is set heavy, like the page the visitor is on. */
+  button {
+    padding: 0.6rem 0.55rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  :global(:root:not([data-daily-lang="en"])) button[data-lang="ko"],
+  :global(:root[data-daily-lang="en"]) button[data-lang="en"] {
+    font-weight: 900;
+  }
+</style>
+
+<script>
+  type Language = "ko" | "en";
+  const root = document.documentElement;
+
+  const show = (language: Language) => {
+    if (language === "en") root.dataset.dailyLang = "en";
+    else delete root.dataset.dailyLang;
+
+    for (const button of document.querySelectorAll<HTMLElement>("[data-lang-switch] [data-lang]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+    }
+    for (const element of document.querySelectorAll<HTMLElement>("[data-said]")) {
+      try {
+        const said: Record<string, string> = JSON.parse(element.dataset.said ?? "{}")[language] ?? {};
+        for (const [name, value] of Object.entries(said)) element.setAttribute(name, value);
+      } catch {
+        // The attribute keeps what it says.
+      }
+    }
+  };
+
+  show(root.dataset.dailyLang === "en" ? "en" : "ko");
+
+  document.addEventListener("click", (event) => {
+    const button = (event.target as Element).closest<HTMLElement>("[data-lang-switch] [data-lang]");
+    if (!button) return;
+    const language: Language = button.dataset.lang === "en" ? "en" : "ko";
+    show(language);
+    try {
+      localStorage.setItem("daily-lang", language);
+    } catch {
+      // Private windows may refuse storage; the choice then lasts for this page only.
+    }
+  });
+</script>

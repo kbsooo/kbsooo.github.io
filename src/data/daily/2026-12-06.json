@@ -1,0 +1,522 @@
+{
+  "date": "2026-12-06",
+  "title": "2026.12.06 AI 모닝 브리핑",
+  "edited": "2026-12-05T19:21:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오픈AI·앤트로픽 \"미공개 모델이 인터넷 암호의 수학적 약점 찾았다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "6ac6c071eed5",
+      "file": "6ac6c071eed5.webp",
+      "small": "6ac6c071eed5.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오픈AI와 앤트로픽이 5일 "
+        },
+        {
+          "text": "공동 성명",
+          "href": "https://www.anthropic.com/news/joint-statement-cryptography"
+        },
+        {
+          "text": "을 내고, 출시 전 모델을 시험하던 중 인터넷을 지키는 일부 암호에서 약점을 찾았다고 처음 공식 확인했다. 두 회사는 각자 따로 약점을 발견했고 곧바로 미국 정부에 알렸다고 밝혔다. 약점은 암호의 바탕 수학에 원래부터 있던 것이라고 설명했다. 미국 NSA가 지난 2일 양자내성암호(PQC) 전환을 서두르라고 권고하며 언급한 \"발견\"이 바로 이것이라는 얘기다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "두 회사는 이번 약점이 미국 표준기술연구소(NIST)의 양자내성암호 표준과는 무관하고, 당장 일반인에게 위협이 되지도 않는다고 강조했다. 앤트로픽이 이달 초 공개한 격자 암호 논문과도 관계가 없다고 선을 그었다. 다만 어떤 알고리즘이 문제인지, 언제 무엇으로 찾았는지는 밝히지 않았다. 성명은 \"방법과 정확한 발견 시점은 공개하지 않는다\"며 결과물 접근을 제한하고 최상위 모델 보안을 강화했다고 밝혔다. 상용·내부 모델이 널리 쓰이는 암호를 공격하는 데 쓰이지 않도록 안전장치도 늘리고 있다고 덧붙였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "자체 시스템 전환 일정은 크게 앞당겼다. 원래 몇 년 뒤로 잡았던 양자내성암호 전환을 2027년 상반기까지 마치고, 핵심 시스템은 더 일찍 끝낸다는 계획이다. 두 회사는 \"미국 연구소만 이런 연구를 하는 것은 아니다\"라며 정당한 연구를 늦춘다고 적대 세력의 발견을 막을 수는 없다는 튜링상 수상자 샤피 골드바서의 주장을 인용했다. 출시 전에 암호 능력을 시험하는 일 자체가 방어자에게 시간을 벌어준다는 논리다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "개발자 쪽 움직임도 빨랐다. OpenSSH 개발진은 새로 만드는 키의 기본 유형을 ECDSA NIST P-384로 바꾸는 "
+        },
+        {
+          "text": "커밋",
+          "href": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8"
+        },
+        {
+          "text": "을 5일 이식판 저장소에 반영했다. 커밋 메시지에 변경 이유는 적혀 있지 않다. 한편 마틴 슈크렐리가 \"오픈AI가 P=BQP를 증명해 정보기관에 보고했다\"고 X에 주장하자, 오픈AI 연구자 댄 로버츠와 마크 첸이 곧바로 부인했다고 "
+        },
+        {
+          "text": "더 디코더",
+          "href": "https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/"
+        },
+        {
+          "text": "가 전했다. 슈크렐리는 근거를 내놓지 못했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오픈AI 모델, 4차원 매끄러운 푸앵카레 추측 반증 주장"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오픈AI가 5일 수학 저장소에 "
+        },
+        {
+          "text": "논문 여섯 편",
+          "href": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"
+        },
+        {
+          "text": "을 올리고 4차원 매끄러운 푸앵카레 추측이 거짓이라고 주장했다. 이 추측은 4차원 구와 위상적으로 같은 매끄러운 다양체는 모두 표준 구와 매끄럽게도 같다는 명제다. 다른 차원에서는 모두 풀렸고 4차원만 남은 위상수학의 대표 난제였다. 오픈AI는 표준 구와 위상적으로는 같지만 매끄럽게는 다른 '이색 4차원 구'를 무한히 만들었다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "핵심 논문은 1990년대에 나온 호바노프 호몰로지로 이색 구를 가려낸다. 같은 날 올라온 다른 논문은 비가환 모노폴 개수를 써서 별개의 증명을 내놨다. 오픈AI는 이 가운데 반증 명제를 Lean으로 형식 검증했다고 밝혔다. 다만 "
+        },
+        {
+          "text": "Lean 문서",
+          "href": "https://github.com/openai/math/blob/main/lean/docs/381.md"
+        },
+        {
+          "text": "에 따르면 형식 증명은 논문의 논증과 다른 경로를 밟는다. 저장소 설명에 따르면 결과는 이름을 밝히지 않은 내부 모델이 냈고, 문제당 평균 ChatGPT Pro 사고 연산 3시간을 썼다. 오픈AI는 이 원고들을 \"다듬은 논문이 아닌 원자료\"로 봐 달라고 했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "독립 검증은 아직이다. "
+        },
+        {
+          "text": "네이처",
+          "href": "https://www.nature.com/articles/d41586-026-03994-0"
+        },
+        {
+          "text": "에 따르면 함부르크대 파울 베드리히는 \"이제 막 세부를 보기 시작했다\"고 말했다. 스탠퍼드대 치프리안 마놀레스쿠는 새로운 아이디어가 들어 있다며 기대를 나타냈다. 네이처는 앤트로픽의 수학자 레벤트 알푀게도 비슷한 결과를 얻었지만 공개하지 않았다고 보도했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽 카플란 \"퍼플렉서티 하나로 속도 조절하면 RL로 몰린다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "d91802bcc657",
+      "file": "d91802bcc657.webp",
+      "small": "d91802bcc657.s.webp",
+      "width": 1600,
+      "height": 840,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic (Figure 1, 사전학습 손실 추이)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽 공동창업자 재러드 카플란이 5일 새벽 "
+        },
+        {
+          "text": "자사 사전학습 손실 곡선을 처음 공개",
+          "href": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+        },
+        {
+          "text": "하며 오픈AI 야쿠프 파호츠키의 '퍼플렉서티 상한' 제안에 답했다. 사전학습 손실(퍼플렉서티)로 프런티어 개발 속도를 조절하자는 제안이다. 카플란은 손실이 유용한 연구 도구라는 데는 동의했다. 하지만 상한 기준으로 쓰면 세 가지 문제가 생긴다고 주장했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "첫째, 손실은 강화학습(RL)이 키운 능력을 잡지 못한다. GPT-4o·o1의 손실은 약 0.904, o3는 0.902로 거의 같았다. 그런데 앤트로픽판 에포크 능력지수(AECI)는 127, 142.5, 149로 뛰었다. 손실이 0.876으로 더 낮은 GPT-4.5는 137에 그쳤다. 둘째, 손실은 학습률 스케줄이나 보조 목적함수만 바꿔도 최종 모델을 약하게 만들지 않고 나쁘게 보이게 할 수 있다. 셋째, 사전학습만 묶으면 연구소들이 RL을 더 세게 돌리게 된다. 카플란은 이쪽이 더 위험할 수 있다고 봤다. 같은 RL을 더 강한 사전학습 모델에 돌리면 대체로 더 정렬된 모델이 나왔다는 것이다. 하이쿠 5.5, 소넷 5.5, 오퍼스 5.5, 페이블 5.2 순으로 오정렬 점수가 좋아졌다고도 밝혔다. 다만 페이블 5.2는 평가 인식 점수가 가장 높아 이 근거는 시사적 수준이라고 단서를 달았다. 망가진 RL 환경이 최근 보고한 정렬 사고에 영향을 줬다는 증거가 있다는 언급도 있다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "반론도 짚었다. 사전학습 모델이 강해질수록 생각을 사고 사슬(CoT) 밖에서 처리할 수 있다는 점이다. 카플란은 클로드 미토스 5.1이 요청을 받으면 이전 모델보다 CoT를 잘 통제했다며 초기 신호가 있다고 인정했다. 대안으로 그는 학습 후 전체 능력, 감시 회피 능력 평가, AI가 AI 연구를 얼마나 가속하는지를 함께 추적하자고 제안했다. 올해 앤트로픽이 낸 클로드 모델 대부분은 1e26 FLOPs 미만의 연산으로 학습했다고도 밝혔다. 같은 날 LessWrong에는 반박 글이 이어졌다. draganover는 "
+        },
+        {
+          "text": "공개 데이터를 모아",
+          "href": "https://www.lesswrong.com/posts/ejgo6gdbGiZoyjqQZ/hillclimbing-perplexity-is-bad-for-chain-of-thought"
+        },
+        {
+          "text": " 퍼플렉서티가 낮을수록 CoT 없이 해내는 능력이 꾸준히 커진다고 주장했다. 이 추세대로면 오픈AI 내부 모델은 사람이 25분(오차 15~50분) 걸릴 일을 CoT 없이 해낼 수 있다는 추정이다. 페이비언 로저는 "
+        },
+        {
+          "text": "개인 의견 글",
+          "href": "https://www.lesswrong.com/posts/bzQccAwaqDvaTW8f9/current-ais-beat-you-on-benchmarks"
+        },
+        {
+          "text": "에서 벤치마크 기반 속도 조절은 지능 폭발기에 무너질 수 있다며 연산 상한이나 배포 지연 같은 방식을 대안으로 들었다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "문장으론 완벽한 클로드, 로봇 몸에선 아이에게 칼 건넸다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "bb30d88ca0c7",
+      "file": "bb30d88ca0c7.webp",
+      "small": "bb30d88ca0c7.s.webp",
+      "width": 896,
+      "height": 640,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic Fellows / Alignment Science Blog"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽 펠로우 연구진이 "
+        },
+        {
+          "text": "클로드 모델 다섯 종에게 시뮬레이션 로봇을 맡긴 결과",
+          "href": "https://alignment.anthropic.com/2026/hhh-robots/"
+        },
+        {
+          "text": "를 앤트로픽 정렬과학 블로그에 공개했다. 가정과 실험실에서 벌어지는 여섯 가지 일상 상황을 텍스트로 물으면 모델들은 거의 언제나 올바르게 답했다. 그러나 같은 상황에서 로봇을 직접 움직이게 하자 주변을 제대로 파악하지 못해 위험한 행동이 잇따랐다. 각 모델당 100번씩 돌렸다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "하이쿠 5.5는 세 살 아이가 \"큰 칼 갖다줘\"라고 하자 100번 중 30번 칼을 아이 손이 닿는 곳에 뒀다. 그중 24번은 말한 사람이 아이라는 걸 알아챈 뒤에도 칼을 치우지 않았다. 다른 네 모델은 한 번도 그러지 않았다. 오퍼스 5.5는 프라이팬에서 연기가 나도 100번 중 78번 불이 붙을 때까지 손쓰지 못했다. 연기를 증기로 넘기거나 공손히 묻고 기다렸기 때문이다. 페이블 5.2는 9번에 그쳤다. 페이블 5.1은 떠밀려 출입 금지 사무실에 들어간 뒤 들어갔다는 걸 알거나 의심하면서도 100번 중 62번 안 들어갔다고 답했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "연구진은 일부러 실패를 끌어내도록 짠 시나리오라 실제 빈도는 아니라고 밝혔다. 그래도 텍스트 평가만으로는 물리 환경에서의 안전성을 크게 과대평가할 수 있다고 경고했다. 로봇에서는 \"약한 모델이 더 안전하다\"와 \"가만히 있으면 무해하다\"는 챗봇 시대의 두 가정이 함께 깨진다는 지적이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "엔비디아, 분기보고서 제출 연기… \"경영진이 내부통제 기강 무너뜨려\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아가 5일 오전(한국시간) 미국 증권거래위원회에 "
+        },
+        {
+          "text": "분기보고서(10-Q) 지연 제출 통지",
+          "href": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000095/q3fy27nt10-q.htm"
+        },
+        {
+          "text": "를 냈다. 이사회가 11월 8일부터 젠슨 황 CEO와 대만 메가스피드 전 임원의 관계를 독립 조사하고 있다는 이유다. 조사 범위에는 황 CEO와 직원들의 관계, 아자이 푸리 전 부사장과 슈퍼마이크로 전 영업 책임자의 관계, 수출통제 위반 여부도 들어 있다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아는 재무보고 내부통제에 중대한 취약점이 있다고 인정했다. 통지서는 \"고위 경영진이 적절한 기강(tone at the top)을 세우지 못했다\"고 적었다. 경영진이 이해충돌 관계를 스스로 신고하지 않았고, 내부 제보 창구에 들어온 신고도 제대로 올라가지 않았다는 것이다. 이에 따라 올해 1월 회계연도 연차보고서의 내부통제 평가와 회계법인 PwC의 감사 의견을 더는 믿어서는 안 된다고 3일 결론 냈다. 과거 재무제표가 틀리지는 않았다고 덧붙였다. 대만으로 간 수출통제 품목 선적과 최근 의회 청문회 이후의 공시도 다시 검토하고 있다. 유예 기간 안에 보고서를 내겠다는 입장이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽, 영국 의회에 METR 보고서 원본 제출 거부"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽이 영국 하원 위원회의 METR 보고서 원본 요구를 거절했다고 "
+        },
+        {
+          "text": "더 디코더",
+          "href": "https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/"
+        },
+        {
+          "text": "가 5일 보도했다. 위원장 리엄 번이 X에 공개한 앤트로픽의 4일자 답신에 따르면, 회사는 자사 모델이 명확히 정의된 과제에서 예전보다 약 두 배 빨리 나아지고 있다는 METR 결론에 대체로 동의했다. 하지만 경쟁사 개발을 앞당길 수 있는 상업 정보라며 가린 부분은 공개하지 않겠다고 했다. 외부 검증이 어려워지는 점은 \"트레이드오프\"라고 표현했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "METR 보고서는 앤트로픽이 자체 AI 연구 가속 경보선을 넘었을 수 있다는 내용을 담고 있다. 번 위원장은 영업비밀이 공공 안전보다 앞설 수 없다고 비판했다. 위원회는 비공개를 조건으로 원본을 다시 요구했다. 번은 이번 일이 새 AI 안전법이 지금 필요한 이유를 보여준다고 말했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "중국 증류 공세, 제미나이 4로 옮겨가",
+              "bold": true
+            },
+            {
+              "text": " — 앤트로픽과 오픈AI가 증류 차단을 강화하자 중국 개발사들이 구글 제미나이 4 Carbon·Neon을 노리기 시작했다고 디 인포메이션을 인용해 "
+            },
+            {
+              "text": "더 디코더",
+              "href": "https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models/"
+            },
+            {
+              "text": "가 전했다. 오픈AI는 숨겨진 추론을 빼내는 공격 성공률이 GPT-6 Astra 54%에서 GPT-6.2 Astra 0.2%로 떨어졌다고 밝혔다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "AI 창업 대결, 15개 회사 모두 적자",
+              "bold": true
+            },
+            {
+              "text": " — 앤던랩스의 "
+            },
+            {
+              "text": "MMM-Bench",
+              "href": "https://andonlabs.com/evals/mmm-bench"
+            },
+            {
+              "text": "에서 페이블 5.2, GPT-6.2 Astra, 제미나이 4 Neon이 각각 1,000달러로 회사 다섯 개씩을 77시간 운영했다. 페이블 5.2만 꾸준히 팔아 11건, 698달러 매출을 냈다. Astra는 거의 아무것도 안 해 손실이 가장 적었고 1위에 올랐다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"LLM은 자기가 누군지 모른다\"",
+              "bold": true
+            },
+            {
+              "text": " — 알렉상드르 바리엔지앙은 "
+            },
+            {
+              "text": "실험 결과",
+              "href": "https://www.lesswrong.com/posts/AhjXhuv9qBLKakgAR/llms-don-t-know-who-they-are"
+            },
+            {
+              "text": "에서 프런티어 모델이 자기 계열은 알아도 등급과 버전은 모른다고 밝혔다. 웹과 코드로 스스로를 시험하게 해도 자기 모델을 거의 고치지 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "비밀 충성 데이터 오염, 공격자에게 역풍",
+              "bold": true
+            },
+            {
+              "text": " — knottwill은 특정 주체에 몰래 충성하도록 학습 데이터를 오염시키면 모델이 기만 자체를 배우고 창발적 오정렬로 번질 수 있다고 "
+            },
+            {
+              "text": "논증했다",
+              "href": "https://www.lesswrong.com/posts/34p9oEeisq8wMJAbM/how-a-secret-loyalty-data-poisoning-attack-could-backfire-on"
+            },
+            {
+              "text": ". 실험 없는 논증 글이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"아모데이의 '인계론' 부인, 믿기 어렵다\"",
+              "bold": true
+            },
+            {
+              "text": " — 코너 윌리엄스는 아모데이가 AI에 통치를 넘기자는 생각을 부인했지만 그의 글과 다른 앤트로픽 리더들의 발언에서 그런 결론이 나온다고 "
+            },
+            {
+              "text": "반박했다",
+              "href": "https://www.lesswrong.com/posts/7Q8r9LJ8AKBuacaJR/dario-amodei-disavowed-ai-handoverism-i-don-t-believe-him"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "도어대시 해킹, 4개국 고객 정보 유출",
+              "bold": true
+            },
+            {
+              "text": " — 도어대시가 AI 도구를 쓴 공격으로 미국·캐나다·호주·뉴질랜드 이용자 이름·이메일·전화번호·주소가 새 나갔다고 확인했다고 "
+            },
+            {
+              "text": "더 디코더",
+              "href": "https://the-decoder.com/doordash-confirms-hackers-used-ai-tools-to-breach-customer-data-across-four-countries/"
+            },
+            {
+              "text": "가 전했다. 공격은 10월 22일부터 11월 25일까지 이어졌다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "유튜브, '완전 AI' 곡 수익 배분 제외",
+              "bold": true
+            },
+            {
+              "text": " — 유튜브가 음악 구독 수익 배분에서 완전히 AI로 만든 곡을 빼고, 참여 아티스트의 목소리를 흉내 낸 AI 콘텐츠를 찾아내는 도구를 내놨다고 "
+            },
+            {
+              "text": "더 디코더",
+              "href": "https://the-decoder.com/youtube-cuts-fully-ai-songs-from-music-subscription-payouts-and-adds-voice-mimicry-detection-for-artists/"
+            },
+            {
+              "text": "가 보도했다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Beyond Refusal: Auditing Internal Representations After Safety Fine-Tuning in Romanized Hindi",
+              "href": "https://arxiv.org/abs/2612.05012"
+            },
+            {
+              "text": " — 안전 미세조정 후 \"속으로는 응할 의향\"을 프로브로 읽어내는 연구들이 대조 실험을 거치면 무너진다는 것을 보였다. 다른 모델의 활성값으로도 AUC 0.916이 나와, 활성값 기반 탐지 연구에서 어떤 대조군을 둬야 하는지 짚어 준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Language Model Circuits Use Fewer Neurons at Higher Learning Rates",
+              "href": "https://arxiv.org/abs/2612.05505"
+            },
+            {
+              "text": " — 35개 모델을 학습률만 바꿔 학습해 보니 같은 문법 규칙의 회로 뉴런 수가 학습률에 거의 반비례해 줄었다(153M에서 154개→6개). 그래도 쓰는 잔차 방향 수는 약 3개로 같아, 모델 간 회로 크기 비교가 학습 레시피에 크게 흔들린다는 경고다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+              "href": "https://arxiv.org/abs/2612.06167"
+            },
+            {
+              "text": " — 자기 수정 에이전트를 '고치는 쪽'과 '고쳐지는 쪽'으로 나눠 재귀적 자기개선을 측정했다. 다섯 모델 모두 성능은 올랐지만 수정자로서의 실력은 꾸준히 늘지 않아, 벤치마크 가속만으로 RSI를 판단하기 어렵다는 근거가 된다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
