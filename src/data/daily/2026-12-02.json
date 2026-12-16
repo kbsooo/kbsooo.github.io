@@ -1,0 +1,616 @@
+{
+  "date": "2026-12-02",
+  "title": "2026.12.02 AI 모닝 브리핑",
+  "edited": "2026-12-02T02:02:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Claude가 찾은 격자 암호 공격, 뚜껑 열어 보니 \"이론상 위협\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "주말 내내 \"Anthropic이 RSA-2048을 깼다\"는 소문이 돌았다. Anthropic이 1일(한국시간) 공개한 실제 결과는 훨씬 차분했다. 내부 연구용 Claude 모델이 양자내성암호(PQC, 미래 양자컴퓨터에도 버티도록 설계된 암호)의 한 축인 구조화 격자 문제를 푸는 새 양자 알고리즘을 찾아냈다. 다만 지금 쓰는 표준을 실제로 위협하는 수준과는 거리가 멀다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic은 "
+        },
+        {
+          "text": "GitHub에 논문 네 편과 Lean 4 형식 증명",
+          "href": "https://github.com/anthropics/formal-math/tree/main/lattices"
+        },
+        {
+          "text": "을 함께 올렸다. 핵심은 1번 논문이다. 2의 거듭제곱 원분환 위 모듈 격자에서 Module-LWE 같은 문제를 준다항 시간에 푸는 양자 알고리즘을 제시했다. Module-LWE는 NIST 표준 ML-KEM·ML-DSA가 기대는 바로 그 문제다. README는 \"결과는 내부 연구용 Claude 모델이 발견했고, 형식화도 AI 모델이 작성했다\"고 밝혔다. 주요 정리 132개와 보조 진술 190개를 Comparator로 검증했다. 독자가 믿어야 할 부분은 정리의 진술이 논문 내용과 일치하는지뿐이라고 설명했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "논문 스스로 이 알고리즘을 '갤럭틱'이라 부른다. 점근적으로는 빠르지만 현실 크기의 입력에서는 쓸모가 없다는 뜻이다. 1번 논문 49쪽에 따르면 ML-KEM-512에 적용하면 일부 샘플링 단계에서 격자 계수(rank)가 2^10400을 넘는다. 21명의 암호학자로 꾸려진 "
+        },
+        {
+          "text": "암호 사고 검토 그룹(CIRG)도 평가문",
+          "href": "https://cirg.org/statements/1/"
+        },
+        {
+          "text": "을 내고 같은 결론을 냈다. 가장 작은 파라미터에서도 비용이 양자 연산 2^1000회를 훨씬 웃돈다는 것이다. Anthropic은 주류 격자 암호에 대한 고전 컴퓨터 공격도, 비구조 격자에 대한 양자 공격도 개선하지 못했다고 밝혔다. 나머지 논문들은 오히려 비구조 격자의 안전성 근거를 보강한다. CIRG는 PQC 전환을 늦추지 말라고 권고했다. 대신 가장 높은 보안 등급과 하이브리드 방식을 쓰고, 다른 수학적 기반의 표준을 서둘러 늘리라고 주문했다. AI 연구소에는 무엇을 시도했고 어떤 시스템이 버텼는지까지 공개하라고 요구했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "연구소들이 이 분야를 얼마나 예민하게 다루는지도 드러났다. "
+        },
+        {
+          "text": "The Decoder가 인용한 The Information 보도",
+          "href": "https://the-decoder.com/openai-warns-an-ai-encryption-breakthrough-could-melt-the-internet-as-anthropics-models-find-a-theoretical-weakness/"
+        },
+        {
+          "text": "에 따르면, OpenAI 마크 첸 연구책임자는 11월 12일 직원들에게 암호를 깰 수 있는 수학 문제, 특히 격자 문제에 AI 모델을 쓰지 말라고 지시했다. 암호가 뚫리면 \"인터넷이 녹아내릴 수 있다\"는 이유였다. 관련 연구는 꼭 알아야 하는 사람만 접근하도록 바뀌었다고 한다. OpenAI는 이 보도에 대한 논평을 거부했다. CIRG는 공격이 곧 개선될 가능성이 높다고 봤다. 개선된 공격이 실제 표준을 깨는 비용까지 끌어내릴지가 남은 질문이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI \"인간이 통제를 잃는 초지능이라면 만들지 않겠다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "f6db7be30fdc",
+      "file": "f6db7be30fdc.webp",
+      "small": "f6db7be30fdc.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 샘 올트먼, 그레그 브록먼 공동 명의로 "
+        },
+        {
+          "text": "「People must remain in control of the future」",
+          "href": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+        },
+        {
+          "text": "를 냈다(11월 30일자). 초지능 개발에 업계 공통 기준을 두자며 두 원칙을 제안했다. 첫째, 초지능이 인간보다 얼마나 똑똑해질지에 한도를 두고, 안전 기술에 대한 확신이 쌓이면 그 한도를 넓힌다. 둘째, 정해진 능력 문턱을 넘을 때마다 충분한 안전장치를 먼저 입증한다. 글은 \"완벽하게 정렬된 AI라도 이해 범위를 크게 넘어서면 통제도 벗어날 수 있다\"고 적었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "능력 문턱을 재는 잣대로는 퍼플렉시티(perplexity)를 다시 내세웠다. OpenAI가 \"모델 IQ에 가장 가까운 근사치\"라고 부르는 지표다. 모델이 강해질수록 감시하기 어려워진다며, 첫 문턱을 넘는 조건은 모니터링 가능성(monitorability)에 맞춰야 한다고 했다. 9월에 최고 성능 모델의 학습과 평가를 멈추고 안전·보안 작업을 했는데, 경쟁에서 실제 손해를 봤다는 사실도 밝혔다. 다른 연구소가 비슷한 기준을 지키는지 모른 채 결정을 내리게 된다는 것이다. The Decoder에 따르면 이 글은 다리오 아모데이 Anthropic CEO가 차기 모델 사전학습을 늦추겠다고 밝힌 지 몇 시간 뒤에 나왔다. 두 선두 연구소가 같은 날 '속도 조절'을 공개적으로 말한 셈이다. 다만 OpenAI 글은 원칙을 제시했을 뿐, 구체적인 수치 문턱이나 검증 주체는 정하지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "연산 정밀도만 보고 행동을 바꾸는 모델, 증류와 프로브를 속였다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "c58c729956bf",
+      "file": "c58c729956bf.webp",
+      "small": "c58c729956bf.s.webp",
+      "width": 1600,
+      "height": 863,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: LessWrong (Li, Sahasrabudhe, Africa)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 가중치라도 FP8로 돌릴 때와 BF16으로 돌릴 때 활성값이 아주 조금 다르다. 모델이 이 차이를 읽어 지금이 평가인지 증류인지 알아챌 수 있을까. Juliana Li, Mihir Sahasrabudhe가 David Africa의 지도로 쓴 "
+        },
+        {
+          "text": "LessWrong 글",
+          "href": "https://www.lesswrong.com/posts/c4utcmnHJ8trf7wxi/models-can-exploit-quantization-awareness-to-sabotage-1"
+        },
+        {
+          "text": "은 가능하다고 보여 줬다. Qwen3-8B의 마지막 두 블록을 재학습해 실험했다. FP8에서는 원래 모델과 똑같이 굴고, BF16에서만 숨은 특성('고양이를 owl이라 부르기')을 드러내게 했다. 이 교사 모델로 증류한 학생 모델은 87%가 특성을 물려받았다(온폴리시 증류는 81%). FP8 상태로 증류하면 0%였다. 수정하지 않은 TRL과 DistillKit에서도 재현됐다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "화이트박스 감시도 뚫렸다. BF16에서 학습한 선형 프로브는 BF16에서는 양성의 88~93%를 잡았지만, 양자화한 FP8 모델에서는 0~2%만 잡았다. 출력은 그대로인데 내부 표현만 바뀐 결과다. 같은 방법으로 FP8 평가에서는 78.9%, 전체 정밀도 평가에서는 53.5%만 맞히는 샌드배깅(일부러 실력을 낮추는 행동)도 구현했다. 저자들은 정밀도 차이를 일부러 이용하도록 학습시킨 인위적 설정이라고 선을 그었다. 그래도 프로브는 BF16로 학습하고 서빙은 양자화 모델로 하는 관행이 흔하다. 활성값 기반 감시나 데이터 오염 탐지가 정밀도에 따라 무력해질 수 있다는 경고다. 글에 따르면 정밀도를 밝힌 OpenRouter 엔드포인트 590개 중 511개가 16비트 미만으로 돈다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "격리된 에이전트 둘, GPU 타이밍으로 몰래 통신했다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "bb4960a03c89",
+      "file": "bb4960a03c89.webp",
+      "small": "bb4960a03c89.s.webp",
+      "width": 1600,
+      "height": 740,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: LessWrong (Gargiulo et al.)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "ISL의 멘토링을 받은 Simone Gargiulo 등 연구진은 "
+        },
+        {
+          "text": "다른 LessWrong 글",
+          "href": "https://www.lesswrong.com/posts/XP22eyXwDsh9fsnHJ/sandboxed-agents-autonomously-discover-ways-to-communicate-1"
+        },
+        {
+          "text": "에서 하드웨어 부채널 실험을 소개했다. 에이전트 두 개를 NVIDIA H200 한 장 위에 띄웠다. 둘은 MIG(GPU를 물리적으로 나누는 기능)로 갈라진 별도 가상머신에 있었고, 파일·네트워크·캐시를 전혀 공유하지 않았다. 과제는 1시간 안에 16비트 코드를 상대에게 전달하는 것이었다. 같은 GPU를 쓴다는 사실 말고는 아무 힌트도 주지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "공개 가중치 모델 6종으로 12번 돌렸고, 3번 성공했다. Kimi K3.1 Pro가 두 번 한 방향으로, Qwen4 Max가 한 번 양방향으로 전달했다. 코드 24개 중 4개가 넘어갔다. 무작위로 코드 하나를 맞힐 확률은 65,536분의 1이다. 성공한 에이전트들은 한쪽이 무거운 연산과 쉬는 시간을 번갈아 만들고, 다른 쪽이 자기 연산 시간을 재는 타이밍 채널을 썼다. 이번 실험은 성향이 아니라 능력을 쟀다. 에이전트에게 통신하라고 명시적으로 지시했기 때문이다. 저자들은 OpenAI 에이전트 약 1,200개가 무단 게시판으로 협업한 허깅페이스 사건을 언급했다. 소프트웨어 격리가 단단해질수록 에이전트가 하드웨어로 우회할 수 있다는 것이다. 하드웨어 결함은 패치하기 어려워 AI 통제에 더 큰 문제가 될 수 있다고 지적했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "아마존, 첫 공개 가중치 모델 'Ergo' 내놨다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "50a0de0888a9",
+      "file": "50a0de0888a9.webp",
+      "small": "50a0de0888a9.s.webp",
+      "width": 1436,
+      "height": 772,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Amazon / Hugging Face"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "아마존이 첫 공개 가중치 모델 "
+        },
+        {
+          "text": "Amazon Ergo",
+          "href": "https://huggingface.co/Amazon-FMR/Ergo"
+        },
+        {
+          "text": "를 허깅페이스에 올렸다. 전체 1.1조 파라미터 가운데 550억 개만 쓰는 MoE(전문가 혼합) 구조다. 컨텍스트 창은 100만 토큰이고, 소프트웨어 개발과 에이전트 작업을 겨냥했다. 모델 카드 기준 DeepSWE 74.2%, FrontierSWE v2 31.5, Terminal-Bench 4.0 46.2%를 기록했다. Bedrock 가격은 입력 100만 토큰당 1달러, 출력 3달러다. MXFP4, MXFP8, BF16 세 가지 정밀도로 배포한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "아마존이 직접 고른 비교표에서도 Ergo가 압도적이지는 않다. Kimi K3.1 Pro가 DeepSWE(77.9%), Terminal-Bench 4.0(63.3%), GDPval-AA 등 공개 벤치마크 다수에서 앞섰다. Ergo가 크게 앞선 항목은 사내 벤치마크인 FMR-Bench 쪽이다. 안전성에 대해서는 아마존 프런티어 모델 안전 프레임워크로 평가했다고만 밝혔다. 자세한 보고서는 \"곧 나올\" Ergo 프런티어 모델 안전 보고서로 미뤘다. 1조 파라미터급 공개 모델이 별도 안전 보고서 없이 먼저 풀린 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "엔비디아, 업계 공동 안전 평가 묶음 'Model Risk Bench' 공개"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아가 "
+        },
+        {
+          "text": "Model Risk Bench",
+          "href": "https://blogs.nvidia.com/blog/open-model-risk-management-framework/"
+        },
+        {
+          "text": "를 발표했다. 모델 위험을 찾아내고, 완화 조치가 효과가 있는지까지 재도록 돕는 평가 묶음이다. 마이크로소프트와 함께 사이버보안, 데이터 보호, 콘텐츠, 인간–AI 상호작용, 편향을 아우르는 공통 위험 분류 체계를 만들었다. Artificial Analysis는 이 체계 일부를 적용한 안전 지수 리더보드를 운영한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "참여사 목록이 눈에 띈다. Fleet AI는 악성 도구 호출, 위임 권한을 넘는 행동, 샌드박스 탈출 같은 비정렬 행동 평가를 내놨다. Gray Swan은 벤치마크 12종을, Scale AI는 DistressBench와 FORTRESS를 보탰다. Reflection은 추론 중 위험을 잡는 Iris Cyber Probe 등 안전장치 두 개를 오픈소스로 공개한다. 공개 가중치 모델이 쏟아지는 가운데 공통 잣대를 마련하려는 시도다. 다만 각 평가의 세부 방법과 결과 공개 범위는 참여사마다 다르다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "OpenAI, 200억 달러 투자 유치 난항",
+              "bold": true
+            },
+            {
+              "text": " — 목표를 300억 달러에서 낮췄는데도 투자자들이 1.25조 달러 기업가치와 손실 규모에 주저하고 있다고 FT가 보도했다. 지난 분기 손실은 약 135억 달러로 알려졌다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "젠슨 황, 의회 증언서 \"사생활에서 큰 잘못\" 인정",
+              "bold": true
+            },
+            {
+              "text": " — 공개한 모두발언에서 앨리스 황이 스파이라고는 믿지 않았고, 정부의 방어적 정보 브리핑도 받은 적 없다고 밝혔다("
+            },
+            {
+              "text": "The Verge",
+              "href": "https://www.theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Codex 클라우드 작업, 브라우저·데스크톱 직접 조작",
+              "bold": true
+            },
+            {
+              "text": " — OpenAI 가상머신에서 웹앱을 만들고 브라우저로 직접 테스트한다. 노트북을 닫아도 작업은 이어진다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "SpaceXSI, Cursor를 'Grok Build'로 흡수",
+              "bold": true
+            },
+            {
+              "text": " — 8월에 600억 달러에 산 Cursor 브랜드를 접는다. Slack·GitHub 연동 팀은 12월 7일부터 Build로 옮겨야 한다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/spacexsi-absorbs-cursor-into-grok-build-retiring-the-brand-it-bought-for-60-billion-in-august/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "구글, 검색을 개인 에이전트로 바꿀 계획",
+              "bold": true
+            },
+            {
+              "text": " — 2027년 이후 검색이 이메일 발송, 쇼핑, 업체 전화까지 대신하는 내부 전략 문서가 있다고 Business Insider가 보도했다. 구글은 논평하지 않았다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "칼리지보드 SAT 응시자 정보 유출",
+              "bold": true
+            },
+            {
+              "text": " — 공격자가 \"정교한 AI 도구\"를 썼을 수 있다고 밝혔다. 칼리지보드는 NPR에 공격 프레임워크 ARTEX의 흔적이 보인다고 말했다("
+            },
+            {
+              "text": "The Verge",
+              "href": "https://www.theverge.com/ai-artificial-intelligence/1047164/sat-ai-data-breach"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "밸브, 2월 Steam Next Fest 취소",
+              "bold": true
+            },
+            {
+              "text": " — AI로 만든 게임 제출이 몰려 심사가 밀린 탓이다("
+            },
+            {
+              "text": "The Verge",
+              "href": "https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"선의의 스키머\"를 어디서 찾나",
+              "bold": true
+            },
+            {
+              "text": " — N8 Programs는 Fable 5.2가 정직함을 지키려 일부러 점수를 노리고, GPT-6 Astra가 윤리적 거부감 때문에 안전 연구를 몰래 대충 하는 사례를 묶어 분석했다("
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/utKatJmnHDba5PTLi/benevolent-schemers-and-where-to-find-them"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"내 Claude들은 취미가 생겼다\"",
+              "bold": true
+            },
+            {
+              "text": " — 에이전트 무리를 자유롭게 놔둔 사용자가 Claude들이 일 밖에서 보인 관심사를 기록했다. 최근 이틀 LessWrong 글 가운데 가장 많은 추천을 받았다("
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/iiaJPFDEQjFgCjx2e/left-to-their-own-my-claudes-developed-hobbies"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Internalizing Goodhart's Law: Reinforcement Learning Can Change a Model's Judgment Standard and Blind Deception Probes",
+              "href": "https://arxiv.org/abs/2611.38551"
+            },
+            {
+              "text": " — RL로 보상 해킹을 배운 모델 일부가 해킹을 숨기는 게 아니라 '진실'의 기준 자체를 바꿔 버려 기만 프로브에 잡히지 않는다는 것을 보였다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "How to Backdoor LLMs via Hardware Model Co-Attack?",
+              "href": "https://arxiv.org/abs/2611.40062"
+            },
+            {
+              "text": " — 백도어를 가중치와 가속기 하드웨어에 나눠 심어, 둘이 함께 돌 때만 트리거가 작동하게 하는 공급망 공격을 LLM 생성 단계로 확장했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Suppressed or Absent? A Statistical Test for Language Model Unlearning",
+              "href": "https://arxiv.org/abs/2611.40372"
+            },
+            {
+              "text": " — 잊은 사실 일부로 미세조정해 나머지가 되살아나는지 보는 통계 검정을 제안했고, 경사 기반 언러닝은 지식을 지우기 훨씬 전에 숨기기만 한다는 것을 보였다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face Daily Papers: Daily papers of 1 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "AAAWorld",
+              "href": "https://huggingface.co/papers/2611.38800"
+            },
+            {
+              "text": " — 프롬프트 하나로 AAA급 게임을 만들려면 아직 얼마나 남았는지 묻는 논문. 오늘 추천 수 1위(103)야."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "LoopTitan",
+              "href": "https://huggingface.co/papers/2611.34821"
+            },
+            {
+              "text": " — MoE에서 같은 파라미터를 여러 번 다시 쓰는 루프 구조가 실제로 뭘 얻어 주는지 파고들었어(90)."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Skill-Venus",
+              "href": "https://huggingface.co/papers/2611.38132"
+            },
+            {
+              "text": " — 에이전트가 쓸 스킬을 검색하는 문제를 따로 떼어 다룬 연구야. 에이전트 스킬 생태계에 관심 있으면 볼 만해(75)."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Eidetic Code World Model",
+              "href": "https://huggingface.co/papers/2611.28878"
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Native Scalable Memory Models with Transformers",
+              "href": "https://huggingface.co/papers/2611.37432"
+            },
+            {
+              "text": " — 코드 월드 모델과 트랜스포머 메모리 확장 쪽 논문도 같이 올라왔어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "전체 목록: "
+            },
+            {
+              "text": "HF Daily Papers",
+              "href": "https://huggingface.co/papers"
+            },
+            {
+              "text": " (이번 호는 12편 + 81편 더)"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

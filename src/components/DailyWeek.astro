@@ -1,0 +1,148 @@
+---
+// Days as small sheets hung on the wall, seven to a row, each in the colour of
+// its day of the week. A day that has a briefing opens it; the others only
+// keep their place.
+import { dayName, dayOfMonth, dayOn, hrefOf, inEnglish, leadOf, longDate, toneOf } from "../lib/daily";
+
+interface Props {
+  /** Dates in rows of seven, Sunday first. A blank keeps a place empty. */
+  dates: (string | null)[];
+  /** The day the page shows: its sheet is open, down to the briefing below it. */
+  open?: string;
+  /** The day to set in heavy figures where no day is open. */
+  marked?: string;
+  /** "row" is one week with the names of its days; "month" is a calendar, smaller. */
+  size?: "row" | "month";
+}
+
+const { dates, open, marked, size = "row" } = Astro.props;
+
+const cells = dates.map((date) => {
+  if (date === null) return null;
+  const day = dayOn(date);
+  return {
+    date,
+    tone: toneOf(date),
+    figure: dayOfMonth(date),
+    name: dayName(date).slice(0, 3),
+    href: day ? hrefOf(date) : undefined,
+    label: day ? [longDate(date), leadOf(day)].filter(Boolean).join(". ") : undefined,
+    // The same name with the headline in English, where the day has English.
+    labelEn: day && inEnglish(day) ? [longDate(date), leadOf(day, "en")].filter(Boolean).join(". ") : undefined,
+  };
+});
+---
+
+<ol class:list={["week", `week--${size}`]}>
+  {
+    cells.map((cell) =>
+      cell === null ? (
+        <li class="week__blank" aria-hidden="true" />
+      ) : (
+        <li
+          data-tone={cell.tone}
+          class:list={{ "is-open": cell.date === open, "is-marked": cell.date === (open ?? marked), "is-still": !cell.href }}
+        >
+          {cell.href ? (
+            <a
+              href={cell.href}
+              aria-label={cell.label}
+              data-said={
+                cell.labelEn &&
+                JSON.stringify({ ko: { "aria-label": cell.label }, en: { "aria-label": cell.labelEn } })
+              }
+              aria-current={cell.date === open ? "page" : undefined}
+            >
+              <span class="week__figure">{cell.figure}</span>
+              {size === "row" && <span class="week__name">{cell.name}</span>}
+            </a>
+          ) : (
+            <span class="week__still">
+              <span class="week__figure">{cell.figure}</span>
+              {size === "row" && <span class="week__name">{cell.name}</span>}
+            </span>
+          )}
+        </li>
+      ),
+    )
+  }
+</ol>
+
+<style>
+  .week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  /* A day is a field of its colour, whatever it hangs on: what is written on it is black. */
+  .week li:not(.week__blank) {
+    display: flex;
+    background: var(--field);
+    color: #000;
+  }
+
+  .week a,
+  .week__still {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+    padding: clamp(0.4rem, 0.9vw, 0.85rem) clamp(0.3rem, 0.9vw, 0.85rem) clamp(0.35rem, 0.8vw, 0.7rem);
+    text-decoration: none;
+  }
+
+  .week__figure {
+    font-family: var(--font-narrow);
+    font-size: clamp(2.25rem, 6.6vw, 6.5rem);
+    font-weight: 200;
+    line-height: 0.78;
+    letter-spacing: -0.01em;
+  }
+
+  .week__name {
+    font-size: clamp(0.6875rem, 1vw, 0.875rem);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  /* The figures of a day grow heavy under the pointer, and stay heavy for the
+     day that is shown. */
+  .week a:hover .week__figure,
+  .week a:focus-visible .week__figure,
+  .is-marked .week__figure {
+    font-weight: 900;
+  }
+
+  .week a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* A day without a briefing: not yet come, or none was written. */
+  .is-still .week__figure,
+  .is-still .week__name {
+    opacity: 0.3;
+  }
+
+  /* The row of a week ends a little above what follows it. The open day
+     reaches down to it: its sheet runs on into the briefing, in one colour. */
+  .week--row li {
+    margin-bottom: var(--gap);
+  }
+
+  .week--row li.is-open {
+    margin-bottom: 0;
+  }
+
+  .week--month .week__figure {
+    font-size: clamp(1.5rem, 3.6vw, 3.25rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .week__figure {
+      transition: font-weight 0.25s ease;
+    }
+  }
+</style>

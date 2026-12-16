@@ -1,8 +1,18 @@
 name: GitHub Pages
 
+# The site is built and published on every push to main. Twice a day, and when
+# started by hand, the daily briefings are first copied from Notion
+# (scripts/sync-daily.mjs) and put into English (scripts/translate-daily.mjs);
+# what changed is committed to main by the workflow itself and published in the
+# same run.
 on:
   push:
     branches: [main]
+  schedule:
+    # 06:00 and 11:40 in Korea (cron is in UTC). The briefing is written a
+    # little after 04:00 and is often revised late in the morning.
+    - cron: "0 21 * * *"
+    - cron: "40 2 * * *"
   workflow_dispatch:
 
 jobs:
@@ -12,15 +22,22 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     permissions:
-      contents: read
+      # To commit the briefings.
+      contents: write
       pages: write
       id-token: write
+    # One run at a time, and none is cut short: a run that has committed the
+    # briefings must also publish them.
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     steps:
+      # The newest commit of the branch, not the one that started the run: a
+      # run that waited its turn must not publish an older state of the site.
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -33,6 +50,43 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # The token is given to this step only.
+      - name: Copy the daily briefings from Notion
+        if: github.event_name != 'push'
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: node scripts/sync-daily.mjs
+
+      # The briefings are written in Korean; Claude writes the English that is
+      # shown beside them. The key is given to this step only. The English is
+      # an addition: if this step fails, the briefings still go up in Korean,
+      # and the next run asks again for what is missing.
+      - name: Put the daily briefings into English
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/translate-daily.mjs
+
+      - name: Commit the daily briefings
+        if: github.event_name != 'push'
+        run: |
+          git add -- src/data/daily public/media/daily
+          if git diff --cached --quiet; then
+            echo "Nothing new in Notion."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "daily: copy the briefings from Notion"
+          # If main moved while this run was working, put the commit on top of it.
+          git push origin "HEAD:$GITHUB_REF_NAME" || {
+            git fetch --depth=50 origin "$GITHUB_REF_NAME"
+            git rebase FETCH_HEAD
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          }
 
       - name: Build site
         run: npm run build

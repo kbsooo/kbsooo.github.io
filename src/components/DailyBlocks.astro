@@ -1,0 +1,39 @@
+---
+// The text of one part of a briefing: paragraphs, lists, and the few other
+// kinds of block a page may hold.
+import DailyText from "./DailyText.astro";
+import type { Block } from "../lib/daily";
+
+interface Props {
+  blocks: Block[];
+}
+
+const { blocks } = Astro.props;
+---
+
+{
+  blocks.map((block) => {
+    // prettier-ignore
+    if (block.type === "paragraph") return <p><DailyText runs={block.text} /></p>;
+    // prettier-ignore
+    if (block.type === "heading") return <h4><DailyText runs={block.text} /></h4>;
+    // prettier-ignore
+    if (block.type === "quote") return <blockquote><DailyText runs={block.text} /></blockquote>;
+    // prettier-ignore
+    if (block.type === "code") return <pre><code>{block.text}</code></pre>;
+    if (block.type === "list") {
+      const List = block.ordered ? "ol" : "ul";
+      return (
+        <List class:list={{ numbered: block.ordered }}>
+          {block.items.map((item) => (
+            <li>
+              <DailyText runs={item.text} />
+              {item.children.length > 0 && <Astro.self blocks={item.children} />}
+            </li>
+          ))}
+        </List>
+      );
+    }
+    return null;
+  })
+}

@@ -18,11 +18,14 @@ const { title = site.brand, description = site.bio, contact = true } = Astro.pro
 const nav = [
   { href: "/about/", label: "About" },
   { href: "/research/", label: "Research" },
+  { href: "/daily/", label: "Daily" },
   { href: "/contact/", label: "Contact" },
 ];
 
 const trimSlash = (path: string) => path.replace(/\/$/, "");
 const currentPath = trimSlash(Astro.url.pathname);
+// A page under a section, such as one day of Daily, belongs to that section.
+const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPath.startsWith(href);
 ---
 
 <!doctype html>
@@ -46,6 +49,10 @@ const currentPath = trimSlash(Astro.url.pathname);
         const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : system;
       })();
+      // The same for the language of the daily briefings: Korean, unless the visitor asked for English.
+      try {
+        if (localStorage.getItem("daily-lang") === "en") document.documentElement.dataset.dailyLang = "en";
+      } catch {}
     </script>
   </head>
   <body>
@@ -54,7 +61,7 @@ const currentPath = trimSlash(Astro.url.pathname);
       <nav class="topbar__nav" aria-label="Pages">
         {
           nav.map(({ href, label }) => (
-            <a href={href} aria-current={trimSlash(href) === currentPath ? "page" : undefined}>
+            <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
               {label}
             </a>
           ))
@@ -108,6 +115,10 @@ const currentPath = trimSlash(Astro.url.pathname);
         const watcher = new ResizeObserver(pin);
         for (const sheet of sheets) watcher.observe(sheet);
         window.addEventListener("resize", pin);
+        // Each sheet is told where it holds before any of them begins to hold.
+        // A tall sheet held at the top of the window, even for a moment, is
+        // pushed down its page, and a link to a place inside it lands wrong.
+        pin();
         root.classList.add("stacks");
       }
     </script>

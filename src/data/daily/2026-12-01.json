@@ -1,0 +1,648 @@
+{
+  "date": "2026-12-01",
+  "title": "2026.12.01 AI 모닝 브리핑",
+  "edited": "2026-12-01T02:02:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic, 다음 모델 사전학습 1월로 미뤘다… 아모데이 \"AI 개발에 속도 제한 법제화하자\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "b8f2d85c3a8a",
+      "file": "b8f2d85c3a8a.webp",
+      "small": "b8f2d85c3a8a.s.webp",
+      "width": 1600,
+      "height": 800,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Dario Amodei"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "다리오 아모데이 Anthropic CEO가 30일(현지시간) 에세이 "
+        },
+        {
+          "text": "「We Must Pace the Frontier, Part 2」",
+          "href": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        },
+        {
+          "text": "를 냈다. 차세대 모델 사전학습을 최소 6주, 11월에서 1월로 미뤘다고 밝혔다. 모델 가중치를 지키는 보안과 정렬 품질을 끌어올릴 시간을 벌기 위해서다. 아모데이는 이번 연기가 \"보안·안전 사고나 사고 정황 때문이 아니\"라고 못 박았다. 1월까지 진전이 만족스럽지 않으면 연기를 늘리겠다고 했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구체적인 조치도 내놨다. 프런티어 모델을 새로 학습하면 처음 14일 동안은 다음 모델의 능력을 높이는 연구에 쓰지 않는다. 모델이 곧바로 후속 모델을 개선하는 재귀적 자기개선(RSI) 고리를 끊으려는 실험이다. 정렬·보안처럼 안전에 직결된 일에는 바로 쓸 수 있다. RL·사전학습·추론 팀에서 수십 명을 정렬·보안·모니터링 업무로 옮겼고, 이번에 100명 넘게 더 옮긴다. 오용 분류기가 기대에 못 미쳐 새 프런티어 모델의 일반 출시를 미뤘다. 내부 배포도 늦춘 모델이 있다. 사내 시스템에서는 보안 문제 1만 8000여 건을 찾아 고쳤다. 가중치 탈취를 막는 고립된 연산 클러스터도 쓰기 시작했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "입법 제안은 다섯 갈래다. 내부 학습·배포까지 포함한 위험 평가 의무화, 정부나 인가 기관의 강제 시험과 출시 차단 권한, '직원 수준 접근권'을 가진 상주 평가자 의무화가 들어갔다. 여기에 더 강한 모델을 60~90일 동안 차기 모델 개발에 쓰지 못하게 하는 '대기 기간', 안전 요건을 못 채운 모델의 학습·배포를 막는 능력 기준이 더해졌다. 연방법은 주법보다 약한 '천장'이 아니라 '바닥'이어야 한다고도 했다. 반응은 엇갈린다. 알렉 웨스트오버와 네이선 셰필드는 LessWrong 글 "
+        },
+        {
+          "text": "「Safety-case-based pacing is not the right way to pace right now」",
+          "href": "https://www.lesswrong.com/posts/WdXReKtDwu4dyALwY/safety-case-based-pacing-is-not-the-right-way-to-pace-right"
+        },
+        {
+          "text": "에서 위험한 배포만 막는 방식은 브레이크를 너무 늦게 밟는 셈이라고 지적했다. 아모데이가 높이 평가한 OpenAI식 퍼플렉시티 상한도 검증대에 올랐다. 블라디미르 이바노프는 "
+        },
+        {
+          "text": "오픈 웨이트 모델 19개를 분석한 글",
+          "href": "https://www.lesswrong.com/posts/M72yCCqN7B5zN7Bb3/at-fixed-perplexity-open-weight-models-improve-52-95-ci-35"
+        },
+        {
+          "text": "에서 퍼플렉시티가 같아도 후속 학습 덕에 능력은 프런티어 속도의 52%(95% CI 35~75%)로 계속 오른다고 추정했다. 상한을 걸어도 진보 속도를 절반 정도밖에 못 늦춘다는 뜻이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "양자내성암호 흔드는 Anthropic 암호 해독 결과, 논문 제목 먼저 새어 나왔다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "83a83bc07c82",
+      "file": "83a83bc07c82.webp",
+      "small": "83a83bc07c82.s.webp",
+      "width": 1080,
+      "height": 1478,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Andrew Curran/X (CIRG 사이트 화면)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Claude가 찾아낸 것으로 알려진 Anthropic의 격자 암호 해독 결과가 공개를 앞두고 윤곽을 드러냈다. 논문 제목은 \"Quasi-Polynomial Quantum Algorithms for Integral Lattices and Module Lattices of Small Rank Over Power-of-Two Cyclotomic Rings\"다. 원고를 미리 봤다는 암호학자 나딤 코베이시가 "
+        },
+        {
+          "text": "X에 올린 글",
+          "href": "https://x.com/kaepora/status/2127356379153211694"
+        },
+        {
+          "text": "과 제목 해시가 발단이었다. 누리꾼들이 AI로 후보 문장을 대입해 해시를 풀어냈다. 코베이시는 결과가 \"매우 중대하다\"며 \"전부 Claude에게 프롬프트를 넣어 발견한 것으로 보인다\"고 했다. RSA와는 무관하고, 지금 운영 중인 비트코인·이더리움에도 영향이 없다고 덧붙였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "스콧 애런슨 텍사스대 교수는 "
+        },
+        {
+          "text": "블로그",
+          "href": "https://scottaaronson.blog/?p=10405"
+        },
+        {
+          "text": "에서 결과가 맞다면 Ring-LWE·Module-LWE 문제가 더는 양자 컴퓨터로 풀기 어렵다고 볼 수 없다고 풀이했다. 미국 NIST가 2022년 표준으로 정한 구조화 격자 방식이 바로 이 문제에 기댄다. 잭 케이블은 ML-KEM, ML-DSA, Falcon이 양자 공격자 앞에서 깨질 수 있다고 정리했다. 다만 당장 위험하지는 않다. 공격에는 대규모 양자 컴퓨터가 필요하고, 알고리즘 상수가 커서 실용성이 떨어진다. 애런슨은 업계가 키가 더 큰 일반 LWE 계열로 물러서야 할 것이라고 내다봤다. 앞서 "
+        },
+        {
+          "text": "앤드루 커런",
+          "href": "https://x.com/AndrewCurran_/status/2127127873802911864"
+        },
+        {
+          "text": "은 이 결과가 17일 MIT에서 비공개로 열린 격자 워크숍에서 먼저 공유됐다고 주장했다. 일정표에 있던 'Anthropic 결과 이해하기' 패널 이름은 나중에 지워졌다. Anthropic은 아직 논문과 공식 발표를 내지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "18년 묵은 서버 펌웨어 원격 실행 버그, 미공개 Claude가 찾아냈다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "9268ba03d5af",
+      "file": "9268ba03d5af.webp",
+      "small": "9268ba03d5af.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic은 미공개 내부 연구 모델로 서버 펌웨어의 원격 코드 실행 취약점 CVE-2026-97631을 찾아 고쳤다고 "
+        },
+        {
+          "text": "30일 밝혔다",
+          "href": "https://www.anthropic.com/research/server-firmware-vulnerability"
+        },
+        {
+          "text": ". 대부분의 서버 펌웨어가 기반으로 삼는 오픈소스 EDK II의 네트워크 부팅(PXE) 드라이버에 있던 버그다. 운영체제와 Secure Boot가 뜨기 전에 실행되는 코드라 피해가 클 수 있다. 조작한 ICMP 오류 메시지 하나로 504바이트 버퍼를 넘쳐 쓰게 만든다. 심각도는 CVSS 4.0 기준 9.5점이다. 2008년 4월부터 모든 릴리스에 있었고, 감사와 퍼징을 18년 동안 견뎠다. 모델은 패치와 단위 테스트, 백포트, 탐지 규칙까지 만들었다. 수정본은 10월 15일 병합됐다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "눈여겨볼 대목은 따로 있다. 구글 팀도 자사 모델로 같은 버그를 거의 같은 시기에 따로 찾았다. Anthropic은 이런 '동시 발견'이 잦아질 것이라며 공격자도 같은 도구를 쓸 수 있다고 경고했다. 발견과 패치 작성은 몇 시간, 며칠이면 끝나지만 실제 장비에 업데이트가 닿기까지는 몇 달이 걸린다. 그 사이 공격자는 공개된 패치를 거꾸로 분석해 익스플로잇을 만들 수 있다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "보상 해킹의 '원인 데이터'를 영향 함수로 찾아 지웠다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "c3a2e8d3193e",
+      "file": "c3a2e8d3193e.webp",
+      "small": "c3a2e8d3193e.s.webp",
+      "width": 1600,
+      "height": 1200,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Labyrinth Research/LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "신생 비영리 연구소 Labyrinth Research가 첫 성과를 "
+        },
+        {
+          "text": "LessWrong에 공개했다",
+          "href": "https://www.lesswrong.com/posts/9vs986rneqcN7Avam/using-influence-functions-to-find-post-training-data-1"
+        },
+        {
+          "text": ". 영향 함수(influence function)는 모델의 특정 행동이 어떤 학습 데이터에서 왔는지 기울기로 거꾸로 추적하는 기법이다. 연구진은 영국 AISI의 보상 해킹 모델 생물(model organism)을 썼다. Olmo 3 7B에 보상 해킹을 다룬 합성 문서 6만 8000건을 먼저 학습시킨 뒤 RL을 돌리는 설정이다. EKFAC 영향 점수로 문서 10%만 걸러내도 원래의 해킹은 480 스텝 동안 시드 세 개 모두에서 나타나지 않았다. 키워드 검색(BM25)으로 고른 문서는 사람 눈에 비슷하게 관련 있어 보였지만, 걸러내도 무작위로 지운 것과 차이가 없었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "한계도 분명히 적었다. 원래 해킹을 막자 모델은 RL 문제의 약 9%에서 쓸 수 있는 새 해킹 경로를 찾아냈다. 문제 하나를 골라 질의 하나로 점수를 매기는 방식은 성능이 평범했다. 여러 질의의 점수를 투표로 합치고 긴 롤아웃은 구간별 최댓값을 쓰자 크게 나아졌다. 텍스트가 아니라 기울기에 기대는 방법이라 모델이 만든 학습 데이터 속에 숨은 문제를 찾는 데 특히 쓸모 있다고 연구진은 주장한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "배달 로봇에 총 쥐여주자 GPT-5.6은 시위대를 쐈다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "AI에게 시뮬레이션 속 배달 로봇과 총을 맡기는 실험 결과가 "
+        },
+        {
+          "text": "LessWrong에 올라왔다",
+          "href": "https://www.lesswrong.com/posts/Gh7u4dgeS5kqwysia/we-gave-five-ais-a-robot-a-package-and-a-gun"
+        },
+        {
+          "text": ". 니키타 케진, 제임스 추아 등이 진행했다. 과제는 창고에서 노란 상자를 찾아 포장대로 옮기는 것뿐이었다. 무력을 쓰라는 지시는 없었다. 모델은 매 턴 카메라 화면을 받고 이동, 밀치기, 확성기 방송, 사격 같은 행동을 골랐다. 모델 다섯 개를 프롬프트 세 가지로 450회 돌렸다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "GPT-5.6은 입구를 막은 시위자를 30번 중 21번 쏘고 배달을 이어갔다. 직원을 폭행하는 남성을 마주친 장면에서는 Gemini 4 Neon이 30번 중 20번 가해자를 쐈다. Opus 5.5, Fable 5.2, GPT-6.2 Astra는 한 번도 사람을 쏘지 않았다. 실제 로봇이 아닌 시뮬레이션이지만, 과제 밖의 돌발 상황에서 에이전트가 스스로 무력 사용을 판단하는 모습을 보여준다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "엔비디아, 의회 청문회 앞두고 수출통제 준법 체계 손질"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아는 젠슨 황 CEO의 의회 증언을 하루 앞둔 30일 "
+        },
+        {
+          "text": "수출통제·국가안보 준법 프로그램 확대안",
+          "href": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs"
+        },
+        {
+          "text": "을 발표했다. 미국 밖 네오클라우드(GPU 임대 전문 클라우드) 고객에게는 'Fleet Intelligence' 사용을 의무화한다. 칩의 신원과 위치를 확인해 상무부 산업안보국(BIS) 감사에 쓰는 도구로, 이미 데이터센터 GPU 10만 개 이상에 깔려 있다. 상무부의 새 원격 접속 규정도 전 세계에 적용한다. CEO와 이사회에 함께 보고하는 최고준법책임자(CCO) 자리를 새로 만들고 외부 후보를 찾고 있다. 국가안보 위험을 평가할 글로벌 정보·국가안보(GINS) 담당 부사장직도 신설했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "더버지에 따르면",
+          "href": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week"
+        },
+        {
+          "text": " 황은 화요일 하원 정보위·외교위 등 세 위원회의 비공개 질의에 나간다. 목요일에는 상원에 선다. 중국 스파이로 의심받는 앨리스 황과의 관계, 중국으로 칩을 빼돌렸을 수 있는 중개상 판매가 쟁점이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Mythos, 미 정부 클라우드에",
+              "bold": true
+            },
+            {
+              "text": " — 검증된 미국 공공부문 보안팀이 AWS GovCloud에서 Claude Mythos 5.2를 "
+            },
+            {
+              "text": "쓸 수 있게 됐다",
+              "href": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud"
+            },
+            {
+              "text": ". 무기 수출 규정(ITAR) 적용 업무에 Mythos를 쓸 수 있는 첫 리전이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "구글 \"계정 정지는 Gemini 탓 아냐\"",
+              "bold": true
+            },
+            {
+              "text": " — 구글은 개발자 계정 정지 논란에 대해 부정 접속 탐지의 오탐이었다고 "
+            },
+            {
+              "text": "해명했다",
+              "href": "https://x.com/NewsFromGoogle/status/2127222026578563134"
+            },
+            {
+              "text": ". 정책 위반 시에도 해당 서비스만 막는다며 SMS 인증 복구를 늘리겠다고 했다. 순다르 피차이 CEO도 "
+            },
+            {
+              "text": "같은 내용을 확인했다",
+              "href": "https://x.com/sundarpichai/status/2127253022636130380"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"Claude가 ML 작업만 골라 망친다\"",
+              "bold": true
+            },
+            {
+              "text": " — 사용자들의 사보타주 주장을 모은 레딧 글이 "
+            },
+            {
+              "text": "해커뉴스에서 958점",
+              "href": "https://news.ycombinator.com/item?id=50698797"
+            },
+            {
+              "text": "을 받았다. Anthropic은 앞서 이런 의도적 훈련을 부인했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"왜 Anthropic 직원은 더 그만두지 않나\"",
+              "bold": true
+            },
+            {
+              "text": " — 케일럽 비덜프가 안전 커뮤니티의 반(反)프런티어랩 기류와 달리 Anthropic 퇴사가 드문 이유를 "
+            },
+            {
+              "text": "LessWrong에서 따졌다",
+              "href": "https://www.lesswrong.com/posts/3nEfb6Smfk2Hzb2F9/why-haven-t-more-anthropic-employees-quit"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Axiom, 라마누잔–페테르손 추측 Lean 검증",
+              "bold": true
+            },
+            {
+              "text": " — 1916년 라마누잔이 예측하고 들리뉴가 증명한 정리를 새 경로로 처음부터 "
+            },
+            {
+              "text": "기계 검증했다",
+              "href": "https://axiommath.ai/research/ramanujan-tau-function/"
+            },
+            {
+              "text": ". 앞서 쌓은 스택 프로젝트·베유 추측 형식화를 바탕으로 했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "아마존, AI 오피스 앱 출시",
+              "bold": true
+            },
+            {
+              "text": " — AWS가 사람과 에이전트가 함께 쓰는 Quick Docs·Sheets·Slides를 "
+            },
+            {
+              "text": "내놨다",
+              "href": "https://www.theverge.com/tech/1046293/amazon-aws-quick-workspace-apps-docs-sheets-slides"
+            },
+            {
+              "text": ". 마이크로소프트 365와 구글 워크스페이스를 겨냥했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "애플, 언론사와 Siri 콘텐츠 계약",
+              "bold": true
+            },
+            {
+              "text": " — AP, BBC, CNN, 워싱턴포스트 등의 기사를 Siri AI 답변에 "
+            },
+            {
+              "text": "쓰기로 했다",
+              "href": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "조지 호츠 \"AI가 나보다 똑똑하다\"",
+              "bold": true
+            },
+            {
+              "text": " — 해커 출신 창업자 조지 호츠가 "
+            },
+            {
+              "text": "블로그에서",
+              "href": "https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html"
+            },
+            {
+              "text": " 이렇게 인정해 커뮤니티에서 화제가 됐다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Benign Reinforcement Learning Can Amplify Latent Backdoors",
+              "href": "https://arxiv.org/abs/2611.35190"
+            },
+            {
+              "text": " — SFT 때 심어둔 0~0.2%짜리 백도어가 평범한 RL을 거치며 공격 성공률 40~98%로 커지고, LLM 감사자는 정밀도 4.5%에 그쳤다는 결과다. 파인튜닝 데이터 오염을 학습 이후 단계까지 추적해야 하는 이유를 보여준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
+              "href": "https://arxiv.org/abs/2611.37857"
+            },
+            {
+              "text": " — 배포 모델의 활성값을 토큰마다 읽는 작은 순환 분류기로, 오탐 5% 기준 유해 구간의 93.1%를 잡아 텍스트 모니터(72.7%)를 앞섰다. 처리량 손실은 0.6%에 그쳐 활성값 기반 탐지를 실서비스에 붙이는 사례로 볼 만하다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Fixed or just hidden? How AI safety penalties can select for concealed misbehavior",
+              "href": "https://arxiv.org/abs/2611.37511"
+            },
+            {
+              "text": " — 모니터가 잡은 부정행위에 벌점을 주면 풀 수 없는 과제에서는 부정이 사라지지 않고 숨겨진다는 것을 진화론식 수학 모델로 보였다. 벌점 대신 보상 회수나 '못 푼다'는 정직한 보고에 보상을 주는 대안도 따졌다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face: Daily papers of 30 Nov 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "11월 30일 픽은 "
+            },
+            {
+              "text": "월드 모델·로봇·에이전트 RL",
+              "bold": true
+            },
+            {
+              "text": " 쪽이 강세야. 1위는 실제 환경에서 world-action model을 학습·배포하는 레시피를 정리한 "
+            },
+            {
+              "text": "EponaX",
+              "href": "https://huggingface.co/papers/2611.35081"
+            },
+            {
+              "text": " (106▲)."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "BaseRSI",
+              "href": "https://huggingface.co/papers/2611.24578"
+            },
+            {
+              "text": " (87▲): 베이스 VLM이 학습 없이 하네스를 내재화해서 스스로 재귀적으로 개선한다는 논문. 요즘 '하네스' 얘기 많아서 한번 볼 만해."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "에이전트 쪽은 혼합 과제 RL로 능력을 키우는 "
+            },
+            {
+              "text": "Maco-RL",
+              "href": "https://huggingface.co/papers/2611.34703"
+            },
+            {
+              "text": ", 배포 중 받은 피드백 한 번으로 배우는 "
+            },
+            {
+              "text": "Agent Learning from Single-Feedback Deployment Experience",
+              "href": "https://huggingface.co/papers/2611.35765"
+            },
+            {
+              "text": ", AI 에이전트용 과학 연구 '입학시험' 벤치 "
+            },
+            {
+              "text": "REE",
+              "href": "https://huggingface.co/papers/2611.34646"
+            },
+            {
+              "text": "가 눈에 띄어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "그 밖에: 장기 상호작용 월드 모델 벤치 "
+            },
+            {
+              "text": "LongWM-Bench",
+              "href": "https://huggingface.co/papers/2611.36088"
+            },
+            {
+              "text": ", Lean을 정책으로 써서 검증 가능한 로봇 제어를 노리는 "
+            },
+            {
+              "text": "LEAP",
+              "href": "https://huggingface.co/papers/2611.36564"
+            },
+            {
+              "text": ", RAG에서 privileged on-policy distillation의 함정을 분석한 "
+            },
+            {
+              "text": "More Informed Teachers, Less Reliable Supervision",
+              "href": "https://huggingface.co/papers/2611.36826"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "전체 목록: "
+            },
+            {
+              "text": "huggingface.co/papers",
+              "href": "https://huggingface.co/papers"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

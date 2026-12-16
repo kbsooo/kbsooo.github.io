@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DailyView from "../../components/DailyView.astro";
+import { days, leadOf, shortDate, type Day } from "../../lib/daily";
+import { site } from "../../data/site";
+
+export const getStaticPaths = (() =>
+  days.map((day) => ({ params: { date: day.date }, props: { day } }))) satisfies GetStaticPaths;
+
+interface Props {
+  day: Day;
+}
+
+const { day } = Astro.props;
+---
+
+<BaseLayout title={`Daily ${shortDate(day.date)} | ${site.brand}`} description={leadOf(day)} contact={false}>
+  <DailyView day={day} />
+</BaseLayout>

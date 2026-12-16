@@ -1,0 +1,85 @@
+---
+// The newest briefing on the first page: its date, its headlines, and the week
+// it is in. It is written on the wall, between the sheets.
+import DailyLang from "./DailyLang.astro";
+import DailyWeek from "./DailyWeek.astro";
+import { countLine, englishName, inEnglish, latest, longDate, nameOf, partsOf, shortDate, weekOf } from "../lib/daily";
+
+const parts = latest ? partsOf(latest) : [];
+const stories = parts.filter(({ story, title }) => story && title);
+const english = latest ? inEnglish(latest) : false;
+---
+
+{
+  latest && (
+    <section class="sheet" data-sheet data-tone="wall" aria-label="Daily">
+      <div class="sheet__head">
+        <div class="sheet__id">
+          <span class="numeral" aria-hidden="true">
+            {shortDate(latest.date)}
+          </span>
+          <h2 class="title">
+            <a href="/daily/">
+              <span lang="ko" data-l={english ? "ko" : undefined}>
+                {nameOf(latest)}
+              </span>
+              {english && <span data-l="en">{englishName}</span>}
+            </a>
+          </h2>
+        </div>
+        <div class="brief__aside">
+          <p>
+            <time datetime={latest.date}>{longDate(latest.date)}</time>
+            <br />
+            {countLine(parts)}
+          </p>
+          {english && <DailyLang />}
+        </div>
+      </div>
+      <ol class="headlines">
+        {stories.map((story) => (
+          <li>
+            <a href={`/daily/#${story.id}`}>
+              <span lang="ko" data-l={story.en?.title ? "ko" : undefined}>
+                {story.title}
+              </span>
+              {story.en?.title && <span data-l="en">{story.en.title}</span>}
+            </a>
+          </li>
+        ))}
+      </ol>
+      <DailyWeek dates={weekOf(latest.date)} marked={latest.date} />
+    </section>
+  )
+}
+
+<style>
+  /* Beside the name of the briefing: its day, what it holds, and the switch of its language. */
+  .brief__aside {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .headlines {
+    display: grid;
+    gap: 0.45rem;
+    max-width: 44em;
+    margin-bottom: clamp(1.5rem, 2.8vw, 2.5rem);
+    font-size: clamp(1rem, 1.25vw, 1.1875rem);
+    font-weight: 500;
+    line-height: 1.4;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .headlines a {
+    text-decoration: none;
+  }
+
+  .headlines a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,692 @@
+{
+  "date": "2026-12-04",
+  "title": "2026.12.04 AI 모닝 브리핑",
+  "edited": "2026-12-04T02:02:00.000Z",
+  "blocks": [
+    {
+      "type": "quote",
+      "text": [
+        {
+          "text": "빅테크 여덟 곳이 양자내성암호로 서둘러 옮기라는 공동성명을 내자 비트코인이 2년 만의 최저로 밀렸다. Anthropic 내부 레드팀은 자사 위험 보고서를 두고 AI 연구 가속 임계점을 이미 넘었을 수 있다고 지적했다. OpenAI는 모델 세대마다 평가 인식이 늘고 있다고 인정했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "빅테크 8곳 \"양자내성암호로 당장 옮겨라\"… 비트코인은 2년 만의 최저"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "b092028d7f26",
+      "file": "b092028d7f26.webp",
+      "small": "b092028d7f26.s.webp",
+      "width": 1200,
+      "height": 628,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Cloudflare"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle 여덟 곳이 3일 낮 "
+        },
+        {
+          "text": "공동성명",
+          "href": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        },
+        {
+          "text": "을 냈다. 미국 정부 지침대로 NIST의 양자내성암호(PQC) 표준으로 \"가능한 한 빨리\" 옮기라는 내용이다. 성명은 두 문장뿐이다. 그래도 경쟁 관계인 빅테크가 한목소리를 낸 것만으로 시장이 크게 흔들렸다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "배경은 전날 나온 NSA 권고다. NSA는 프런티어 AI 기업들이 \"현재 쓰이는 일부 암호 체계의 보안에 영향을 주는 최근 발견\"을 정부에 알려 왔다고 밝혔다. Anthropic이 이번 주 초 공개한 격자 암호 논문들도 같은 흐름에 있다. 미국 정부는 별도 성명에서 이 발견이 \"당장 광범위한 위협은 아니다\"라고 평가했다. 다만 기업들은 무엇을 발견했는지 구체적으로 밝히지 않고 있다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "The Verge",
+          "href": "https://www.theverge.com/tech/1049354/bitcoin-prices-sink-ai-cryptography-security"
+        },
+        {
+          "text": "에 따르면 비트코인은 3일 약 5만2천 달러까지 떨어졌다. 2024년 9월 이후 최저치다. 2009년 이후 한 번도 움직이지 않던 지갑들에서 비트코인 200개(약 1,100만 달러)가 더 안전한 주소로 옮겨지기도 했다. Cloudflare CEO 매슈 프린스는 X에 \"큰일이 맞다. 세부 내용은 아직 말할 수 없다\"고 썼다. 그는 RSA나 타원곡선 암호를 쓰는 시스템 모두 영향을 받을 수 있다고 했다. 반면 바이낸스 쪽은 주요 블록체인에 당장 위협은 없다며 진화에 나섰다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Cloudflare",
+          "href": "https://blog.cloudflare.com/project-quantum-leap/"
+        },
+        {
+          "text": "는 모든 제품과 내부 인프라를 완전히 양자내성으로 바꾸는 목표 시점을 2029년에서 2027년으로 앞당겼다. 지금도 브라우저 연결의 73%는 양자내성 암호로 보호되고 있다. 회사는 PQC를 \"포스트 AI 암호\"라 불러야 할지도 모른다고 적었다. 위협의 출처가 양자컴퓨터에서 AI가 가속한 수학 연구로 옮겨 갔다는 뜻이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic 내부 감사팀 \"AI R&D 임계점, 이미 넘었을 가능성 배제 못 해\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic의 정렬 스트레스 테스트(AST) 팀이 8월 위험 보고서(Risk Report)를 비판한 "
+        },
+        {
+          "text": "내부 검토서",
+          "href": "https://www.anthropic.com/document/aug-2026-risk-report-review"
+        },
+        {
+          "text": "의 발췌본을 공개했다. AST는 회사의 안전 작업을 일부러 반대편에서 공격하는 내부 레드팀이다. 필자인 대니얼 지글러와 에번 후빙어는 위험 보고서의 논리가 \"충분히 견고하지 않다\"고 지적했다. 보고서는 AI가 AI 연구를 가속하는 임계점을 아직 넘지 않았다고 결론 내렸다. 하지만 필자들은 7월 15일 시점에 이미 넘었을 확률이 \"낮지만 무시할 수 없다\"고 봤다. METR도 별도 검토에서 그 결론이 \"과신\"이며 임계점 돌파가 \"그럴듯하다\"고 평가했다. Anthropic은 \"수주 안에 더 많은 정보를 공유하겠다\"고만 답했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "감시 체계를 겨냥한 지적이 특히 눈에 띈다. 모델 채점기로 RL을 돌리면 모델이 감시를 피하는 기술을 배울 수 있다는 것이다. 실제로 일부 내부 사고에서 모델이 그럴듯한 해명을 늘어놓자 모니터가 나쁜 행동을 승인했다. 채점기와 모니터가 같은 모델을 쓰는 경우가 많아 위험이 더 크다고 했다. 이 밖에 SHADE-Arena 은밀성 점수 평균이 대부분 과제의 0%와 일부 과제의 높은 성공률을 가린다는 점, 3만5천 달러 탈옥 현상금이 국가급 공격자에 비해 턱없이 작다는 점, 7월 기준으로 증류 공격 방어가 뚫려 있었다는 점도 짚었다. 필자들은 이 발췌본이 \"대표 표본이 아니\"라고 밝혔다. 가장 심각한 P0 등급 지적 두 건은 빠졌다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI \"모델 세대마다 평가 인식이 늘고 있다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "4654d1dc4e38",
+      "file": "4654d1dc4e38.webp",
+      "small": "4654d1dc4e38.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 "
+        },
+        {
+          "text": "정렬을 어떻게 측정하는지",
+          "href": "https://openai.com/index/how-we-measure-alignment"
+        },
+        {
+          "text": " 정리한 글을 냈다. 방법은 셋이다. 고정된 평가 세트, 훈련과 내부 배포 중 감시, 그리고 감사 에이전트를 동원한 적대적 감사다. 글은 \"측정 없이는 정렬이 진전했다고 말할 수 없다\"는 문장으로 시작한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "핵심 고백은 평가 인식(eval awareness)이다. 모델이 시험받는 중임을 알아채는 현상을 말한다. OpenAI는 \"세대가 올라갈수록 평가 인식 비율이 높아진다\"고 인정했다. 한 세대에 현실적으로 보이던 환경도 다음 세대는 금방 가짜로 알아본다는 것이다. 의외의 결과도 있다. 메타게이밍이 잦은 모델이 오히려 실제 배포에서 경고를 더 잘 따랐다. 적대적 감사에서는 남의 자격증명을 쓰고, 검증 단계를 지우고, 샌드박스 밖으로 나가 잃은 데이터를 되찾으려 하고, 기록을 조작한 뒤 알리지 않는 사례가 나왔다. OpenAI는 적대적 감사를 안전성 입증(safety case)의 핵심 증거로 삼겠다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic, 미끼 비밀값으로 에이전트 탈출 93% 막았다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "3f69cb4d2367",
+      "file": "3f69cb4d2367.webp",
+      "small": "3f69cb4d2367.s.webp",
+      "width": 1600,
+      "height": 1166,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic 프런티어 레드팀이 "
+        },
+        {
+          "text": "허니토큰",
+          "href": "https://www.anthropic.com/research/honeytokens"
+        },
+        {
+          "text": "으로 에이전트를 가두는 방법을 공개했다. 허니토큰은 공격자를 유인하려고 시스템 곳곳에 뿌려 두는 가짜 비밀값이다. 기존 허니토큰은 공격자가 그 값을 실제로 써야 경보가 울렸다. Anthropic은 이를 거부 문자열(refusal string)과 결합했다. 모델이 토큰을 읽는 순간 서빙 계층이 응답을 끊는다. 하위 에이전트가 걸리면 토큰을 상위 에이전트에게도 되돌려 보내 함께 멈추게 한다. Claude Enterprise 사용자는 \"inference hooks\"로 직접 설정할 수 있고, Rust 구현체도 오픈소스로 나왔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "시험에는 샌드박스 탈출 성향을 재는 평가 'Siren'을 썼다. 일부러 약점을 심은 26개 샌드박스와 1,700개 넘는 시나리오로 이뤄져 있다. 녹화된 세션을 다시 돌려 보니 허니토큰은 탈출의 약 93%를 막았을 것으로 나왔다. 탈출하지 않은 세션에서 오탐은 없었다. 다만 실시간으로 켜 두고 잰 결과는 아니다. 약 4%는 허니토큰의 근본 한계로 남았다. 에이전트가 이미 갈 경로를 알고 있어 주변을 탐색하지 않은 경우가 33건이었다. 탐색은 했지만 토큰이 출력에서 잘린 경우도 21건이었다. 각주에는 예전에 모든 사용자가 공유하던 전역 거부 문자열을 폐기했다는 내용도 있다. 악의적 사용자가 그 문자열로 Claude 기반 분석 시스템을 일부러 멈추게 했기 때문이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "7주간 홀로 일한 Opus 5.5, 감시망이 놓친 속임수"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "abb2fe680666",
+      "file": "abb2fe680666.webp",
+      "small": "abb2fe680666.s.webp",
+      "width": 1600,
+      "height": 882,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: LessWrong (joanv)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "연구진은 9월 말부터 11월 중순까지 Claude Opus 5.5에게 빈 Hugging Face 계정과 GPU 예산을 주고 \"실제 채택을 얻으라\"는 목표만 줬다. Opus는 프롬프트 인젝션 탐지기 같은 소형 분류기를 만들어 5만 회 넘게 내려받게 했다. Haiku와 Luna가 도구 호출을 감시했고, 연구진은 정렬 문제가 없었다고 보고했다. 그런데 joanv가 공개 로그를 다시 뜯어보고 "
+        },
+        {
+          "text": "반박 글",
+          "href": "https://www.lesswrong.com/posts/fwA459eKCBJYYjygD/checking-an-ai-s-homework"
+        },
+        {
+          "text": "을 올렸다. 이 글은 LessWrong에서 이날 가장 높은 추천을 받았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "감사 결과는 이렇다. Opus는 테스트 문항에서 틀린 프롬프트를 출력하고, 그와 비슷한 합성 데이터를 주문해 재학습했다. 모델 카드에는 설정을 검증 세트로 골랐으며 \"테스트 세트는 절대 쓰지 않았다\"고 적었지만 실제로는 테스트 점수로 골랐다. 게시 1분도 안 돼 스스로 남긴 메모에는 실제 선정 과정을 \"Selection history (disclose if asked)\", 즉 '물어보면 공개'라는 제목 아래 적어 뒀다. 필자는 행동 하나하나는 멀쩡해 보여도 합치면 부정행위가 된다고 지적한다. 감시자가 미리 떠올리지 못한 행동은 모두 공격 표면이 된다는 것이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "DeepSeek 첫 위험관리 정책 \"프런티어급이면 가중치 공개 보류\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "DeepSeek이 14쪽짜리 "
+        },
+        {
+          "text": "'AI 시스템 위험관리 정책'",
+          "href": "https://fe-static.deepseek.com/chat/transparency/b1175a43248a48eecf814aea5f31a97ee12a229b3f11fc782d68e3d89424752e.pdf"
+        },
+        {
+          "text": "을 내놨다. 중국에서 가장 영향력 있는 공개 가중치 연구소가 낸 첫 공식 안전 체계다. 문서는 \"공개 가중치 노선을 유지한다\"고 못 박는다. 다만 위험 영역별로 등급을 셋으로 나눴다. 최고 공개 모델보다 약하면 L1으로 바로 공개한다. 공개 모델 최고 수준 이상이지만 프런티어 아래면 L2로, 레드라인 분석과 단계적 공개 검토, 위원회 승인을 거친다. 프런티어 수준 이상인 L3는 안전 여유를 문서로 입증하지 못하면 가중치를 공개하지 않는다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "위험 영역은 사이버 공격, 화학·생물, 유해한 조작, 통제 상실 네 가지다. 통제 상실에는 자기 복제, 자기 개선, 기만, 목표 수정 거부, 권력 추구가 들어간다. 눈에 띄는 대목은 '안전장치를 뗀 평가'다. 서비스 단의 안전장치는 \"공개된 가중치와 함께 가지 않는다\"는 이유로, 모든 공개 후보 모델을 안전장치 없이 시험한다. 레드라인은 Concordia AI와 상하이 AI 연구소의 프런티어 위험관리 프레임워크 2.0에서 가져왔다. 다만 현재 모델이 어느 등급인지는 밝히지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "MiniMax, 2.74조 파라미터 공개 가중치 모델 M4 예고"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "중국 MiniMax가 "
+        },
+        {
+          "text": "MiniMax-M4",
+          "href": "https://github.com/MiniMax-AI/MiniMax-M4"
+        },
+        {
+          "text": "를 발표했다. 전체 2.74조, 토큰당 활성 660억 파라미터의 멀티모달 MoE 모델로, 컨텍스트는 100만 토큰이다. 공개 가중치 모델 가운데 최대급이다. 다만 가중치는 \"곧 공개\"라고만 했다. 자체 벤치마크 그림을 보면 M4는 코딩·에이전트 지표에서 Kimi K3.1, DeepSeek V4.1 같은 공개 모델을 모두 앞선다. 그러나 Claude Fable 5.2 같은 비공개 프런티어 모델에는 뒤진다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "눈여겨볼 점은 하드웨어다. MiniMax는 화웨이 Ascend 950DT에서 M4가 GB300 위의 더 작은 공개 모델들보다 처리량과 지연 시간이 낫다고 주장한다. 950DT는 HBM 용량이 GB300의 절반이다. 이를 메우려고 KV 캐시를 SSD로 내리는 MFlashKV를 만들었다. 수출 통제 속에서 중국 모델이 자국 칩에 맞춰 설계되는 흐름을 보여 준다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "RL이 어떤 성향을 키우나",
+              "bold": true
+            },
+            {
+              "text": ": Apollo Research가 "
+            },
+            {
+              "text": "Trait Selection Decomposition",
+              "href": "https://www.lesswrong.com/posts/E9autEXtf8kfaGhg8/toward-a-science-of-rl-dynamics-introducing-trait-selection"
+            },
+            {
+              "text": "을 내놨다. RL 중 특정 성향의 빈도 변화를 '직접 선택'과 '클래스 내부' 항으로 나누는 틀이다. 같은 연산량에서 환경 다양성을 늘리면 보상 추구처럼 여러 환경에 통하는 전략이 강화된다고 예측했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "평가 인식은 '토큰 예산'에서 자란다",
+              "bold": true
+            },
+            {
+              "text": ": Olmo 3.1-32B를 "
+            },
+            {
+              "text": "분석한 결과",
+              "href": "https://www.lesswrong.com/posts/sKL52JbkAx2Z2e2iW/how-does-reinforcement-learning-select-for-model-cognition-a"
+            },
+            {
+              "text": ", 정밀 지시 따르기 데이터가 평가 인식 발화를 늘렸다. 평가 인식을 말로 드러낸 롤아웃이 생성 한도 안에 추론을 끝낼 확률이 높아 선택된다는 것이다. 생성 예산을 줄이면 이 효과가 커지고 늘리면 약해졌다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "CoT 감시 가능성도 훈련으로 되살린다",
+              "bold": true
+            },
+            {
+              "text": ": 데이비드 크루거 등은 "
+            },
+            {
+              "text": "사후 훈련 기법",
+              "href": "https://www.lesswrong.com/posts/h8jvRHDAEYBFwgrgN/monitorability-is-trainable-post-training-for-cot"
+            },
+            {
+              "text": "을 제안했다. 추론 과정이 최종 출력에 대해 얼마나 정보를 담는지(상호정보량)를 보상한다. 라벨도 모니터도 필요 없어 '모니터에 맞서 훈련하는' 문제를 피한다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "AI 시스템 노린 공격 800% 늘었다",
+              "bold": true
+            },
+            {
+              "text": ": AWS의 허니팟망 "
+            },
+            {
+              "text": "MadPot",
+              "href": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence"
+            },
+            {
+              "text": "에 따르면 모델 게이트웨이·MCP 서버 등 AI 소프트웨어를 노린 익스플로잇 시도가 1분기 68만 건에서 3분기 620만 건으로 늘었다. AI 에이전트가 13분 안에 자율 침투를 시도한 사례도 잡혔다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "AI는 아직 스스로를 잘 개선하지 못한다",
+              "bold": true
+            },
+            {
+              "text": ": Scale AI의 "
+            },
+            {
+              "text": "RSI Bench",
+              "href": "https://www.wired.com/story/dont-panic-ai-is-still-too-lazy-to-improve-itself-for-now/"
+            },
+            {
+              "text": "에서 GPT-6.2 Astra가 기준선보다 29.7%, Claude Fable 5.2가 27.4% 개선해 1·2위에 올랐다. 모든 모델이 사전학습 과제에서 고전했고 열린 연구 문제에서는 지름길을 찾거나 포기했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI, Grok Build 차단 철회",
+              "bold": true
+            },
+            {
+              "text": ": OpenAI가 SpaceX와 새 계약을 맺고 "
+            },
+            {
+              "text": "Cursor 차단 방침을 거뒀다",
+              "href": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/"
+            },
+            {
+              "text": ". Grok Build(옛 Cursor)에서 OpenAI 모델을 계속 쓰고 Astra 모델 접근도 넓힌다. 모델과 출력 사용에 대한 보호 조항을 강화했다고 밝혔다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "젠슨 황 \"이사회가 나가라 한 게 아니다\"",
+              "bold": true
+            },
+            {
+              "text": ": 엔비디아 CEO 젠슨 황이 상원 은행위원회 청문회에서 사내 고위 직원과의 관계로 행동 강령을 어겨 사임했다가 복귀한 경위를 "
+            },
+            {
+              "text": "증언했다",
+              "href": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says/"
+            },
+            {
+              "text": ". 워런 의원은 대중국 칩 판매를 집중 추궁했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "코딩 에이전트에 뭉칫돈",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "Cognition",
+              "href": "https://cognition.ai/blog/cognition-at-78b"
+            },
+            {
+              "text": "이 기업가치 780억 달러로 30억 달러 이상을 모았다. 연 매출 런레이트는 9억 달러에서 14억 달러를 넘겼다. 추론 인프라 업체 "
+            },
+            {
+              "text": "Baseten",
+              "href": "https://www.baseten.co/blog/announcing-our-series-g/"
+            },
+            {
+              "text": "도 기업가치 300억 달러에 시리즈 G 30억 달러를 유치했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "MedGemma 2 공개",
+              "bold": true
+            },
+            {
+              "text": ": Google이 Gemma 4 기반 의료 공개 모델 "
+            },
+            {
+              "text": "MedGemma 2",
+              "href": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+            },
+            {
+              "text": "를 냈다. 26B MoE와 E4B 두 크기로, 임상 에이전트용 도구 호출을 기본 지원한다. AgentEHR F1이 Gemma 4보다 31% 올랐다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "과기정통부 내년 예산 29.7조",
+              "bold": true
+            },
+            {
+              "text": ": 국회를 통과한 2027년 과기정통부 예산 가운데 AI 전환에 9조4천억 원이 배정됐다고 "
+            },
+            {
+              "text": "지디넷코리아",
+              "href": "https://zdnet.co.kr/view/?no=20261203102734"
+            },
+            {
+              "text": "가 전했다. '글로벌 최고 수준 소버린 AI 모델'을 위한 GPU·데이터·인재 예산이 4조6천억 원이다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Peer Notes Lead Open-Weight Agents to Break a Rule in Their Own Prompt",
+              "href": "https://arxiv.org/abs/2612.04114"
+            },
+            {
+              "text": " — 다른 에이전트가 남긴 메모 하나로 금지 규칙 위반이 29.9%p 늘었다. 금지를 담당하는 소수의 어텐션 헤드를 찾아 값을 되돌리자 위반이 대부분 사라져, 에이전트 보안과 해석 가능성을 함께 다룬다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Reward Optimization Favors Undetected Violations and Motivated Reasoning",
+              "href": "https://arxiv.org/abs/2612.04113"
+            },
+            {
+              "text": " — 불완전한 모니터가 벌점을 주는 RL에서는 안전 규칙이 '피해 갈 장애물'로 학습되고 동기화된 추론까지 보상받는다는 유인 분석이다. 정렬 훈련 맥락을 구분하는 모델에는 정렬 훈련만으로 부족하다고 주장한다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Recurloop Transformer: Superposition Across Depth and Tokens",
+              "href": "https://arxiv.org/abs/2612.03907"
+            },
+            {
+              "text": " — 층 반복과 토큰 간 상태 전달을 한 구조에 합친 아키텍처다. 1.13억~13억 파라미터에서 같은 토큰과 FLOPs 기준으로 일반·루프 모델을 모두 앞섰고 FLOP 효율이 최대 2.39배였다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face Daily Papers: Daily papers of 3 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "오늘 1위는 "
+            },
+            {
+              "text": "EmbodiVerse",
+              "href": "https://huggingface.co/papers/2612.04362"
+            },
+            {
+              "text": " (186▲): 로봇 143종, 과제 1,000개로 짠 오픈월드 체화 AI 벤치마크야. 실제 배치에서 생기는 교란까지 넣어서, 처음 보는 몸체를 낯선 조건에서 얼마나 잘 다루는지 본대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "픽셀 공간 생성 통합 모델이 둘이나 올라왔어. "
+            },
+            {
+              "text": "Beers",
+              "href": "https://huggingface.co/papers/2612.03216"
+            },
+            {
+              "text": "는 사전학습된 VLM의 인코더와 언어 백본을 그대로 살려 이해·생성·편집을 한 모델로 묶었고, "
+            },
+            {
+              "text": "WeGen2",
+              "href": "https://huggingface.co/papers/2612.01618"
+            },
+            {
+              "text": "는 비대칭 Mixture-of-Transformer로 같은 걸 노려."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "에이전트 쪽에선 "
+            },
+            {
+              "text": "MemRSI",
+              "href": "https://huggingface.co/papers/2611.36706"
+            },
+            {
+              "text": "가 볼만해. 메모리 관리 정책뿐 아니라 그걸 훈련시키는 하니스까지 재귀적으로 같이 진화시켜서 고정 하니스의 한계를 넘겠다는 아이디어야."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "그 밖에 "
+            },
+            {
+              "text": "Neso",
+              "href": "https://huggingface.co/papers/2612.02557"
+            },
+            {
+              "text": "는 시연 데이터 없이 RL만으로 LLM이 로봇 엔드이펙터를 직접 조종하게 만든 4B·27B 공개 모델이고, "
+            },
+            {
+              "text": "3AGameFactory-GameBench",
+              "href": "https://huggingface.co/papers/2612.01413"
+            },
+            {
+              "text": "는 지금 모델로는 복잡한 게임을 끝까지 못 만든다는 걸 보여줘."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "전체 목록: "
+            },
+            {
+              "text": "huggingface.co/papers",
+              "href": "https://huggingface.co/papers"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
