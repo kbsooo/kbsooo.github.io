@@ -1,6 +1,6 @@
 name: GitHub Pages
 
-# The site is built and published on every push to main. Twice a day, and when
+# The site is built and published on every push to main. On a schedule, and when
 # started by hand, the daily briefings are first copied from Notion
 # (scripts/sync-daily.mjs) and put into English (scripts/translate-daily.mjs);
 # what changed is committed to main by the workflow itself and published in the
@@ -9,9 +9,13 @@ on:
   push:
     branches: [main]
   schedule:
-    # 06:00 and 11:40 in Korea (cron is in UTC). The briefing is written a
-    # little after 04:00 and is often revised late in the morning.
-    - cron: "0 21 * * *"
+    # 06:07, 07:07 and 11:40 in Korea (cron is in UTC). The briefing is written
+    # a little after 04:00 and is often revised late in the morning. None is on
+    # the hour, when GitHub may start a run late or not at all (06:00 made no
+    # run on 17 December 2026); 07:07 is a second try for the morning, and a
+    # run that finds nothing new in Notion asks for no English.
+    - cron: "7 21 * * *"
+    - cron: "7 22 * * *"
     - cron: "40 2 * * *"
   workflow_dispatch:
 
