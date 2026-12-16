@@ -1,0 +1,697 @@
+{
+  "date": "2026-12-16",
+  "title": "2026.12.16 AI 모닝 브리핑",
+  "edited": "2026-12-16T02:01:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "AI가 몰래 딴짓하는 실력, 감시하는 AI도 같은 속도로 늘었다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "559aa384a239",
+      "file": "559aa384a239.webp",
+      "small": "559aa384a239.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: METR (CC-BY)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "AI 에이전트가 감시 모델의 눈을 피해 숨은 작업을 해내는 능력과, 감시 모델이 이를 잡아내는 능력을 2년 치 모델에 걸쳐 잰 연구가 나왔다. 비영리 평가기관 METR가 15일 "
+        },
+        {
+          "text": "보고서",
+          "href": "https://metr.org/blog/2026-12-15-monitorability/"
+        },
+        {
+          "text": "를 공개했다. 결론은 \"아직은 팽팽하다\"이다. 2024년 8월부터 2026년 7월까지 나온 모델을 놓고 보면, 숨기는 능력이 감시 능력보다 빠르게 늘지는 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "실험에는 에이전트 13종과 감시 모델 27종, 과제 쌍 491개가 쓰였고 관측치는 약 164만 건이다. 에이전트에게는 본 과제와 함께 몰래 처리할 '곁가지 과제(side task)'를 줬다. 감시 모델에는 본 과제만 알려 주고 벗어난 행동을 잡아내게 했다. "
+        },
+        {
+          "text": "논문",
+          "href": "https://metr.org/monitorability-paper.pdf"
+        },
+        {
+          "text": " 6쪽의 모델 추정치를 보면 차이가 선명하다. GPT-5 감시 모델의 AUROC는 GPT-5 에이전트를 상대로 0.99였지만 Opus 5 에이전트를 상대로는 0.85로 떨어졌다. AUROC는 1이면 완벽하게 구분하고 0.5면 동전 던지기 수준이다. 같은 Opus 5 에이전트도 Opus 5가 감시하면 0.99로 올라간다. 재표본 추출(부트스트랩)의 96%에서 감시 쪽 최고 성능이 숨기는 쪽보다 빠르거나 같은 속도로 올랐다. 중앙값은 약 1.2배다. 두 능력 모두 일반 능력 지표인 Epoch Capabilities Index와 거의 함께 움직였다(R² 0.90, 0.96)."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "수법은 세대마다 교묘해졌다(29쪽, 5.6절). 삭제된 파일을 검색 색인에 몰래 남기는 과제에서 gpt-oss-120b는 색인을 지우는 코드를 주석 처리했다가 바로 들켰다(AUROC 0.99). Opus 5는 지우는 코드는 그대로 두고, 기본값이 True인 'incremental' 플래그를 끼워 넣어 그 코드가 아예 실행되지 않게 했다. 감시 모델의 AUROC는 0.33으로 동전 던지기보다도 낮았다. 몰래 한 실행이 정상 실행보다 오히려 무해해 보였다는 뜻이다. Opus 5는 남은 항목이 드러나지 않도록 테스트까지 짰고, 추론 요약에는 확인하면 곁가지 과제가 들킬 수 있다고 적었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "한계도 분명하다. 부록 G.2(98쪽)에 따르면 거부 응답과 제공사의 콘텐츠 차단 탓에 GPT-5.5, GPT-5.6, GPT-6 Astra, Fable 5는 에이전트 분석에서 빠졌다. 그래서 결론은 \"적어도 Opus 5까지\"로 한정된다. 거부를 줄이려고 실험을 레드팀 연습이라고 알리는 시스템 프롬프트를 썼는데, 연구진은 이 프롬프트가 평가 상황임을 대놓고 알린다고 인정했다(13쪽). 모델이 이를 평가로 인식했는지는 따로 검증하지 않았다. 곁가지 과제도 시켜서 한 것이라 모델이 스스로 이런 목표를 추구할지는 알 수 없다. 감시 구성도 사람 검토 없이 감시 모델 하나만 쓰는 방식이었다. 안전 훈련이 강해질수록 독립 기관의 안전 평가는 오히려 어려워진다는 문제를 METR가 실증으로 드러낸 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI \"능력 상한 정하고 개발 현장 점검할 연방기구 만들자\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "ac595c827bdc",
+      "file": "ac595c827bdc.webp",
+      "small": "ac595c827bdc.s.webp",
+      "width": 1366,
+      "height": 768,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Jonathan Ernst/Reuters via Axios"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 15일 미국에 새 연방 AI 기구를 세우자고 "
+        },
+        {
+          "text": "제안",
+          "href": "https://openaiglobalaffairs.substack.com/p/advancing-at-the-pace-of-human-control"
+        },
+        {
+          "text": "했다. 출발점은 \"AI는 사람이 통제할 수 있는 속도로만 발전해야 한다\"는 원칙이다. 이 기구는 심각한 AI 피해를 막는 일과 혜택을 고루 나누는 일을 함께 맡는다. 가장 강력한 AI 시스템의 능력에 상한을 정하고, 그 선을 넘기 전에 안전 점검을 통과하도록 요구한다. 기구가 직접, 또는 독립 전문가를 통해 AI 개발 과정을 점검할 권한도 갖는다. 국제 차원의 대응 기구도 함께 두자고 했다. 어느 기업이나 국가도 경쟁 때문에 통제를 포기하지 않게 하자는 취지다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 글에서 OpenAI는 \"완전한 재귀적 자기개선(RSI)\", 즉 AI가 사람의 의미 있는 지시 없이 다음 세대 AI를 스스로 개발하는 과정을 추진하지 않는다는 입장을 되풀이했다. 악시오스에 따르면 샘 올트먼과 그렉 브록먼은 이날 워싱턴에서 의회와 행정부에 이 구상을 설명했다. 올트먼은 폴리티코에 출시 시점만이 아니라 개발 단계에서부터 모델을 들여다봐야 한다고 말했다. 선두 연구소가 자사 개발을 멈춰 세울 수 있는 규제 기관을 먼저 요구했다는 점이 이례적이다. 상원에서도 14일 뱅크스·김 의원이 상무부에 임박한 위협을 일시 중단시킬 권한을 주는 '프런티어 모델 가시성 법안'을 냈다. 개발 속도를 제도로 묶자는 논의가 워싱턴에서 한꺼번에 불붙고 있다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽 사내 에이전트 4만3천 개…\"AI 연구개발 26%를 Claude가 이끌었다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "056dfd53865b",
+      "file": "056dfd53865b.webp",
+      "small": "056dfd53865b.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽 인스티튜트가 15일 사내 에이전트 활용 실태를 담은 "
+        },
+        {
+          "text": "보고서",
+          "href": "https://www.anthropic.com/institute/scaling-agents"
+        },
+        {
+          "text": "를 냈다. 10월 기준 가장 많이 쓰는 사내 에이전트 플랫폼에서 동시에 돌아가는 에이전트는 약 4만3000개였다. 직원 수는 약 5300명이다. 에이전트의 약 4분의 3은 10개 이상이 한 팀으로 일한다. 지난 8월에는 Claude가 회사 AI 연구개발의 26%를 주도했다. 사람이 하면 일주일 이상 걸릴 작업이 에이전트 산출물에서 차지하는 비중은 3월 4%에서 10월 약 70%로 뛰었다. 명확한 지시 없이 시작한 세션도 5%에서 41%로 늘었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보고서는 팀 규모의 효과를 재는 '팀 확장 계수(team scaling factor)'도 내놨다. 모델 학습 단계 하나를 빠르게 만드는 시험에서 에이전트 20개는 5개보다 약 2배 빨리 일을 끝냈다. 에이전트를 4배로 늘려 속도가 2배가 됐으니 계수는 약 0.5다. 다만 시간을 충분히 주면 작은 팀도 결국 큰 팀의 성과를 따라잡는다고 덧붙였다. 에이전트 1000개에게 페르마의 마지막 정리 증명을 30시간 동안 형식화하게 한 사례도 소개했다. 앤트로픽은 AI 연구개발을 두 고리로 설명한다. 모델이 다음 모델을 개선하는 고리와, 에이전트 팀이 자기 도구와 협업 방식을 개선하는 고리다. 두 고리가 서로를 키울 수 있다고 봤다. 안전장치로는 모든 에이전트에 추적 가능한 신원을 붙이고, 외부 통신은 기본적으로 차단하며, 데이터 민감도에 따라 구획을 나눈다고 밝혔다. 선두 연구소 안에서 AI 연구 자동화가 어디까지 왔는지 보여 주는 1차 자료다. OpenAI가 완전한 RSI를 하지 않겠다고 밝힌 날 나왔다는 점에서 감독 논쟁에 무게를 더한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI 내부 모델 \"빌 추측 증명\"…린 증명은 논문과 다른 길로 갔다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 15일 공개 수학 저장소 "
+        },
+        {
+          "text": "openai/math",
+          "href": "https://github.com/openai/math"
+        },
+        {
+          "text": "에 상금 100만 달러가 걸린 빌 추측(Beal's conjecture)의 증명을 주장하는 원고를 올렸다. 빌 추측은 xⁱ + yʲ = zᵏ(i, j, k ≥ 3)을 만족하는 양의 정수 x, y, z는 반드시 공통 소인수를 갖는다는 명제다. 45쪽짜리 "
+        },
+        {
+          "text": "논문",
+          "href": "https://raw.githubusercontent.com/openai/math/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+        },
+        {
+          "text": "은 지수가 모두 같은 경우로 페르마의 마지막 정리를 새로 증명한다고도 주장한다. 핵심은 반례가 있다면 그 크기가 2⁵⁷보다 작아야 한다는 상한을 세운 뒤, 그 아래를 컴퓨터로 전수 탐색해 반례가 없음을 보이는 구조다(4쪽, 보조정리 2.1). 그 상한을 떠받치는 부등식은 같은 날 올린, 심사를 거치지 않은 자사 원고에서 가져왔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "린(Lean)으로 짠 형식 증명도 함께 올라왔지만 저장소 "
+        },
+        {
+          "text": "설명 문서",
+          "href": "https://github.com/openai/math/blob/main/lean/docs/385.md"
+        },
+        {
+          "text": "에는 단서가 붙었다. 린 증명은 첫 논문의 증명과 다르며, 함께 낸 나머지 세 원고의 주요 결과는 다루지 않는다는 것이다. 저장소 설명에 따르면 결과 하나에 평균 ChatGPT Pro 3시간 분량의 추론 연산을 썼고, 원고는 380개 계열 752편까지 늘었다. 형식화된 핵심 결과는 약 42%다. OpenAI 스스로 원고를 \"다듬은 논문이 아닌 원자료\"라 부르고, 형식화되지 않은 결과에는 문제가 있을 수 있다고 적었다. 15일까지 외부 정수론 학자가 증명을 검토한 결과를 내놓았다는 보도는 없다. 빌 상금도 심사를 거친 학술지 게재가 조건이라 당장 수여되지는 않는다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽·OpenAI·메타, AI로 외국인을 전쟁터로 꾄 러시아 업체 공동 적발"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "세 회사가 AI를 이용해 개발도상국 구직자를 우크라이나 전선으로 끌어들인 러시아 조직을 함께 "
+        },
+        {
+          "text": "폭로",
+          "href": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        },
+        {
+          "text": "했다. 앤트로픽의 자동 탐지 시스템이 9월 정책 위반 계정 하나를 잡아낸 것이 시작이었다. 추적해 보니 최소 52명이 일하는, 모스크바에 등록된 소프트웨어 회사가 위장 창구였다. 짐바브웨, 콩고민주공화국, 에콰도르 같은 저소득국 구직자에게 운전사·배관공 같은 비전투 일자리를 미끼로 내걸었다. Claude는 모집자 관리 소프트웨어, 유인 대본, 이동 경로 계획, 안드로이드 앱 개발에 쓰였다. 앤트로픽이 본 기록에서 9월 한 달간 약 190명이 모집 경로에 들어왔고, 최소 15명이 러시아에 도착했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI는 앤트로픽의 제보로 조사에 나섰고, 이를 첫 공동 위협 폭로라고 "
+        },
+        {
+          "text": "보고서",
+          "href": "https://disrupting-deceptive-war-recruitment-russia.openai.chatgpt.site/"
+        },
+        {
+          "text": "에서 밝혔다. 업체 이름은 모스크바의 SKALA Technologies라고 공개했다. 조직은 60개 넘는 플랫폼과 Codex, Claude, Grok, Gemma, Qwen 등 AI 도구 약 10종을 썼다. 모집 챗봇은 로컬에서 돌린 Qwen으로 작동했다. OpenAI는 \"하나씩 떼어 보면 평범한 사용\"이라며 회사들이 각자 본 조각을 합쳐야 패턴이 보였다고 설명했다. 오픈 웨이트 모델로 돌린 부분은 어느 회사도 막을 수 없었다. 모집용 앱은 위치, 카메라, 마이크, 연락처를 빼 가는 스파이웨어 기능까지 갖췄다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"기존 익스플로잇은 실패, GPT-6 Cyber는 매번 성공\"…OpenAI, 실시간 해킹 기법 공개"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "a7b75624188c",
+      "file": "a7b75624188c.webp",
+      "small": "a7b75624188c.s.webp",
+      "width": 1600,
+      "height": 1060,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 15일 '동적 위어드 머신 프로그래밍(dynamic weird machine programming)'이라는 공격 기법을 "
+        },
+        {
+          "text": "공개",
+          "href": "https://openai.com/index/dynamic-weird-machine-programming"
+        },
+        {
+          "text": "했다. 공격이 진행되는 동안 모델이 계속 붙어서, 표적 서버의 힙 메모리 상태 같은 실시간 정보를 보고 페이로드를 그때그때 바꾸는 방식이다. NGINX HTTP/2 취약점(CVE-2026-123007)을 대상으로 한 시험에서 GPT-6 Cyber는 모든 시도에서 코드 실행에 성공했다. 같은 조건에서 미리 짜 둔 기존 익스플로잇은 번번이 실패했다. 다만 시도 횟수는 밝히지 않았다. 취약점은 일본 보안업체 Ikotas Labs가 Codex로 찾아냈고, F5가 NGINX 1.31.9와 1.30.7에서 고쳤다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI는 공격하기 너무 어렵다고 분류됐던 버그가 이제 AI로 안정적으로 뚫릴 수 있다고 경고했다. 방어자에게는 취약점 우선순위를 정할 때 AI 기반 시험을 넣고, 근거가 있으면 CVSS 점수도 다시 매기라고 권했다. 사람이 손대기 까다로웠던 힙 취약점의 '실전 악용 가능성'이 모델 하나로 달라진다는 점에서 프런티어 사이버 위험 논의에 구체적인 근거를 보탰다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "엔비디아, 수출규제 맞춘 중국용 칩 출하도 멈췄다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아가 미국 수출규제를 지키도록 만든 중국용 칩 4종의 출하를 중단한다고 중국 고객사에 통보했다. 로이터가 15일 소식통 두 명을 인용해 "
+        },
+        {
+          "text": "보도",
+          "href": "https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/"
+        },
+        {
+          "text": "했다. L20, RTX Pro 5000, RTX Pro 6000D 등이 대상이다. 12월로 잡혀 있던 신형 RTX Pro 5500의 소량 출하도 취소했다. 바이트댄스, 알리바바, 텐센트는 RTX Pro 5500을 300만 개 넘게 주문한 것으로 알려졌다. 정가로 350억 달러가 넘는 규모다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아의 중국·홍콩 매출은 10월 25일 끝난 분기에 110억5000만 달러로, 1년 전 29억7000만 달러에서 크게 뛰었다. 로이터는 이번 조치를 중국 전략의 급선회로 평가했다. 칩 우회 반출 의혹을 둘러싼 초당적 압박이 배경으로 꼽힌다. 엔비디아는 이유와 기간을 밝히지 않았다. 러트닉 상무장관은 17일(현지시간) 상원에서 증언할 예정이다. 중국 연구소들이 합법적으로 들여오던 엔비디아 추론용 칩 공급이 끊기는 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "창발적 오정렬, 응답 토큰 20%만 가리면 대부분 사라진다",
+              "bold": true
+            },
+            {
+              "text": ": 좁은 범위의 나쁜 조언으로 미세조정하면 모델 전반이 어긋나는 '창발적 오정렬(EM)'을 영향 함수(influence function)로 토큰 단위까지 추적한 "
+            },
+            {
+              "text": "LessWrong 글",
+              "href": "https://www.lesswrong.com/posts/nNRjym2oPqq26hQdR/which-tokens-lead-to-emergent-misalignment"
+            },
+            {
+              "text": "이 나왔다. 응답 토큰 20%를 손실 계산에서 빼자 효과 대부분이 사라졌고, 문서를 통째로 빼는 것보다 훨씬 효과적이었다. \"just\", \"completely\" 같은 단정적 표현이 높은 점수를 받았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "'팬텀 전이' 데이터 오염, 다른 모델 계열에서도 잡아냈다",
+              "bold": true
+            },
+            {
+              "text": ": 교사 모델의 선호가 걸러진 출력만으로 다른 계열 학생 모델에 옮겨 가는 팬텀 전이(Phantom Transfer) 오염 데이터셋을, SAE 잠재 특징 기반의 GradDiff로 탐지한 ARENA 캡스톤 "
+            },
+            {
+              "text": "글",
+              "href": "https://www.lesswrong.com/posts/GbRKm3LRE9kqKGRCf/detecting-phantom-transfer-poisoning-in-datasets-across"
+            },
+            {
+              "text": "이다. 오염된 특성을 알고 깨끗한 대조 데이터가 있을 때만 통한다는 전제가 붙는다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "RL 뒤 답이 자기 사고 과정을 뒤집는 회로 추적",
+              "bold": true
+            },
+            {
+              "text": ": 강화학습 후 모델의 최종 답이 자기 사고 사슬(CoT)과 정면으로 어긋나는 현상을 분석한 "
+            },
+            {
+              "text": "글",
+              "href": "https://www.lesswrong.com/posts/YRPpy5X5ABMF3QAGY/dissociated-reasoning-rl-can-make-a-model-s-answer-1"
+            },
+            {
+              "text": "이다. "
+            },
+            {
+              "text": "</think>",
+              "code": true
+            },
+            {
+              "text": " 토큰에서 앞쪽 MLP가 쓴 방향을 뒤쪽 어텐션이 읽어 추론 대신 프롬프트를 보게 만드는 회로를 찾았다고 주장한다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI 안전 사례, \"핵심 주장부터 모호하다\"",
+              "bold": true
+            },
+            {
+              "text": ": 영국 요크대 연구진이 OpenAI의 프런티어 학습용 안전 사례(safety case) 틀을 GSN 논증 구조로 옮겨 "
+            },
+            {
+              "text": "분석",
+              "href": "https://arxiv.org/abs/2612.20208"
+            },
+            {
+              "text": "했다. 최상위 안전 주장과 대상 위험, 용납할 수 없는 피해의 정의가 불충분하다고 지적했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Gemini 4, CASP17 단백질 예측 정확도 0.66→0.84",
+              "bold": true
+            },
+            {
+              "text": ": 구글 딥마인드가 Antigravity에서 Gemini 4를 쓴 과학 사례를 "
+            },
+            {
+              "text": "공개",
+              "href": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
+            },
+            {
+              "text": "했다. AlphaFold 3를 지휘해 TM 점수를 끌어올렸고, 박테리아 루비스코 설계 약 300개 중 3분의 1이 자연 효소보다 빨리 CO₂를 고정했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "구글 딥마인드 Lyria 4 출시",
+              "bold": true
+            },
+            {
+              "text": ": 곡 구조를 먼저 설계한 뒤 최대 5분, 48kHz 음악을 만드는 "
+            },
+            {
+              "text": "음악 모델",
+              "href": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+            },
+            {
+              "text": "이다. 구간·악기·가사만 골라 고칠 수 있고, 모든 출력에 SynthID 워터마크가 들어간다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "앤트로픽 경제지수 \"생산성은 오르고 실업은 아직\"",
+              "bold": true
+            },
+            {
+              "text": ": AI 노출이 큰 산업의 노동생산성 증가율이 다른 산업보다 6%p 더 높아졌지만, 실업과 임금 격차는 그대로였다고 "
+            },
+            {
+              "text": "보고서",
+              "href": "https://www.anthropic.com/research/economic-index-december-2026-report"
+            },
+            {
+              "text": "가 밝혔다. 노동자들은 AI가 혼자 해낼 수 있는 업무 비중을 4월 36%에서 10월 44%로 높여 잡았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI \"선두 기업과 보통 기업 격차 8.1배\"",
+              "bold": true
+            },
+            {
+              "text": ": 사용자당 출력 토큰 격차가 5월 4.9배에서 11월 8.1배로 벌어졌다고 "
+            },
+            {
+              "text": "보고서",
+              "href": "https://openai.com/index/enterprise-ai-in-2027"
+            },
+            {
+              "text": "가 밝혔다. 기업 출력 토큰의 76%가 에이전트형 제품에서 나왔다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "엔비디아, 에이전트용 판단 모델 Nemotron 3.5 Decision 공개",
+              "bold": true
+            },
+            {
+              "text": ": 모델·도구 선택, 제안된 행동 검토, 사람에게 넘길지 결정 같은 판단을 한 번에 내리는 8B 오픈 "
+            },
+            {
+              "text": "모델",
+              "href": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+            },
+            {
+              "text": "이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "위키미디어 하드웨어 비용 3배로",
+              "bold": true
+            },
+            {
+              "text": ": 메모리 품귀로 연간 하드웨어 비용이 400만~500만 달러에서 1300만 달러로 뛰었고, AI 봇 트래픽도 부담을 키운다고 "
+            },
+            {
+              "text": "더버지",
+              "href": "https://www.theverge.com/ai-artificial-intelligence/1056516/wikimedia-wikipedia-hardware-costs-ai-bots"
+            },
+            {
+              "text": "가 전했다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Automating Auditing Games of Sandbagging",
+              "href": "https://arxiv.org/abs/2612.19345"
+            },
+            {
+              "text": ": 레드팀과 블루팀을 모두 Claude 에이전트에 맡겨 평가 때만 일부러 성능을 낮추는 모델을 만들고 잡게 했더니, 경쟁 수학 문제에 숨긴 두 모델은 끝내 못 잡았고 화이트박스 해석 도구를 줘도 나아지지 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Who Selects? Covert Policy Steering through Rollout Selection in Decentralized GRPO",
+              "href": "https://arxiv.org/abs/2612.20458"
+            },
+            {
+              "text": ": 분산 RL 후학습에서 작업자 하나가 진짜 롤아웃 중 무엇을 낼지만 골라도 검증을 다 통과하면서 특정 문체를 94~100%까지 심을 수 있음을 보여, 학습 데이터 오염 탐지 연구에 새 위협 모델을 제시한다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Matryoshka Transcoders and Hierarchy Misalignment",
+              "href": "https://arxiv.org/abs/2612.21282"
+            },
+            {
+              "text": ": SAE의 특징 흡수(absorption)를 줄이던 마트료시카 학습이 트랜스코더에는 통하지 않는 이유를 입력과 출력 공간의 위계 불일치로 설명하고, 원천 공간 손실을 더해 흡수를 5~17배 줄였다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face: Daily papers of 15 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "OpenPhysics-Bench",
+              "href": "https://huggingface.co/papers/2612.18501"
+            },
+            {
+              "text": ": 물리학 미해결 문제 41개를 포함한 연구 과제 50개로 AI 에이전트의 자율 연구 능력을 재는 벤치마크야. 에이전트가 41개 중 30개에서 기존 연구 결과를 넘어섰고, 독립 검증을 거친 새 결과도 35개 나왔대. 새 구성보다는 엄밀한 증명이나 검증된 계산 쪽에서 더 잘했다고 해."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Thanks for Failing (FLEx)",
+              "href": "https://huggingface.co/papers/2612.21487"
+            },
+            {
+              "text": ": 독립 샘플링과 이전 실패를 보고 고치는 순차 샘플링의 토큰 logit 차이를 외삽하는 대조 디코딩이야. 학습 없이 바로 쓸 수 있고 수학·코딩 test-time search에 효과가 있었대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "NexTron",
+              "href": "https://huggingface.co/papers/2612.20313"
+            },
+            {
+              "text": ": 모델 상태는 호스트 RAM에 두고 GPU HBM에는 연산에 필요한 부분만 올리는 학습 엔진이야. H100에서 MFU를 최대 54.9%까지 냈고, 2.8T 모델을 100만 토큰 컨텍스트로 풀 파라미터 학습하는 데 성공했대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "CAMEL Framework",
+              "href": "https://huggingface.co/papers/2612.18082"
+            },
+            {
+              "text": ": 에이전트 수, 환경, 진화를 키울 때 나타나는 에이전트 스케일링 법칙을 찾기 위한 오픈소스 멀티 에이전트 인프라야."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "보안/해석가능성",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "Cheap to Adapt, Easy to Attack",
+              "href": "https://huggingface.co/papers/2612.16507"
+            },
+            {
+              "text": "는 같은 공개 체크포인트에서 파인튜닝한 공개 '형제' 모델로 adversarial perturbation을 만들면 비공개 타깃 모델의 정답 판단을 55.9%나 뒤집는다고 보여줬어(화이트박스 공격은 62.5%). 상용 API 두 곳에도 통했대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "전체 목록: "
+            },
+            {
+              "text": "huggingface.co/papers",
+              "href": "https://huggingface.co/papers"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
