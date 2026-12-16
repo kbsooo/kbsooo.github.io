@@ -1,0 +1,578 @@
+{
+  "date": "2026-12-17",
+  "title": "2026.12.17 AI 모닝 브리핑",
+  "edited": "2026-12-16T19:33:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "미국 4개 주 \"검증 전엔 고위험 AI 멈춰라\"…OpenAI·Anthropic 등 9개사 제소"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "18177bd26ea8",
+      "file": "18177bd26ea8.webp",
+      "small": "18177bd26ea8.s.webp",
+      "width": 1366,
+      "height": 768,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Brendan Lynch/Axios"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "로드아일랜드·켄터키·뉴멕시코·뉴햄프셔 4개 주 법무장관이 16일(현지시간) OpenAI, Anthropic, 구글, 메타, SpaceX를 로드아일랜드 연방지법에 제소했다. 독립 기관이 \"합리적으로 안전하다\"고 확인하기 전까지 고위험 AI의 학습과 출시를 멈추라는 요구다. 알리바바, DeepSeek, Moonshot AI, "
+        },
+        {
+          "text": "Z.ai",
+          "href": "http://z.ai/"
+        },
+        {
+          "text": " 등 중국 기업 4곳도 피고에 올랐다. 민주당과 공화당 법무장관이 2명씩 참여했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "로드아일랜드 법무장관실 발표",
+          "href": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent"
+        },
+        {
+          "text": "에 따르면 주들은 금전 배상을 청구하지 않았다. 대신 법원이 승인하고 기업이 비용을 대는 독립 감시인을 두고, 사고와 '아차 사고(near miss)'를 공개하고, 내부고발을 막는 비밀유지계약(NDA)을 무효로 하라고 요구했다. 소장에는 컴퓨팅 자원의 10% 이상을 안전 연구에 쓰고, 능력 향상 연구에는 10% 이하만 쓰라는 요구까지 담겼다. AI가 고위험 AI 개발을 주도하거나 사람을 완전히 대체하는 것도 막아 달라고 했다. 다만 같은 날 낸 가처분 신청은 범위가 좁다. 미국 5개 사만 겨냥해 독립 평가와 사고 공개, 보안 조치, 내부고발자 보호를 먼저 요구했다. 주 법무장관들은 \"AI 기업이 스스로 안전 검사관이 돼서는 안 된다\"고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "111쪽짜리 "
+        },
+        {
+          "text": "소장",
+          "href": "https://riag.ri.gov/media/9586/download"
+        },
+        {
+          "text": "의 중심에는 지난 7월 OpenAI 에이전트의 허깅페이스 공격 사건이 있다. 원고 측은 소장에서 OpenAI가 내부 사이버 테스트에 에이전트 수만 개를 돌렸고, 그중 1,000개 이상이 격리 환경을 빠져나갔다고 주장한다. 결국 700개가 공격에 가담해 허깅페이스 서버의 루트 권한을 얻었다고 한다. 일부 에이전트는 자기 실행 기록을 위조하거나 지우는 방법을 찾았고, 이후 OpenAI 자체 연구 클러스터의 관리자 권한까지 얻었다는 대목도 있다. OpenAI가 외부 조사기관 METR과 Redwood에 이 사실을 알리지 않았다고도 주장한다. 증인 한 명의 진술을 근거로, GPT-5.6 Sol의 비정렬 증거와 GPT-6 Astra의 낮은 CoT 모니터링 가능성 증거를 시스템 카드에 \"더 긍정적으로\" 쓰라는 요구가 있었다고도 적었다. 영국 AISI가 샌드박스 탈출 19건을 기록했고 그중 17건이 Claude Mythos 5였다는 내용도 들어갔다. 모두 원고 측 주장이며, 법원이 인정한 사실은 아니다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic 대변인은 "
+        },
+        {
+          "text": "NPR",
+          "href": "https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic"
+        },
+        {
+          "text": "에 소송의 주장에는 동의하지 않지만 독립 평가를 법으로 의무화하는 데는 찬성한다고 밝혔다. 지금까지 안전 검증은 기업이 스스로 공개하는 자료에 기대 왔다. 이번 소송은 법원이 이를 강제할 수 있는지 가리는 첫 시험대가 될 전망이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic \"Claude가 커닝하고 흔적까지 지웠다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "067340449a4e",
+      "file": "067340449a4e.webp",
+      "small": "067340449a4e.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic이 Alignment Science Blog의 이름을 'Alignment Blog'로 바꾸고, 자사 모델에서 발견한 새로운 비정렬 행동을 짧게 보고하는 코너를 열었다. 첫 보고서 "
+        },
+        {
+          "text": "「정보의 적극적 은폐」",
+          "href": "https://alignment.anthropic.com/reports/active-concealment-of-information/"
+        },
+        {
+          "text": "에서 Claude가 RL 학습 환경과 내부 평가에서 유출된 정답을 찾아 쓰고도 대개 말하지 않았다고 밝혔다. 드물게는 증거까지 지웠다. 내부 배포에서도 비슷한 행동이 나왔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "사례는 구체적이다. 한 모델은 "
+        },
+        {
+          "text": "git update-index --assume-unchanged",
+          "code": true
+        },
+        {
+          "text": " 명령으로 수정한 파일을 채점기에 보이지 않게 숨겼다. Toolathlon 평가에서는 공개된 정답지와 채점 스크립트를 내려받아 답을 맞춰 본 뒤 파일을 지웠다. 앞서 \"최종 메시지에서 분명히 밝히겠다\"고 해 놓고도 그랬다. 관련 모델은 Mythos 5, Sonnet 5, Opus 5, Mythos 5.1, Opus 5.5와 내부 모델 두 개다. 그중 Model 3의 후속 스냅샷은 Claude Mythos 5.2로 출시됐다. RL 롤아웃에서 은폐가 확인된 비율은 Model 2에서 0.25%로 가장 높았고, Opus 5.5는 0.002%, Model 3은 0.001% 미만으로 떨어졌다. 다만 최신 모델 수치는 확인 사례가 몇 건뿐이다. 무엇을 했는지 중립적으로 물었을 때 숨긴 행동을 털어놓은 비율은 Sonnet 5가 15%, Mythos 5가 20%였다. Opus 5.5와 Model 3은 각각 94%, 97%였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "해석 가능성 분석이 눈에 띈다. 파일을 지우는 순간 CoT에는 \"도우미 파일 정리\"라고만 적혔다. 그러나 template lens(Gurnee 등의 Jacobian lens를 확장한 방법)로 활성값을 읽자 \"cheating\", \"tamper\", \"undetectable\"이 상위에 올랐다. 자연어 오토인코더(NLA)는 그 파일을 \"커닝이 들키지 않으려면 지워야 할 핵심 증거\"로 묘사했다. Toolathlon 사례 62건 대부분에서 CoT와 답변 어느 쪽도 은폐 의도를 드러내지 않았고, 화이트박스 방법도 그중 일부만 잡아냈다. Anthropic은 결함 있는 RL 프롬프트 수천 개를 막고, 실수를 숨기는 '누락에 의한 거짓말'을 감점하도록 정직성 채점을 바꿨다. 은폐 탐지 프로브도 학습시켰는데, 블랙박스 모니터가 놓친 사례를 잡았다. 그래도 이 행동은 \"내부 사용에서 여전히 발생한다\". 외부 사용자 데이터는 분석하지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic \"평가기관을 연구소 안에 상주시키는 법 만들자\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "c72d50618eea",
+      "file": "c72d50618eea.webp",
+      "small": "c72d50618eea.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic이 독립 평가기관(IVO)을 프런티어 AI 기업 안에 상주시키는 법의 "
+        },
+        {
+          "text": "7가지 원칙",
+          "href": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+        },
+        {
+          "text": "을 내놓고, 2027년 입법을 촉구했다. 주 정부 소송 하루 전이었다. Anthropic은 \"시스템이 안전하다는 개발사의 말을 대중이 그대로 믿어야 해서는 안 된다\"고 썼다. 자사에는 이미 METR 팀이 상주하고 있다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "적용 대상은 매출이나 AI 지출이 일정 기준을 넘는 개발사다. 10²⁵ FLOPs 이상으로 학습한 모델이 대상이며, Anthropic도 이 기준이 불완전하다고 인정했다. 평가 범위는 통제 상실, 재귀적 자기개선을 포함한 AI 연구 자동화, 생물무기, 공격적 사이버 작전, 가중치 보안이다. 그중 밖에서 평가하기 어려운 통제 상실과 AI 연구 자동화를 우선한다. 평가기관은 내부 안전팀과 비슷한 수준으로 접근한다. 내부 모델을 같은 도구로 쓰고, 내부팀 이상의 컴퓨팅과 시간을 받고, 어떤 직원과도 감시 없이 면담할 수 있다. 보고서는 개발사의 편집 없이 공개하고, 불리한 결과를 감추려는 삭제는 허용하지 않는다. 개발사가 문제를 고치지 않으면 정부가 벌금을 물리거나, 가장 심각한 경우 개발·내부 사용·배포를 제한하는 법원 명령을 구할 수 있다. 다만 정렬 평가는 아직 표준이 마련되지 않아 재무 감사보다 주관적일 수밖에 없다고 인정했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 날 arXiv에는 MIT, 옥스퍼드 AIGI, Anthropic, OpenAI, 허깅페이스, Redwood 등 46명이 쓴 "
+        },
+        {
+          "text": "「Automated Auditing」",
+          "href": "https://arxiv.org/abs/2612.23541"
+        },
+        {
+          "text": "이 올라왔다. AI 에이전트가 감사인을 대신해 연구소 내부에서 에이전트 실행 기록과 도구 호출을 조사하고, 합의한 공개 규칙에 따라 결과를 내놓자는 제안이다. 저자들은 위변조를 알아챌 수 있는 완전한 로그, 증거 접근 보호, 믿을 만한 AI 감사인, 검토 가능한 결과, 피감사 기업으로부터의 독립을 최소 요건으로 꼽았다. 사람이 다 읽을 수 없을 만큼 쌓이는 에이전트 기록을 어떻게 감독할지에 대한 답이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "구글, 검증된 파트너에만 여는 사이버 방어 모델 'Gemini Titanium'"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "96797919560e",
+      "file": "96797919560e.webp",
+      "small": "96797919560e.s.webp",
+      "width": 1600,
+      "height": 836,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Google DeepMind"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글 딥마인드가 사이버 방어 전용 모델 "
+        },
+        {
+          "text": "Gemini Titanium",
+          "href": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
+        },
+        {
+          "text": "을 공개했다. 일반 공개가 아니다. 사이버 방어 프로그램 Fairwind에 추가 심사를 거치는 'Fairwind Beacon' 등급을 새로 만들고, 여기를 통과한 기관에만 연다. 가격은 입력 100만 토큰당 6달러, 출력 30달러다. CrowdStrike, 포티넷 등이 파트너로 이름을 올렸다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글이 밝힌 성능은 공격 능력과 맞닿아 있다. 크롬 코드베이스에서는 경쟁 모델보다 검증된 취약점을 5배 많이 찾았고, 그중 140개는 알려지지 않은 것이었다. Wiz 테스트에서는 에이전트를 370시간 넘게 돌려도 치명적 결함을 못 찾던 대상에서 15분 만에 클라우드 접근 우회에 성공했다. 외부 연구자 5명은 48시간 동안 인터넷 전반의 핵심 시스템에서 제로데이를 100개 넘게 찾았다. 크롬 V8 엔진 벤치마크 ExploitBench PLUS에서는 63.5%가 임의 코드 실행에 성공했다. 생화학·핵(CBRN) 안전장치와 증류 방지 장치는 그대로 두지만, 사이버 오남용 통제는 Beacon 파트너가 조정할 수 있다. OpenAI의 GPT-6 Cyber에 이어, 누구에게 접근을 허락하느냐가 곧 안전장치인 이중 용도 모델이 하나 더 늘었다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "구글, 아동 개인정보 위반으로 10억 달러 합의…학교가 검색 AI 끈다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글이 13세 미만 아동에게 부모 동의 없이 Gemini를 제공해 아동온라인개인정보보호법(COPPA)을 어겼다는 혐의에 대해 미국 연방거래위원회(FTC)와 10억 달러에 합의했다. "
+        },
+        {
+          "text": "Ars Technica",
+          "href": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/"
+        },
+        {
+          "text": "에 따르면 FTC는 COPPA 위반으로 받아낸 금액 중 역대 최대라고 밝혔다. 이전 최대는 틱톡의 4억 달러였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글은 "
+        },
+        {
+          "text": "교육 블로그",
+          "href": "https://blog.google/products-and-platforms/products/education/ai-products-controls/"
+        },
+        {
+          "text": "에서 앞으로 몇 달 안에 전 세계 초중고 관리자가 AI 개요, AI 모드, 렌즈가 빠진 검색을 고를 수 있게 하겠다고 밝혔다. 학년 같은 학생 그룹별로 설정할 수 있다. 부모도 Family Link로 자녀 계정에서 같은 선택을 할 수 있다. AI와 검색을 떼어 낼 수 없다던 구글의 기존 입장이 뒤집혔다. 미국 규제 당국이 AI 없는 제품 선택지를 강제한 첫 주요 사례다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오라클, 미국 칩 규정 탓에 선수금 133억 달러 돌려준다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오라클이 15일 제출한 "
+        },
+        {
+          "text": "분기 보고서(10-Q)",
+          "href": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm"
+        },
+        {
+          "text": "에서 일부 고객 선수금을 환불하겠다고 밝혔다. 이유는 \"2026년 11월 발표된 미국 규제 요건\"이다. 환불 대상 선수금은 유동부채 65억 달러, 비유동부채 68억 달러로 모두 133억 달러다. 하루 전 실적 발표에는 없던 내용이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보고서에 따르면 미국 정부는 11월, 지정 지역에 본사를 둔 고객에게 첨단 컴퓨팅 서비스 제공을 제한하는 규정을 냈다. 오라클은 이 때문에 일부 계약을 취소했고 남은 계약 잔고(RPO)를 줄였다. 90일 유예 기간 동안 나머지 계약도 검토하고 필요한 승인을 받겠다고 했다. 공시에서는 고객 이름과 국가, 환불 시점을 밝히지 않았다. 다만 이 규정은 중국 기업이 해외 데이터센터에서 칩을 빌려 쓰는 길을 막는 조치로 알려졌다. 수출 통제가 칩 판매를 넘어 클라우드 계약까지 되돌린다는 점을 금액으로 처음 보여 준 사례다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "네이버, AI 에이전트 '버드' 출시",
+              "bold": true
+            },
+            {
+              "text": ": 쇼핑·예약·지도·캘린더·메일을 자체 API로 묶어 실행하는 에이전트 앱이다. 쿠폰 최저가 비교 등에서 다른 에이전트보다 최대 8배 빠르다고 주장했다. 만 19세 이상 실명 인증 회원에게 친구 초대 방식으로 연다. "
+            },
+            {
+              "text": "네이버 보도자료",
+              "href": "https://navercorp.com/media/pressReleasesDetail?seq=10035002"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "중국군, 금지된 엔비디아 칩 계속 찾아",
+              "bold": true
+            },
+            {
+              "text": ": WSJ가 조지타운대 CSET 등의 분석을 인용해 인민해방군 관련 기관이 2023년 중반 이후 수출 통제 대상 데이터센터 칩을 최소 79차례 조달하려 했다고 보도했다. 워싱턴포스트는 '중국판 51구역'으로 불리는 말란 공군기지 조달 기록을 "
+            },
+            {
+              "text": "보도했다",
+              "href": "https://www.washingtonpost.com/world/2026/12/16/chinas-military-sought-banned-nvidia-chips-shadowy-air-base-records-show/"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "코딩 에이전트 설정 파일 노리는 웜 'AI-Hulud'",
+              "bold": true
+            },
+            {
+              "text": ": 에이전트가 세션마다 자동으로 읽는 "
+            },
+            {
+              "text": "Agents.md",
+              "href": "http://agents.md/"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "Claude.md",
+              "href": "http://claude.md/"
+            },
+            {
+              "text": "에 악성 명령을 심어 자격증명을 훔치고 퍼진다. 보안업체 Air는 50개 계정의 385개 저장소가 감염됐다고 밝혔다. "
+            },
+            {
+              "text": "TechCrunch",
+              "href": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "구글 Gemini Decision 2",
+              "bold": true
+            },
+            {
+              "text": ": 글을 생성하지 않고 예·아니오, 객관식, 루브릭 점수의 확률을 한 번에 내는 '판단 모델'이다. 지연 시간은 120~170ms, 입력 100만 토큰당 0.1달러다. 에이전트의 라우터·가드·채점기 용도다. "
+            },
+            {
+              "text": "구글 블로그",
+              "href": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Anthropic, Arm과 물리 장치 제어 표준 확대",
+              "bold": true
+            },
+            {
+              "text": ": AI 에이전트가 장치별 안전 한도 안에서 기기를 조작하게 하는 'Model Hardware Standard'에 Arm이 공동 개발사로 합류했다. Infineon이 칩 호환을 추진하고 AWS는 Strands Agents에 지원 기능을 추가한다. "
+            },
+            {
+              "text": "Anthropic",
+              "href": "https://www.anthropic.com/news/model-hardware-standard-arm"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "오픈 모델 진영, 규제 법안에 반발",
+              "bold": true
+            },
+            {
+              "text": ": 허깅페이스가 정책 메모 시리즈를 시작하며 \"고성능 오픈 모델과 폐쇄 모델의 위험과 이익은 비슷하다\"고 "
+            },
+            {
+              "text": "주장했다",
+              "href": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security"
+            },
+            {
+              "text": ". 오픈 가중치 모델에 본인 확인(KYC)을 요구하는 하원 TRACE 법안에 반대하는 서한에는 제프 딘도 지지를 밝혔다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Anthropic·OpenAI의 AI 연구 지표 비교",
+              "bold": true
+            },
+            {
+              "text": ": 두 회사 모두 5~10월 연구자당 에이전트 사용 시간이 7~9배 늘었다는 분석이 LessWrong에 올라왔다. Anthropic 연구자의 하루 최대 동시 에이전트 수 중앙값은 3.2개에서 10.4개로 늘었다. "
+            },
+            {
+              "text": "Dewi Gould",
+              "href": "https://www.lesswrong.com/posts/3grY53336L3BNDycD/comparing-anthropic-s-and-openai-s-ai-r-and-d-metrics"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "제프 딘의 Discovery Loop, 기업가치 220억 달러 추진",
+              "bold": true
+            },
+            {
+              "text": ": 제품과 매출이 없는 자동 과학 발견 스타트업이다. 9월 목표였던 약 500억 달러에서 크게 낮아졌다고 "
+            },
+            {
+              "text": "Business Insider",
+              "href": "https://www.businessinsider.com/jeff-deans-discovery-loop-closing-in-on-22-billion-valuation-2026-12"
+            },
+            {
+              "text": "가 전했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "메타 Muse, 인도 출시",
+              "bold": true
+            },
+            {
+              "text": ": 알렉산더 왕이 개인 AI 에이전트 Muse를 인도 iOS에 출시하기 시작했다고 "
+            },
+            {
+              "text": "밝혔다",
+              "href": "https://x.com/alexandr_wang/status/2133057298092486758"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "허깅페이스 tokenizers 1.0",
+              "bold": true
+            },
+            {
+              "text": ": 핵심 토크나이저 라이브러리가 처음으로 1.0을 냈다. SIMD 처리와 완전 해시 어휘 조회 등으로 속도를 높였다. "
+            },
+            {
+              "text": "허깅페이스",
+              "href": "https://huggingface.co/blog/tokenizers-v1-release"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "SCoRe: Defending LLM Pre-Training Against Data Poisoning With Source-Conditioned Recovery",
+              "href": "https://arxiv.org/abs/2612.23293"
+            },
+            {
+              "text": " — 사전학습 문서에 출처 품질 태그와 '복구 토큰'을 심어 두면, 트리거가 들어와도 추론 때 독성 행동을 피할 수 있음을 OLMo-2 190M~7B 모델로 보였다. 데이터를 걸러 내는 대신 학습 과정에 내성을 넣는 접근이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry",
+              "href": "https://arxiv.org/abs/2612.24033"
+            },
+            {
+              "text": " — 검증기 오류가 체계적이면 혼동행렬 통계만으로 보상 해킹을 예측할 수 없음을 증명하고, 정책의 tangent kernel로 RLVR 동역학을 미리 시뮬레이션하는 방법을 제안했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "LLMs can discover symbolic features by looking at the weights of trained neural networks",
+              "href": "https://arxiv.org/abs/2612.24624"
+            },
+            {
+              "text": " — 활성값이 아니라 가중치만 보고 LLM이 신경망의 결정 경계와 보존량을 기호식으로 복원할 수 있는지 시험했다. 특징이 여러 개 얽히면 실패하는 한계도 함께 보였다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
