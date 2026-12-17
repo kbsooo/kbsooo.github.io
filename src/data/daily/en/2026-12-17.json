@@ -455,6 +455,76 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "a796f09c8b0a857e",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletter"
+          }
+        ],
+        [
+          {
+            "text": "HF Daily Papers: Daily papers of 16 Dec 2026"
+          }
+        ],
+        [
+          {
+            "text": "360°-JEPA: Latent Prediction Is All You Need",
+            "href": "https://huggingface.co/papers/2612.22573"
+          },
+          {
+            "text": " (230▲): The authors keep an already-trained vision encoder frozen and adapt it to 360° panoramas using a single latent-space prediction objective. Inference cost is unchanged, and both geometric and semantic performance reportedly improve."
+          }
+        ],
+        [
+          {
+            "text": "Just-in-Time Worlds",
+            "href": "https://huggingface.co/papers/2612.22951"
+          },
+          {
+            "text": " (66▲): A world model that links a coding agent and a streaming video model through 2D boxes, generating the world on the fly wherever the user goes. The key point is that it stays consistent without expensive 3D labels."
+          }
+        ],
+        [
+          {
+            "text": "Delta-Softmax Attention",
+            "href": "https://huggingface.co/papers/2612.20844"
+          },
+          {
+            "text": " (12▲): An attention mechanism that uses threshold-based cosine similarity to pick out and delete only unneeded keys. It handles long contexts while keeping memory constant, and can reportedly be applied to frozen models by attaching just a small number of parameters."
+          }
+        ],
+        [
+          {
+            "text": "Sage Evolve",
+            "href": "https://huggingface.co/papers/2612.24800"
+          },
+          {
+            "text": " (36▲): An open-source framework that separates the evaluation side (Sage Atlas) from training feedback and keeps changing its question bank, to stop post-training from overfitting to static benchmarks or gaming rubrics."
+          }
+        ],
+        [
+          {
+            "text": "Security/interpretability",
+            "bold": true
+          },
+          {
+            "text": ": Sage Evolve focuses on structurally preventing evaluation leakage and rubric gaming (a form of reward hacking), so it is worth reading alongside today's arXiv paper on reward hacking."
+          }
+        ],
+        [
+          {
+            "text": "Other papers: "
+          },
+          {
+            "text": "HF Daily Papers",
+            "href": "https://huggingface.co/papers"
+          }
+        ]
+      ]
     }
   ]
 }

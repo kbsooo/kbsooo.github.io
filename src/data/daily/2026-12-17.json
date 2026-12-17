@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "title": "2026.12.17 AI 모닝 브리핑",
-  "edited": "2026-12-16T19:33:00.000Z",
+  "edited": "2026-12-17T02:01:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -568,6 +568,102 @@
             },
             {
               "text": " — 활성값이 아니라 가중치만 보고 LLM이 신경망의 결정 경계와 보존량을 기호식으로 복원할 수 있는지 시험했다. 특징이 여러 개 얽히면 실패하는 한계도 함께 보였다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "HF Daily Papers: Daily papers of 16 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "360°-JEPA: Latent Prediction Is All You Need",
+              "href": "https://huggingface.co/papers/2612.22573"
+            },
+            {
+              "text": " (230▲): 이미 학습된 비전 인코더를 얼려 둔 채 잠재 공간 예측 목표 하나만으로 360° 파노라마에 적응시켰어. 추론 비용은 그대로인데 기하·의미 성능이 둘 다 올라갔대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Just-in-Time Worlds",
+              "href": "https://huggingface.co/papers/2612.22951"
+            },
+            {
+              "text": " (66▲): 코딩 에이전트와 스트리밍 비디오 모델을 2D 박스로 연결해, 사용자가 가는 곳마다 그때그때 세계를 만들어 주는 월드 모델이야. 비싼 3D 라벨 없이도 일관성이 유지되는 게 포인트."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Delta-Softmax Attention",
+              "href": "https://huggingface.co/papers/2612.20844"
+            },
+            {
+              "text": " (12▲): 임계값 기반 코사인 유사도로 필요 없는 키만 골라 지우는 어텐션이야. 메모리는 일정하게 두면서 긴 컨텍스트를 다루고, 얼린 모델에도 파라미터 조금만 붙여서 적용할 수 있대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Sage Evolve",
+              "href": "https://huggingface.co/papers/2612.24800"
+            },
+            {
+              "text": " (36▲): 사후학습이 정적 벤치마크에 과적합하거나 루브릭을 꼼수로 통과하는 문제를 막으려고, 평가 쪽(Sage Atlas)을 학습 피드백과 분리해 문항 은행을 계속 바꾸는 오픈소스 프레임워크야."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "보안/해석가능성",
+              "bold": true
+            },
+            {
+              "text": ": Sage Evolve는 평가 유출과 루브릭 게이밍(일종의 보상 해킹)을 구조적으로 막는 데 초점을 둬서, 오늘 arXiv의 보상 해킹 논문과 같이 보면 좋아."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "나머지 논문: "
+            },
+            {
+              "text": "HF Daily Papers",
+              "href": "https://huggingface.co/papers"
             }
           ],
           "children": []
