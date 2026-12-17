@@ -150,6 +150,17 @@ button {
   display: none;
 }
 
+/* Words for a screen reader only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* A daily briefing is set in Korean and, where it has been put into English,
    in English beside it. One of the two is shown: Korean, until the visitor
    asks for English (DailyLang). What has no English is not marked and stays. */
@@ -237,12 +248,32 @@ button {
   font-weight: 800;
 }
 
+/* The switch of the theme is a dot of ink: black on the white wall, white on
+   the black one. Its room reaches out around it, so it is a larger target
+   than it looks. */
 .topbar__theme {
-  color: var(--muted);
+  margin: -0.6rem;
+  padding: 0.6rem;
 }
 
-.topbar__theme:hover {
-  color: var(--ink);
+.topbar__dot {
+  display: inline-block;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (hover: hover) {
+  .topbar__theme:hover .topbar__dot {
+    transform: scale(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .topbar__dot {
+    transition: transform 0.2s ease;
+  }
 }
 
 /* ── Page head: one very large line on the wall, a short text beside it ── */
@@ -305,13 +336,68 @@ main > .sheet:last-child {
   .sheet__head {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  /* On a phone the pages stand closer together, so that the bar stays one line. */
+/* On a phone the bar stays one line: each page is folded to its first letter.
+   A touch unfolds the word before the page is left (BaseLayout), and the
+   weight of the page the visitor is on passes to it. Each letter is a larger
+   target than it looks: its room reaches half-way to the next. */
+@media (max-width: 29.99rem) {
   .topbar {
-    column-gap: 0.75rem;
+    flex-wrap: nowrap;
   }
 
   .topbar__nav {
-    gap: 0.7rem;
+    --between: clamp(1.25rem, 7vw, 2.1rem);
+
+    gap: var(--between);
+  }
+
+  .topbar__nav a {
+    margin: -0.75rem calc(var(--between) / -2);
+    padding: 0.75rem calc(var(--between) / 2);
+    white-space: nowrap;
+  }
+
+  .topbar__nav a:hover {
+    text-decoration: none;
+  }
+
+  /* The rest of the word, shut. It stands on the line of its first letter. */
+  .topbar__rest {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+
+  .topbar__nav a.is-open .topbar__rest,
+  .topbar__nav a:focus-visible .topbar__rest {
+    max-width: var(--rest, 6em);
+  }
+
+  .topbar__nav a.is-open {
+    font-weight: 800;
+  }
+
+  .topbar__nav.is-leaving a[aria-current="page"]:not(.is-open) {
+    font-weight: 500;
+  }
+}
+
+/* Under a pointer, in a narrow window, a letter shows its word. */
+@media (max-width: 29.99rem) and (hover: hover) and (pointer: fine) {
+  .topbar__nav a:hover .topbar__rest {
+    max-width: var(--rest, 6em);
+  }
+}
+
+@media (max-width: 29.99rem) and (prefers-reduced-motion: no-preference) {
+  .topbar__rest {
+    transition: max-width 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .topbar__nav a {
+    transition: font-weight 0.26s ease;
   }
 }
