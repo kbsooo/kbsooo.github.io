@@ -7,7 +7,8 @@
  * ContactScene.astro and change this entry.
  */
 export const scene = {
-  /** Who made the piece, as the library's licence names them. */
+  /** Who made the piece, as the library's licence names them. The maker, the
+      name and the licence are kept here for the record; the sheet does not show them. */
   maker: "ASCII Magic",
   name: "Viaduct Steam Train",
   library: "ascii-magic-art",

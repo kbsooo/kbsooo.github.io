@@ -4,7 +4,6 @@
 // along the bottom edge.
 import ContactLinks from "./ContactLinks.astro";
 import ContactScene from "./ContactScene.astro";
-import { scene } from "../data/scene";
 
 interface Props {
   /** The sheet closes a page: it is then at least as tall as the window, and
@@ -18,14 +17,8 @@ const { closing = false } = Astro.props;
 <section class="sheet contact" data-tone="red" data-closing={closing || undefined} aria-label="Contact">
   <div class="contact__head">
     <ContactLinks />
-    <p>
-      {scene.maker}
-      <br />
-      <a href={scene.href} target="_blank" rel="noreferrer">{scene.name}</a>
-      <br />
-      {scene.library}, <a href={scene.licence}>MIT licence</a>
-    </p>
   </div>
+  <!-- The scene below is "Viaduct Steam Train", drawn by ascii-magic-art. Copyright (c) 2026 ASCII Magic (ascii-magic.com), MIT licence: /licenses/ascii-magic-art.txt -->
   <ContactScene />
 </section>
 
@@ -42,8 +35,8 @@ const { closing = false } = Astro.props;
     min-height: 100vh;
   }
 
-  /* The links, and beside them the label of the scene; under them where the
-     sheet is too narrow for both. */
+  /* The links stand in the wide column. The scene is not labelled on the
+     sheet: its licence is named in a comment of the page and served by the site. */
   .contact__head {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
