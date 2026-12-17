@@ -60,18 +60,34 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
       <a class="topbar__brand" href="/">{site.brand}</a>
       <nav class="topbar__nav" aria-label="Pages">
         {
+          // A name is set as its first letter and the rest of the word: on a
+          // phone the rest is folded away (see global.css).
           nav.map(({ href, label }) => (
-            <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
-              {label}
-            </a>
+            // prettier-ignore
+            <a href={href} aria-label={label} aria-current={isCurrent(href) ? "page" : undefined}><span>{label.slice(0, 1)}</span><span class="topbar__rest">{label.slice(1)}</span></a>
           ))
         }
         <button type="button" class="topbar__theme" data-theme-toggle>
-          <span class="when-light">Dark</span>
-          <span class="when-dark">Light</span>
+          <span class="topbar__dot" aria-hidden="true"></span>
+          <span class="visually-hidden when-light">Dark theme</span>
+          <span class="visually-hidden when-dark">Light theme</span>
         </button>
       </nav>
     </header>
+    <script is:inline>
+      // A page opened from the folded bar of a phone: the word that was
+      // unfolded there is still unfolded here as the page comes in, so the bar
+      // holds still between the two pages. It is folded again a moment later.
+      try {
+        const kept = JSON.parse(sessionStorage.getItem("nav-open") || "null");
+        sessionStorage.removeItem("nav-open");
+        if (kept && Date.now() - kept.at < 4000 && matchMedia("(max-width: 29.99rem)").matches) {
+          for (const page of document.querySelectorAll(".topbar__nav a")) {
+            if (page.getAttribute("href") === kept.href) page.classList.add("is-open");
+          }
+        }
+      } catch {}
+    </script>
     <main>
       <slot />
       {contact && <ContactSheet closing />}
@@ -88,6 +104,62 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
           // Private windows may refuse storage; the choice then lasts for this page only.
         }
       });
+
+      // On a phone the pages in the bar are folded to their first letters. A
+      // touch unfolds the word, and the weight of the page the visitor is on
+      // passes to it; then the page is left. The page that opens shows the same
+      // word unfolded (the script under the bar) and folds it here.
+      const pages = document.querySelector<HTMLElement>(".topbar__nav");
+      if (pages) {
+        const folded = window.matchMedia("(max-width: 29.99rem)");
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const names = [...pages.querySelectorAll<HTMLAnchorElement>("a")];
+
+        // How wide the rest of each word is, so that it unfolds to exactly
+        // its width; a little more, because the word is set heavy as it opens.
+        const measure = () => {
+          if (!folded.matches) return;
+          for (const name of names) {
+            const rest = name.querySelector<HTMLElement>(".topbar__rest");
+            if (rest) name.style.setProperty("--rest", `${Math.ceil(rest.scrollWidth * 1.12) + 2}px`);
+          }
+        };
+        measure();
+        folded.addEventListener("change", measure);
+        void document.fonts?.ready.then(measure);
+
+        const fold = () => {
+          pages.classList.remove("is-leaving");
+          for (const name of names) name.classList.remove("is-open");
+        };
+        // The word this page came in with.
+        if (names.some((name) => name.classList.contains("is-open"))) window.setTimeout(fold, 520);
+        // A page shown again by the Back button is shown as it was left.
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) fold();
+        });
+
+        pages.addEventListener("click", (event) => {
+          const name = (event.target as Element).closest<HTMLAnchorElement>("a");
+          if (!name || !folded.matches) return;
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          if (pages.classList.contains("is-leaving")) return;
+          pages.classList.add("is-leaving");
+          name.classList.add("is-open");
+          try {
+            sessionStorage.setItem("nav-open", JSON.stringify({ href: name.getAttribute("href"), at: Date.now() }));
+          } catch {
+            // Without storage the next page opens with its bar folded.
+          }
+          window.setTimeout(
+            () => {
+              window.location.href = name.href;
+            },
+            still.matches ? 200 : 380,
+          );
+        });
+      }
 
       // Stack the sheets (see global.css). A sheet shorter than the window holds
       // at the top; a taller one holds once its last row has come into view.
