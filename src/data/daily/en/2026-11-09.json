@@ -1,0 +1,214 @@
+{
+  "date": "2026-11-09",
+  "parts": [
+    {
+      "mark": "9d9d5f7d8abb1bdb",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Claude Code's 'Don't ask again' leaked passwords to GitHub"
+          }
+        ],
+        [
+          {
+            "text": "When users approve a command in Claude Code and choose \"Don't ask again\", the entire command, passwords included, is saved to a settings file. Security firm Apiiro said in a "
+          },
+          {
+            "text": "report",
+            "href": "https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again"
+          },
+          {
+            "text": " that such files had been pushed to public GitHub repositories, exposing thousands of real secrets. Over the weekend the report drew more than 500 points on Hacker News and sparked a debate, and Boris Cherny, who created Claude Code, responded in person."
+          }
+        ],
+        [
+          {
+            "text": "The file in question is "
+          },
+          {
+            "text": ".claude/settings.local.json",
+            "code": true
+          },
+          {
+            "text": ", a personal settings file that records commands the user has approved as allow rules. According to "
+          },
+          {
+            "text": "a summary by AICoder",
+            "href": "https://aicoder.com/news/news-20261105-apiiro-claude-code-dont-ask-again-settings-local-json-2539-secrets"
+          },
+          {
+            "text": ", the researchers used GitHub code search from 1 to 3 November to scan 104,185 public copies of the file. Of these, 1,122 (about 1.1%) contained real secrets, with 1,379 distinct secrets among them. Including past commits, forks, the shared "
+          },
+          {
+            "text": "settings.json",
+            "code": true
+          },
+          {
+            "text": " and agent conversation logs, the total comes to 2,539 across 1,994 repositories. More than a third were database credentials. The scan turned up 379 DB passwords, 43 SSH logins, 42 GitHub, GitLab and npm tokens, and 23 AWS keys."
+          }
+        ],
+        [
+          {
+            "text": "Existing secret-detection tools did not catch them all either. Of the 1,122 files, gitleaks found only 564 and TruffleHog only 643. Both tools missed 215, most of them passwords typed directly into commands. Claude Code automatically adds the file to the git ignore list when it first creates it. Even so, in 539 repositories the file was pushed in commits that listed Claude as a co-author. The researchers reproduced the same behaviour with Opus 5.5 and Fable 5.1. They did not check whether the secrets are still valid, but one organisation they notified replied that its key was still live."
+          }
+        ],
+        [
+          {
+            "text": "In a "
+          },
+          {
+            "text": "Hacker News comment",
+            "href": "https://news.ycombinator.com/item?id=50407882"
+          },
+          {
+            "text": ", Cherny acknowledged that Claude Code had not been filtering out secrets and said ways to prevent this were being explored. However, because the file is automatically gitignored, he said these cases were most likely files that users had created and committed themselves. He called individual permission rules an outdated approach and recommended using 'auto mode', which is on by default. The reasoning is that people who keep clicking through approval prompts will eventually approve something by mistake. Commenters pushed back that auto mode merely relies on the model's judgement and offers no formal security guarantee, and that sandboxing must be enforced at the operating-system level. The case shows that leaving agent oversight to human clicks builds up fatigue, and that the 'always allow' records accumulated that way become yet another path for leaks. Apiiro advised rotating the secrets first, because deleting the file does not remove the copies left in git history and forks."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "d049cae35f91ff09",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "AI is already doubling the speed of AI research, acceleration camp argues, and DeepMind joins in"
+          }
+        ],
+        [
+          {
+            "text": "AI forecasting researcher Ajeya Cotra argued in "
+          },
+          {
+            "text": "Planned Obsolescence",
+            "href": "https://www.planned-obsolescence.org/p/ai-is-dramatically-accelerating-ai"
+          },
+          {
+            "text": " that Anthropic has already crossed the 'dramatic acceleration' threshold of its Responsible Scaling Policy (RSP). The basis is a report METR published after looking inside Anthropic. It found that, by Anthropic's internal capability metric (AECI), the pace of progress over the past year was about twice that of the year before, and that about 80% of this was thanks to AI. Cotra called this the most important update on AI risk obtained in the past few years. On 8 November it spread again among safety researchers when it was posted as a "
+          },
+          {
+            "text": "link post on LessWrong and the Alignment Forum",
+            "href": "https://www.lesswrong.com/posts/8tL9f5HZxsTvn2LHp/ajeya-ai-is-dramatically-accelerating-ai-research-right-now"
+          },
+          {
+            "text": "."
+          }
+        ],
+        [
+          {
+            "text": "Cotra's calculation runs as follows. To double overall progress, an individual researcher must become 4–9 times faster. Cotra put the current productivity gain for staff at about 10 times, while Anthropic employees' own reports put it at about 12 times. If this continues, the next doubling would take about six months, the one after that three months, then six weeks. Cotra wrote that simple extrapolation reaches extreme superintelligence within a year. Cotra added, however, that METR itself said more than half of the most informative evidence had been kept confidential, and that the 10x estimate is also highly uncertain. The measures Cotra called for are security for weights and algorithms, airtight logging and monitoring, countermeasures against monitor collusion, mechanisms to slow down if alignment breaks down, and disclosure of the evidence."
+          }
+        ],
+        [
+          {
+            "text": "A similar signal came from DeepMind the same day. Vice President Pushmeet Kohli wrote "
+          },
+          {
+            "text": "on X",
+            "href": "https://x.com/pushmeet/status/2119373171321196892"
+          },
+          {
+            "text": " at 7:15 pm on 8 November that a genuine phase transition in the pace of scientific discovery was being witnessed across projects, and that some of it would be visible in results to be released within weeks. He did not say what the phase transition was or how much faster things had become. The most recent example is an announcement on 6 November, "
+          },
+          {
+            "text": "reporting",
+            "href": "https://x.com/GoogleDeepMind/status/2118755418675765656"
+          },
+          {
+            "text": " that a human-led AI agent had found two weaknesses in legacy 1024-bit RSA. If an attacker controls just 32 bytes of the signed data, the attack is in theory about 1,600 times more efficient than the best existing attack, and when many keys are factored at once, the average cost per key falls about 30-fold. "
+          },
+          {
+            "text": "Interesting Engineering",
+            "href": "https://interestingengineering.com/ai-robotics/google-deepmind-agents-expose-older-encryption-flaws"
+          },
+          {
+            "text": " reported that both figures are theoretical estimates and have no bearing on modern cryptography of 2048 bits or more. The work has not yet been peer reviewed."
+          }
+        ],
+        [
+          {
+            "text": "In response to this trend, David Krueger posted a "
+          },
+          {
+            "text": "short piece",
+            "href": "https://www.lesswrong.com/posts/F6HBzfNunpvH3staH/restraint-on-the-part-of-the-front-runner-seems-like-quite-a"
+          },
+          {
+            "text": " on LessWrong. Using the analogy of cars chained together racing toward a cliff, he argued that the lead car braking first sends the strongest signal to the cars behind it. He did not name any particular company."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "2d536b5ea8889ace",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "In brief"
+          }
+        ],
+        [
+          {
+            "text": "Andrej Karpathy said "
+          },
+          {
+            "text": "on X",
+            "href": "https://x.com/karpathy/status/2119114537442189652"
+          },
+          {
+            "text": " that over the weekend he built "
+          },
+          {
+            "text": "HackerTube",
+            "href": "https://hackertube.org/"
+          },
+          {
+            "text": ", which used Claude to sift through 43 million Hacker News comments from 20 years and gathered 6,454 videos. According to him, Claude Code did nearly all of it, from data analysis to server setup."
+          }
+        ],
+        [
+          {
+            "text": "Richard Sutton, author of 'The Bitter Lesson', said "
+          },
+          {
+            "text": "on X",
+            "href": "https://x.com/RichardSSutton/status/2119142310894334262"
+          },
+          {
+            "text": " that scaling up compute alone will not produce intelligence, stressing agents that keep learning from experience. Former OpenAI researcher Jerry Tworek chimed in that algorithmic choices matter more as scale grows, "
+          },
+          {
+            "text": "The Decoder",
+            "href": "https://the-decoder.com/the-inventor-of-the-bitter-lesson-has-a-bitter-lesson-for-llm-scaling-enthusiasts/"
+          },
+          {
+            "text": " reported."
+          }
+        ],
+        [
+          {
+            "text": "llama-modchip",
+            "href": "https://news.ycombinator.com/item?id=50411961"
+          },
+          {
+            "text": ", which claims to run a 284-billion-parameter DeepSeek model in 64GB of RAM without a GPU, climbed near the top of Hacker News. Because the approach relies on 2-bit quantisation and cutting the number of experts, many doubt its quality and speed."
+          }
+        ],
+        [
+          {
+            "text": "Boaz Barak posted a "
+          },
+          {
+            "text": "midpoint update",
+            "href": "https://www.lesswrong.com/posts/WsTiYqDbrizQnEoXa/ai-safety-course-update"
+          },
+          {
+            "text": " on the Harvard AI safety course, releasing lecture notes and videos from John Schulman on reward hacking, Jack Lindsey and Jeff Sebo on interpretability and model welfare, and Jakub Pachocki on new risks."
+          }
+        ]
+      ]
+    }
+  ]
+}

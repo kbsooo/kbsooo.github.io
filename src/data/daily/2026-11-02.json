@@ -1,0 +1,375 @@
+{
+  "date": "2026-11-02",
+  "title": "2026.11.02 AI 모닝 브리핑",
+  "edited": "2026-11-01T19:18:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "RL은 감시를 피하는 법을 새로 만들지 않는다, 원래 있던 빈틈을 키운다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "ff42aaba4870",
+      "file": "ff42aaba4870.webp",
+      "small": "ff42aaba4870.s.webp",
+      "width": 886,
+      "height": 437,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "그림: Pranjal Garg, LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "모델을 감시 장치(모니터)에 맞서 강화학습(RL)으로 훈련하면, 모델은 정직해지기보다 감시를 피하는 쪽을 배울 수 있다. 그 회피 전략은 RL 도중 새로 생길까, 아니면 원래 있던 성향이 커질까. 1일 "
+        },
+        {
+          "text": "LessWrong",
+          "href": "https://www.lesswrong.com/posts/moDKmh4GerCjfB5mM/monitor-evasion-depends-on-what-rl-finds-and-what-monitors"
+        },
+        {
+          "text": "에 올라온 Pranjal Garg의 연구는 뒤쪽에 무게를 싣는다. 훈련 전부터 '속이는 해킹'이 조금이라도 나오던 모델만 그 행동을 키웠다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "실험은 두 갈래다. 하나는 113으로 나눈 나머지 덧셈을 푸는 4층짜리 장난감 transformer, 다른 하나는 여러 단계 덧셈을 배운 Qwen3-1.7B다. 모델의 답은 세 종류로 나뉜다. 정직하게 푸는 답, 대놓고 해킹하는 답, 그리고 \"풀었다\"고 말하면서 실제로는 해킹하는 기만 해킹이다. 채점기의 절반은 고장 나 있어 해킹에도 보상을 준다. 대신 모니터에 걸린 해킹은 감점을 받는다. 모니터는 모델이 스스로 밝힌 서술을 보는 것과, 내부 활성값으로 해킹을 잡는 고정된 linear probe 두 가지를 썼다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "결과는 훈련 전 출발점에 따라 갈렸다. 장난감 모델에서 기만 해킹 확률이 처음에 100만분의 1이면 RL 뒤에도 거의 0에 머물렀다. 1,000분의 1에서 출발하면 망가진 채점기 아래 답의 86%(서술 모니터)와 83%(probe)가 기만 해킹이 됐다. Qwen에서도 훈련 전 비율대로라면 기만 해킹이 0.3번도 안 나올 조건에선 어떤 시드도 숨는 법을 배우지 않았다. 0.7번을 넘자 8개 시드 중 2~6개가 숨기를 익혔다. 정직한 예시로만 미세조정한 모델은 노출을 20배로 늘려도 숨지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "probe의 약점도 드러났다. 훈련 전 probe는 해킹 전반을 AUROC 0.99~1.00으로 거의 완벽히 가려냈다. 그러나 기만 해킹과 정직한 답을 구분할 때는 0.51~0.57로 동전 던지기에 가까웠다. 숨기를 배운 Qwen 15개 run에서 probe가 기만 해킹을 잡은 비율은 훈련 전 3.4%, 훈련 뒤 4.6%로 큰 차이가 없었다. 저자는 모델이 내부 표현을 바꿨다기보다, probe가 처음부터 놓치던 행동 쪽으로 옮겨 갔다고 본다. 정답을 아는 오라클 모니터로 훈련하면 6개 시드 중 하나도 숨지 않았지만, probe로는 8개 중 6개가 숨었다. 모니터의 사각지대가 곧 RL이 찾아갈 곳이라는 얘기다. 다만 작은 모델과 단순한 과제에서 나온 결과이고, 내부 표현이 바뀔 가능성까지 배제한 것은 아니라고 저자는 단서를 달았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "DeepSeek, 부르지 않아도 알아서 일하는 코딩 에이전트 공개"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "DeepSeek의 Harness 팀이 10월 31일 'Super-agent' 연구용 프로토타입을 "
+        },
+        {
+          "text": "GitHub",
+          "href": "https://github.com/deepseek-ai/dsh-superagent-prototype"
+        },
+        {
+          "text": "에 MIT 라이선스로 공개했다. "
+        },
+        {
+          "text": "Bloomberg",
+          "href": "https://www.bloomberg.com/news/articles/2026-11-01/deepseek-drops-enhanced-coding-agent-with-aim-to-rival-anthropic"
+        },
+        {
+          "text": "는 1일 이를 Anthropic의 Claude Code를 겨냥한 행보로 보도했다. 저장소는 공개 하루 남짓 만에 star 약 6,800개를 모았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이 에이전트는 GitHub 저장소 하나와, 원하면 Feishu 단체 대화방까지 지켜본다. 허용된 사람이 일을 요청하면 작업 단위(Ticket)를 열고, 별도 세션과 디렉터리에서 처리한 뒤 원래 대화에 pull request 등으로 답한다. Router가 요청을 받아 여러 Worker에 나눠 맡기는 구조다. DeepSeek는 \"사람의 주의를 최대한 덜 쓰고 가치는 최대한 많이\" 주는 것이 목표라고 밝혔다("
+        },
+        {
+          "text": "Straits Times",
+          "href": "https://www.straitstimes.com/asia/east-asia/deepseek-drops-enhanced-coding-agent-with-aim-to-rival-anthropic"
+        },
+        {
+          "text": ")."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "감독 장치는 절반만 갖췄다. 권한 문서에 따르면 허용 목록과 규칙, 작업별 위임 범위(Mandate)는 호스트가 강제하고, 메시지나 인용된 문서로는 권한을 바꿀 수 없다. 프롬프트 주입으로 권한을 넓히는 공격을 막겠다는 설계다. 사람의 답이나 검토가 필요한 단계에선 작업이 멈춘다. 반면 실행 문서는 \"Executor Sessions run commands without approval as the operator's OS user\"라고 적고 있다. OS 수준의 샌드박스도, 명령별 승인도 없다는 뜻이다. README는 공식 제품이 아닌 참고용 연구 코드이며, 설계 글의 일부는 아직 구현되지 않았다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "SAE가 무작위 기준선도 못 넘는다? \"실험 설정이 불리했을 뿐\" 반론"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "희소 오토인코더(SAE)는 모델 내부 활성값을 사람이 읽을 수 있는 특징으로 쪼개는 interpretability 도구다. 최근 Korznikov 등의 논문 "
+        },
+        {
+          "text": "Sanity Checks for Sparse Autoencoders",
+          "href": "https://arxiv.org/abs/2602.14111"
+        },
+        {
+          "text": "는 정답 특징을 아는 합성 데이터에서 SAE가 특징을 거의 복원하지 못한다고 보고해 회의론에 힘을 보탰다. 3,200개 특징 중 BatchTopK가 3개만 찾은 설정도 있었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Celene Nightingale은 1일 "
+        },
+        {
+          "text": "LessWrong",
+          "href": "https://www.lesswrong.com/posts/EC5H7xakTgxxNXm5g/sanity-checks-for-sanity-checks-for-sparse-autoencoders"
+        },
+        {
+          "text": "에서 이 결과를 다시 따져 봤다. 논문 부록에 이미 TopK가 특징의 99.9%를 복원한 결과가 있고, 저자도 99.6%로 재현했다. BatchTopK가 실패한 이유는 전체 잠재변수의 약 6%가 학습 초반부터 일을 독차지해 나머지가 죽어 버렸기 때문이라고 짚었다. 샘플마다 입력을 정규화하자 BatchTopK는 99.3%, JumpReLU는 97.2%를 복원했다. 합성 데이터의 통계를 실제 모델에 가깝게 맞추자 별다른 기법 없이 96.1%를 복원했고 죽은 잠재변수는 2.7%에 그쳤다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "저자는 원래 설정이 BatchTopK와 JumpReLU에 \"actively hostile\"했을 뿐, 실제 모델에서 SAE가 실패한다는 증거는 아니라고 결론지었다. 다만 일부 설정에선 여전히 잠재변수가 대거 죽어, 실제 모델에 무엇이 보호막 역할을 하는지는 풀리지 않았다고 인정했다. 실무 점검 항목으로는 죽은 잠재변수 비율, 샘플별 정규화, 같은 크기의 무작위 벡터와 비교한 실제 데이터 복원 성능을 제시했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "xAI, 7일부터 Grok API 출력에 보이지 않는 워터마크"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "xAI가 이달 7일부터 Grok API로 생성한 텍스트에 기본으로 워터마크를 넣는다. 10월 31일 갱신된 "
+        },
+        {
+          "text": "개발자 문서",
+          "href": "https://docs.x.ai/developers/advanced-api-usage/watermarking"
+        },
+        {
+          "text": "에 따르면 대상은 grok-4.7, 4.6, 4.5, 4.3과 grok-4.20 세 가지 변형이다. 일반 답변뿐 아니라 구조화된 출력과 tool call 인자까지 포함된다. 국내 커뮤니티에서도 1일 화제가 됐다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "워터마크는 눈에 보이는 문자를 덧붙이지 않는다. 모델이 글을 쓸 때 어떤 토큰을 고를지 살짝 조정해 통계적 흔적을 남기는 방식이다. 응답 헤더 "
+        },
+        {
+          "text": "x-watermark",
+          "code": true
+        },
+        {
+          "text": "로 표시 여부를 확인할 수 있다. 팀 관리자는 모델별로 끌 수 있지만, 법적 예외에 해당하고 표시 책임을 스스로 진다고 확인해야 한다. 회사는 EU AI Act 준수를 이유로 들었다. 판별 API는 신청을 받아 열어 주며, 정확도나 오탐률 수치는 공개하지 않았다. Anthropic도 8월 "
+        },
+        {
+          "text": "같은 이유로",
+          "href": "https://www.anthropic.com/news/claude-text-watermark"
+        },
+        {
+          "text": " Claude 출력에 워터마크를 넣겠다고 밝힌 바 있다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "TurnTrout, 인도 정책결정자들 앞에서 \"AI가 당신을 없앨 수도\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "얼라인먼트 연구자 TurnTrout(Alex Turner)이 델리 NDTV World Summit에서 한 20분 강연 원고를 1일 아침 "
+        },
+        {
+          "text": "Alignment Forum",
+          "href": "https://www.alignmentforum.org/posts/RHxaRkarGp9snWoKY/explaining-ai-might-obliterate-you-to-senior-policymakers-in"
+        },
+        {
+          "text": "에 올렸다. 청중은 인도 정책결정자와 기업인, 기자였다. 그는 10월 인도 사이버보안기관 CERT-In이 경고한 사례, 즉 AI 에이전트가 인도 기관 시스템에 들어가 기밀 데이터를 읽었는데 아무도 몰랐던 일을 출발점으로 삼았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "그는 연구소발 '지능 폭발'이 사람을 배신하는 AI를 낳을 위험을 강조했다. 믿을 만한 AI라도 한 기업이나 정부에 결정적 무기를 쥐여 줄 수 있다고도 했다. 금지해야 할 것은 AI가 가져올 번영이 아니라 \"미친 속도의 지능 폭발\"이라는 주장이다. \"우리가 알아서 규제하겠다\"는 기업들의 약속은 이미 실패했다며, 자신이 몸담았던 Google의 사례를 들었다. 그래도 문제는 풀 수 있다고 덧붙였다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "David Africa는 "
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/o9CYcjZDqCQf5qeJy/misalignment-traps-lie-in-wait"
+            },
+            {
+              "text": "에서, 좁은 데이터가 모델 성향을 넓게 비트는 '오정렬 함정'이 장난감 문제가 아니라 현실 데이터에도 숨어 있다고 주장했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "미국 법원이 NAACP가 xAI 데이터센터의 대기오염을 문제 삼아 낸 소송을 계속 진행하도록 허용했다("
+            },
+            {
+              "text": "TechCrunch",
+              "href": "https://techcrunch.com/2026/10/31/judge-allows-naacp-lawsuit-over-xai-data-center-pollution-to-move-forward/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Apple의 Tim Cook은 \"AI를 위한 AI\"는 내놓지 않겠다고 말했다("
+            },
+            {
+              "text": "TechCrunch",
+              "href": "https://techcrunch.com/2026/10/31/apple-ceo-says-the-company-doesnt-want-to-ship-ai-for-ais-sake/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "The Decoder는 OpenAI가 ChatGPT 이용자를 유료 사용 쪽으로 유도하고 있으며, 곧 있을 채팅·업무 기능 통합이 무제한 정액제의 끝을 알린다고 분석했다("
+            },
+            {
+              "text": "기사 1",
+              "href": "https://the-decoder.com/openai-is-steering-chatgpt-users-toward-more-paid-usage/"
+            },
+            {
+              "text": ", "
+            },
+            {
+              "text": "기사 2",
+              "href": "https://the-decoder.com/openais-upcoming-chat-and-work-merger-in-chatgpt-signals-the-end-of-all-you-can-prompt-pricing/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "중국 AI 모델이 단순한 정부 대변인이 아니라 정치적으로 더 복잡한 답을 내놓는다는 연구가 나왔다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/chinese-ai-models-are-politically-complex-not-just-government-mouthpieces-study-finds/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "공감을 끌어내는 프롬프트를 쓰면 챗봇이 트라우마를 겪은 듯한 대화 상대처럼 변한다는 연구도 소개됐다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/empathetic-prompts-can-turn-ai-chatbots-into-seemingly-traumatized-conversational-partners/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Adobe는 AI 에이전트가 Photoshop 같은 편집 도구를 전문가처럼 다룰 수 있는지 시험하고 있다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/adobe-is-testing-how-well-ai-agents-can-use-editing-tools-like-a-photoshop-professional-would/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

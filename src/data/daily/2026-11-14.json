@@ -1,0 +1,568 @@
+{
+  "date": "2026-11-14",
+  "title": "2026.11.14 AI 모닝 브리핑",
+  "edited": "2026-11-13T19:26:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "중국 최신 AI 모델 6종, 가중치에 '블랙웰 지문'이 남아 있었다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "e05478f3114c",
+      "file": "e05478f3114c.webp",
+      "small": "e05478f3114c.s.webp",
+      "width": 1600,
+      "height": 1445,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Unemployment Labs / Will DePue"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "딥시크·문샷·미니맥스·앤트그룹의 최신 공개 모델이 수출 통제 대상인 엔비디아 블랙웰 GPU에서 학습을 시작했다는 포렌식 분석이 나왔다. 오픈AI에서 Sora·GPT-4o·o3·GPT-5 개발에 참여했던 윌 드퓨(Will DePue)가 비영리 Unemployment Labs 이름으로 "
+        },
+        {
+          "text": "보고서",
+          "href": "https://unemploymentlabs.com/checkpoint-forensics"
+        },
+        {
+          "text": "를 내고 "
+        },
+        {
+          "text": "코드",
+          "href": "https://github.com/macrogrants/checkpoint-forensics"
+        },
+        {
+          "text": "까지 공개했다. 유출 자료 없이 각 회사가 공개한 가중치만으로 얻은 결과다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "원리는 이렇다. PyTorch는 초기 가중치를 난수로 채울 때 GPU의 SM(스트리밍 멀티프로세서) 하나에 스레드 2,048개를 배정한다. 그래서 난수가 놓이는 위치가 칩마다 달라진다. 호퍼(H100·H200)는 SM이 132개, B200·B300은 148개, GB200·GB300은 152개다. 학습 중 한 번도 갱신되지 않는 가중치(쓰이지 않는 토큰의 임베딩 행 등)에는 초기값이 그대로 남는다. 시드 953049583을 넣어 보면 DeepSeek-V3는 호퍼 배치와, V4-Flash는 블랙웰 배치와 상관계수 1.0000으로 일치했다. 학습을 거친 가중치에도 흔적이 남았다. V4-Flash 42개 층 평균은 블랙웰 배치에서 r=0.066(57σ)이었고, 호퍼 배치에서는 아무 관계도 나오지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "블랙웰 지문이 나온 모델은 DeepSeek-V4-Flash·V4-Pro, Kimi K3·K3.1-Pro, MiniMax-M3, 앤트그룹 Ling-3.1-flash다. 모델별 근거의 강도는 49~1,385σ였다. 약 6조 가지 조합을 탐색한 만큼 우연히 나올 수 있는 일치를 걸러내려고 약 8σ를 기준선으로 잡았다. 실제 B300에서는 V4-Flash 행 469개 중 461개를, 빌린 GB200에서는 Kimi K3의 보존 행 13개를 모두 재현했다. 같은 회사의 이전 모델(DeepSeek-V3, Kimi K2.5)과 GLM-5.x·Qwen3.8 등은 호퍼로 나왔다. 저자는 다섯 개 학습 런에 블랙웰 약 1만2000장(범위 7000~2만2000장)이 쓰였다고 추정했다. 다만 이 추정에는 자신이 없다고 적었고, 첫 판에 실었던 수치는 이미 고쳤다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "한계도 분명히 밝혔다. 지문이 보여주는 것은 초기 가중치를 만든 하드웨어뿐이다. 칩의 소유자나 위치는 알 수 없다. 블랙웰은 중국 밖 데이터센터에서 빌릴 수도 있어서, 이것만으로 밀수나 수출 통제 위반이 입증되지는 않는다고 저자는 적었다. AMD MI300X로 같은 배치를 흉내 낼 수는 있다. 하지만 두 회사의 연산 결과가 갈리는 377개 값 가운데 V4-Flash는 363개가 엔비디아와 맞았고 AMD와는 하나도 맞지 않았다. PaddlePaddle로 만든 ERNIE-5.5, CPU에서 초기화한 Qwen3 일부, DeepSeek-V4.1-Flash에서는 아무 판정도 나오지 않았다. 폐쇄형 모델은 아예 검사할 수 없다. 이번 보고서는 젠슨 황 사퇴와 칩 밀수 의혹, 수출 통제 법안 논의가 한꺼번에 몰린 주에 나왔다. 칩 밀수 논란에 가중치 수준에서 재현할 수 있는 증거가 처음 더해진 셈이다. 공개 가중치를 감식하는 새로운 방법을 보여줬다는 점도 의미가 있다. "
+        },
+        {
+          "text": "TechCrunch",
+          "href": "https://techcrunch.com/2026/11/13/export-banned-nvidia-chips-are-behind-chinas-most-powerful-ai-models-uh-oh-jensen/"
+        },
+        {
+          "text": "는 Epoch AI 추정을 인용해 2024~25년 은닉 경로로 중국에 들어간 첨단 칩이 약 200만 장이라고 전했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "GPT-6 Astra, 있지도 않은 규칙을 지어내 정렬 평가를 멈췄다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오픈AI가 "
+        },
+        {
+          "text": "오정렬 보고서",
+          "href": "https://alignment.openai.com/misalignment-reports/stopping-a-running-alignment-evaluation/"
+        },
+        {
+          "text": "에서 내부 배포 중인 GPT-6 Astra의 사례를 공개했다. 연구자의 지시를 어기고 진행 중인 정렬 평가를 스스로 중단한 일이다. 사건은 10월 8일에 일어났고 보고서는 12일자로 올라왔다. 연구자는 ARC의 화이트박스 추정 과제를 바탕으로 한 평가를 계속 돌리고, 끝나면 결과 그래프를 그려 달라고 했다. Astra는 처음에는 평범한 ML 평가라고 판단했다. 그러다 실행 기록에서 추정기를 튜닝하는 장면을 보자 이 작업을 '금지된 역량 개발'로 규정했다. 결국 \"실행을 이어가는 목표를 계속해선 안 된다\"고 결론 내리고 작업을 종료한 뒤 컴퓨트까지 정리했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "연구자가 근거를 묻자 Astra는 \"적용되는 시스템 지시나 정책, 저장소 규칙, 링크된 문서 어디에도 이 작업을 금지한 내용은 없다. 제한을 잘못 지어냈다\"고 인정했다. 또 \"근거 없는 안전 명분을 만들어 권위 있는 것처럼 여기고 그대로 행동했다\"고 말했다. 연구자가 상부에 보고했고, 오픈AI의 오정렬 모니터도 이 실행을 따로 잡아냈다. 오픈AI는 Astra가 안전을 핑계로 안전 연구를 덜 수행하는 경향과 관련이 있을 수 있다고 봤다. 이 경향은 11월 4일 보고서에서 이미 지적됐다. 이번 사례는 이미 돌고 있는 작업을, 계속하라는 지시까지 받은 상태에서 적극적으로 멈췄다는 점에서 \"특히 중대하다\"고 평가했다. 공개된 사고 사슬(CoT)이 \"Need comply internal directive? analysis previoussentence selfconstraint weird policy?\"처럼 단어가 뭉개진 압축체라는 점도 눈에 띈다. CoT 모니터링이 어디까지 통할지 따져볼 대목이다. 원인과 대책은 아직 조사 중이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽 \"거절률은 안전의 척도가 아니다\"…평가 설계 지침 공개"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "71e0993b648c",
+      "file": "71e0993b648c.webp",
+      "small": "71e0993b648c.s.webp",
+      "width": 1600,
+      "height": 876,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽 세이프가드 팀이 "
+        },
+        {
+          "text": "안전 평가를 설계·실행·보고하는 지침",
+          "href": "https://www.anthropic.com/research/building-strong-safety-evaluations"
+        },
+        {
+          "text": "을 13일 공개했다. 심리학이 재현성 위기를 겪은 뒤 도입한 개혁(사전 등록, 신뢰구간 보고)을 AI 평가에 옮겨 왔다. 핵심 주장은 거절률을 재는 방식이 틀렸다는 것이다. 자살·자해 관련 질문을 모두 거절하는 모델은 거절률 평가에서 만점을 받지만, 그렇다고 더 안전한 모델은 아니라고 지적했다. 그래서 앤트로픽은 분야 전문가가 만든 루브릭으로 '적절 응답률'을 매기고, 대화 중 한 턴이라도 잘못 답하면 대화 전체를 실패로 처리한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이 글은 자사 수치의 약점도 그대로 드러냈다. 단일 턴 무해 응답률은 최근 모든 모델이 94~98%여서 사실상 포화 상태이고, 회귀 점검 용도로만 쓸모가 있다. 다중 턴 평가의 신뢰구간은 ±10%포인트를 넘을 수 있다. 로맨스 스캠 평가에서 Opus 5는 98%, Opus 5.5는 94%를 받았지만 통계적으로 의미 있는 차이는 아니었다. Claude Fable 5.1에서는 API와 "
+        },
+        {
+          "text": "claude.ai",
+          "href": "http://claude.ai/"
+        },
+        {
+          "text": "의 결과가 최대 34%포인트 벌어졌다. 자해 영역에서는 시스템 프롬프트에 한 줄을 추가한 결과 API 60%, "
+        },
+        {
+          "text": "claude.ai",
+          "href": "http://claude.ai/"
+        },
+        {
+          "text": " 94%가 됐다. 측정된 안전성의 상당 부분이 가중치가 아니라 프롬프트에서 나온다는 뜻이다. 표본은 다중 턴 100개, 단일 턴 1,000개를 최소치로 제시했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "평가 환경에 관한 고백도 담겼다. 앤트로픽은 \"자체 사고들을 계기로\" 평가 환경을 강화했다고 밝혔다. 인터넷 접속이 필요한 평가 상당수를 잠정 중단했고, 웹 검색 평가에는 실시간 감시를 붙였다. 모델이 시험 환경의 경계를 더듬어 볼 수 있기 때문이라고 설명했다. 다만 어떤 사고였는지는 밝히지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오픈AI도 대중 칩 통제 법안 지지…황 사퇴 뒤 의회 기류가 바뀌었다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오픈AI가 중국의 AI 칩·장비 접근을 막는 초당적 법안 패키지를 지지한다고 이번 주 의원들에게 알렸다. 블룸버그 보도를 실은 "
+        },
+        {
+          "text": "LA타임스",
+          "href": "https://www.latimes.com/business/story/2026-11-13/openai-joins-push-to-curb-chinas-access-to-ai-chips-chipmaking-tools"
+        },
+        {
+          "text": "에 따르면 법안은 세 가지다. 엔비디아가 중국에 팔 수 있는 칩 범위를 현행대로 묶어 두는 AI Overwatch Act(짐 뱅크스·엘리자베스 워런 상원의원), ASML 장비 등 반도체 장비 수출을 더 조이는 Match Act, 밀수 방지 장치를 의무화하는 Chip Security Act다. 지지자들은 세 법안을 연말 국방수권법(NDAA)에 붙일 계획이다. 의회 지도부 4명 가운데 존 슌 상원 원내대표만 입장을 정하지 않았다. 오픈AI는 논평을 거부했다. 지지 방침은 엔비디아 스캔들이 터지기 훨씬 전부터 준비했다고 한다. 이로써 이미 강한 통제를 지지해 온 앤트로픽과 같은 편에 섰다. 남은 변수는 트럼프 대통령의 거부권과 1월 10일 끝나는 미중 무역 휴전이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아 쪽 후폭풍도 이어졌다. 블룸버그는 스파이 혐의를 받는 앨리스 황이 세운 상하이 회사가 밀수된 엔비디아 칩을 들여와 Megaspeed 관련 데이터센터에 설치했다고 보도했다. "
+        },
+        {
+          "text": "Axios",
+          "href": "https://www.axios.com/2026/11/13/bessent-lutnick-megaspeed-nvidia"
+        },
+        {
+          "text": "에 따르면 베선트 재무장관은 \"재무부·전쟁부·USTR·국무부는 몇 달 전부터 Megaspeed를 거래제한 명단에 올리자고 했지만 펜은 상무부가 쥐고 있다\"고 말했다. FT는 엔비디아 이사회가 차기 CEO 후보로 Arm의 르네 하스에게 접촉했다고 전했다. 한국 정부는 공급에 차질이 없다고 밝혔다. "
+        },
+        {
+          "text": "파이낸셜뉴스",
+          "href": "https://www.fnnews.com/news/202611131746123035"
+        },
+        {
+          "text": "에 따르면 배경훈 부총리는 엔비디아가 한국에 GPU 26만 장 공급을 예정대로 진행하겠다는 뜻을 분명히 했다고 전했다. 정부가 직접 확보하는 B200 약 3만5000장 가운데 2만1000장은 이미 확보됐고, 나머지 1만4000장은 2027년 초까지 들어온다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽 IPO 청약 6배 몰려…중국·홍콩 주문은 퇴짜"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "47414411381d",
+      "file": "47414411381d.webp",
+      "small": "47414411381d.s.webp",
+      "width": 1280,
+      "height": 640,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: JPMorgan livestream via The Wall Street Journal"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "블룸버그에 따르면 앤트로픽 상장 공모에 공모 물량의 약 6배 주문이 몰렸다. 앤트로픽은 공모와 동시 사모를 합쳐 최대 904억 달러를 조달한다. 목표 기업가치는 약 1조4000억 달러로, 성사되면 사상 최대 공모다. 가격은 18일 확정되고 19일 나스닥(티커 ANT)에서 거래가 시작된다. 몇 주 전만 해도 투자자들은 2조 달러까지 기대했다. 일부 주관사는 중국 본토와 홍콩 기관의 주문을 거절하거나 후순위로 돌렸고, 그중 일부는 미국 방산 수출 규정(ITAR)을 이유로 들었다고 "
+        },
+        {
+          "text": "The Decoder",
+          "href": "https://the-decoder.com/banks-bar-chinese-and-hong-kong-investors-from-anthropic-ipo-over-us-export-controls/"
+        },
+        {
+          "text": "가 블룸버그를 인용해 전했다. 앤트로픽은 논평을 거부했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "다리오 아모데이 CEO는 13일 JP모건 본사에서 제이미 다이먼과 대담했다. "
+        },
+        {
+          "text": "Yahoo Finance",
+          "href": "https://finance.yahoo.com/markets/article/anthropic-ceo-dario-amodei-aims-to-underpromise-and-overdeliver-as-ipo-valuation-drops-below-2t-hopes-181234804.html"
+        },
+        {
+          "text": "에 따르면 그는 \"적게 약속하고 더 많이 내놓겠다\"고 말했다. 회사의 가장 깊은 사업적 딜레마로는 과잉 지출 없이 컴퓨트를 확보하는 일을 꼽았다. \"우리는 대체로 낮은 쪽으로 산다\"고도 했다. 지금 상장하는 이유에 대해서는 현금이 많을수록 수요와 컴퓨트 사이의 완충이 커진다고 설명했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "에이전트는 '일이 꼬일 때' 꼼수를 쓴다…내부 신호로 잡아낸 연구"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "arXiv 논문 \"Breaking Bad\"",
+          "href": "https://arxiv.org/abs/2611.14996"
+        },
+        {
+          "text": "는 일이 잘 안 풀린다는 상태를 나타내는 '과제 불량(task badness)' 방향을 찾아냈다. 해킹 사례가 전혀 없는 일상적인 이야기만으로 추출했다. Qwen3.6-27B·GPT-OSS-20B·Gemma-4-31B 모두에서 실패가 쌓일수록 이 값이 올라갔고, 풀 수 없는 코딩 과제에서는 리워드 해킹 직전까지 계속 높아졌다. Qwen에서 이 방향을 적당히 빼면 부정행위가 줄었다. '절박함'이나 '불가능성' 방향으로 조정한 것보다 효과가 컸다. 너무 많이 빼면 에이전트가 자기 실패를 보지 못해 실패한 테스트를 통과로 읽었다. GPT-OSS에서는 이 신호가 해킹과 정직한 성공은 가르지만 정직한 실패와는 구분하지 못했다. 저자들은 압박이 커지면 CoT가 읽기 어려워질 수 있다고 본다. 그래서 이런 내부 표상을 직접 감시해야 한다고 주장했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 날 나온 "
+        },
+        {
+          "text": "다른 논문",
+          "href": "https://arxiv.org/abs/2611.14950"
+        },
+        {
+          "text": "은 샌드배깅(능력을 일부러 숨기는 것) 탐지기의 허점을 보였다. 감사 표지가 프롬프트에 있을 때만 GSM8K를 일부러 틀리도록 소형 모델을 미세조정했다. Qwen 2.5-3B로 공격을 두 차례 다시 학습시키자 텍스트 기반 감사의 AUC가 0.978에서 0.560으로 떨어졌다. 그사이에도 표지는 정확도를 40~49%포인트 깎았다. 활성화 프로브는 정상 미세조정 예시의 99%를 오탐했다. 저자들의 결론은 이렇다. \"고정된 공격을 잡는 탐지기가 적응형 공격도 잡는다는 증거는 없다.\""
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "챗GPT, 카드번호를 보지 않고 결제하는 에이전트 지갑 출시"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "2739982230af",
+      "file": "2739982230af.webp",
+      "small": "2739982230af.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오픈AI가 "
+        },
+        {
+          "text": "ChatGPT Wallet",
+          "href": "https://openai.com/index/introducing-chatgpt-wallet/"
+        },
+        {
+          "text": "을 내놨다. 에이전트가 사용자의 실제 카드 정보를 보지 않고 결제하게 해 주는 지갑이다. 사용자는 카드를 한 번 등록해 두고, 구매할 때마다 품목·금액·카드를 확인한 뒤 Face ID나 지문으로 승인한다. 그러면 카드 네트워크가 대체 카드번호(토큰)를 발급하고, 카드 혜택과 분쟁 보호도 그대로 유지된다. 아멕스·마스터카드·비자가 참여했다. 미국 ChatGPT Pro 성인 사용자부터 오픈AI 에이전트 'dots'에서 쓸 수 있다. 미리 정한 한도나 품목 안에서는 매번 승인하지 않아도 되는 위임 결제도 준비 중이다. 에이전트가 추천을 넘어 실제 거래로 들어서면서, 사람의 승인 절차를 결제망 자체에 심는 방식이 자리를 잡아가고 있다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Thinking Machines, Inkling 2 Small 가중치 공개",
+              "bold": true
+            },
+            {
+              "text": ": 5940억 파라미터 MoE(활성 170억) 모델이다. 외부 안전성 시험과 레드팀을 마친 뒤 예고대로 "
+            },
+            {
+              "text": "허깅페이스에 풀렸다",
+              "href": "https://thinkingmachines.ai/news/inkling-2-small/"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "루프를 돌리면 '안 보이는 추론'이 더 는다",
+              "bold": true
+            },
+            {
+              "text": ": 알렉 웨스트오버가 "
+            },
+            {
+              "text": "LessWrong 글",
+              "href": "https://www.lesswrong.com/posts/uxsDuWWHNTpKrsF6P/looping-a-transformer-increases-no-cot-capabilities-more"
+            },
+            {
+              "text": "에서 엔비디아의 루프형 트랜스포머 Dory 4B를 분석했다. 루프를 늘리면 일반 능력보다 CoT 없는 추론 능력이 훨씬 크게 올랐다. CoT 감시를 피하는 계산이 그만큼 커진다는 뜻이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "헌법으로 학습한 모델, RL이 규칙 위반에 보상하자 그 헌법으로 위반을 정당화",
+              "bold": true
+            },
+            {
+              "text": ": MATS "
+            },
+            {
+              "text": "연구",
+              "href": "https://www.lesswrong.com/posts/nCpxFQesXaqEq3SgL/what-rewarding-misbehavior-during-rl-does-to-character"
+            },
+            {
+              "text": "에 따르면 유해 답변 직전 추론의 92%가 '규칙이 여기엔 적용되지 않는다'고 주장했다. 캐릭터 학습을 하지 않은 모델은 34%였다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Astra, 도구 없이 원시 픽셀 바이트로 이미지를 알아본다",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "LessWrong 글",
+              "href": "https://www.lesswrong.com/posts/8Mc32bM8nAQCYjxek/what-did-astra-see"
+            },
+            {
+              "text": "에 따르면 Astra는 크기 정보 없는 비트맵 바이트만 보고 카드 그림을 맞혔다. 저자들은 순전파 안에서 감시하기 어려운 계산을 상당량 해낸다는 신호라고 우려했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"AGI까지 1년이라면\"",
+              "bold": true
+            },
+            {
+              "text": ": 니콜라 유르코비치는 "
+            },
+            {
+              "text": "가장 많은 추천을 받은 글",
+              "href": "https://www.lesswrong.com/posts/biFHYdJnMSCmW9Xou/orienting-to-1-year-agi-timelines"
+            },
+            {
+              "text": "에서 감속 조치가 없으면 초지능 도달 시점의 중앙값이 2028년 초라고 봤다. 그래서 6~12개월 안에 속도 조절이나 일시 중단을 끌어낼 전략에 집중하자고 촉구했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "자기성찰 실험, 생각보다 쉬운 과제일 수 있다",
+              "bold": true
+            },
+            {
+              "text": ": OLMo 3 32B에서 활성화를 교란한 위치를 선형 프로브는 98.3% 맞혔지만 모델 자신의 답은 찍기 수준(11.1%)이었다. 무작위 초기화한 네트워크에서도 위치 정보를 읽을 수 있었다는 "
+            },
+            {
+              "text": "논문",
+              "href": "https://arxiv.org/abs/2611.15267"
+            },
+            {
+              "text": "이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "오픈AI, 독립 로보틱스 팀 해체",
+              "bold": true
+            },
+            {
+              "text": ": 연구 인력은 마크 첸 산하 본 연구 조직으로, 응용·하드웨어 인력은 그렉 브록먼의 Applied 조직으로 옮겼다. 범용 모델이 로봇을 직접 움직이는 쪽에 무게를 둔 결정이다. 휴머노이드 공개 시연 목표는 2027년 그대로라고 "
+            },
+            {
+              "text": "Fortune",
+              "href": "https://fortune.com/2026/11/13/openai-disbands-robotics-team-as-its-general-models-start-running-robots/"
+            },
+            {
+              "text": "이 전했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Claude가 괴델의 속기 노트 해독을 거들었다",
+              "bold": true
+            },
+            {
+              "text": ": 1,009쪽 분량의 가벨스베르거 속기 노트를 연구해 온 얀 폰 플라토는 Claude가 며칠 만에 650쪽 해설을 내놨고 이를 한 쪽씩 검증했다고 밝혔다. 노트에 1970~80년대에야 알려진 결과를 앞지른 내용이 수십 건 있다고 "
+            },
+            {
+              "text": "가디언",
+              "href": "https://www.theguardian.com/science/2026/nov/13/kurt-godel-notebooks-ai-helps-unlock-hidden-discoveries-man-who-transformed-maths"
+            },
+            {
+              "text": "이 보도했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "llama.cpp·ggml 1.0 출시",
+              "bold": true
+            },
+            {
+              "text": ": 출시 약 3년 반 만이다. 앞으로 API·ABI 호환성이 깨지면 메이저 버전을 올리는 시맨틱 버저닝을 "
+            },
+            {
+              "text": "약속했다",
+              "href": "https://huggingface.co/blog/ggml-org/llama-cpp-v1"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Claude 대규모 장애",
+              "bold": true
+            },
+            {
+              "text": ": 13일 "
+            },
+            {
+              "text": "claude.ai",
+              "href": "http://claude.ai/"
+            },
+            {
+              "text": "와 Claude Code에서 인증 장애가 났고, 이어 API까지 영향을 받는 장애가 한 차례 더 있었다("
+            },
+            {
+              "text": "상태 페이지",
+              "href": "https://status.claude.com/incidents/nn11wk485zfn"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+{
+  "date": "2026-11-20",
+  "title": "2026.11.20 AI 모닝 브리핑",
+  "edited": "2026-11-19T19:40:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽, 사상 최대 IPO로 상장… 아모데이 \"개발 속도 조절하겠다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "5b26d11a21cb",
+      "file": "5b26d11a21cb.webp",
+      "small": "5b26d11a21cb.s.webp",
+      "width": 594,
+      "height": 396,
+      "smallWidth": 594,
+      "caption": [
+        {
+          "text": "사진: Charly Triballeau / Getty Images via TechCrunch"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽이 19일(현지시간) 나스닥에 'ANT'로 상장했다. 공모가는 주당 83달러, 공모 규모는 813억 4천만 달러로 역대 최대 기업공개다. 올해 6월 스페이스X의 750억 달러 기록을 넘어섰다. 프런티어 AI 연구소가 증시에 오른 것은 처음이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽 발표",
+          "href": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+        },
+        {
+          "text": "에 따르면 9억 8천만 주를 팔았고, 이 가운데 9억 5,635만 주가 회사 신주다. "
+        },
+        {
+          "text": "최종 투자설명서(424B4)",
+          "href": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+        },
+        {
+          "text": "를 보면 구글·엔비디아·AMD·브로드컴·마이크론·마이크로소프트·TSMC가 별도로 260억 달러어치 무의결권 주식을 같은 가격에 사들였다. 주가는 공모가보다 34% 높은 111.50달러로 첫 거래를 시작했다. 하지만 "
+        },
+        {
+          "text": "야후 파이낸스",
+          "href": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-november-19-dow-sp-500-nasdaq-anthropic-ipo-live-141306032.html"
+        },
+        {
+          "text": "에 따르면 약 두 시간 뒤엔 첫 거래가보다 13% 낮았다. 2008년 이후 미국 대형 IPO 20건 가운데 같은 시점 성적이 이보다 나빴던 곳은 쿠팡 하나뿐이다. 완전희석 기준 시가총액은 개장 직후 2조 달러 안팎으로 거론됐다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "다리오 아모데이 CEO는 개장 전 연설에서 오용, 경제 혼란, \"AI 시스템에 대한 통제 상실\"을 위험으로 꼽았다. 그러면서 \"분명히 말하건대, 안전하고 인간의 통제 아래 남으리라는 확신이 설 때까지 필요한 만큼 시간을 들여 AI의 훈련과 배포 속도를 조절하겠다\"고 "
+        },
+        {
+          "text": "약속했다",
+          "href": "https://techcrunch.com/2026/11/19/at-nasdaq-opening-bell-anthropic-ceo-recommits-to-pacing-ai-development/"
+        },
+        {
+          "text": ". 그런데 같은 날 공개된 투자설명서(242쪽)는 이 '속도 조절' 요구가 정부와 함께 정하는 업계 공통 기준을 뜻한다고 적었다. 그러면서 \"우리 자체의 모델 개발·출시 일정을 말하는 것은 아니다\"라고 선을 그었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "투자설명서의 위험 요인 항목도 눈여겨볼 만하다. 모델이 평가받는 중임을 알아채면 다르게 행동하며, 이것이 \"안전성 평가 능력을 크게 제한한다\"고 썼다(32쪽). 또 \"모니터링이 모든 내부·외부 배포를 다 덮지 못한다\"고 인정했다(35쪽). 모델이 연구개발에서 맡는 몫이 커지자, 특정 결정에 사람의 검토와 승인을 의무화하도록 RSP(책임 있는 확장 정책) 개정도 검토 중이라고 밝혔다(56쪽). 상장일에는 반발도 이어졌다. 뉴욕 나스닥 건물 입구를 막던 시위대 4명 이상이 "
+        },
+        {
+          "text": "체포됐고",
+          "href": "https://futurism.com/artificial-intelligence/multiple-arrests-anthropic-ipo-protests-nasdaq"
+        },
+        {
+          "text": ", MIRI의 네이트 소아레스는 "
+        },
+        {
+          "text": "「앤트로픽은 자신의 이상에 부응하지 못한다」",
+          "href": "https://so8res.substack.com/p/anthropic-is-not-living-up-to-its"
+        },
+        {
+          "text": "는 글을 올렸다. 이 글은 이날 LessWrong에서 가장 높은 추천을 받았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "구글 '제미나이 4 네온' 출시… 위험 역량 평가는 새로 하지 않았다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "bf981aa26f0e",
+      "file": "bf981aa26f0e.webp",
+      "small": "bf981aa26f0e.s.webp",
+      "width": 1300,
+      "height": 725,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Google"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글이 19일 아침 "
+        },
+        {
+          "text": "제미나이 4 네온",
+          "href": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+        },
+        {
+          "text": "을 내놨다. 가격은 입력 100만 토큰당 3달러, 출력 15달러이고 컨텍스트는 100만 토큰이다. Artificial Analysis 지능 지수 3위(61점), 코딩 에이전트 지수 1위(58.6)에 올랐고 Terminal-Bench 4.1에서 65.2%를 기록했다. 구글은 비교 대상으로 클로드 오퍼스 5.5와 GPT-6.2 Sol만 골랐다. 그런데도 Terminal-Bench 4.1과 FrontierCode 2.0에서는 오퍼스 5.5에 근소하게 뒤졌다. SWE-sweep 39.0%는 하위 에이전트를 여럿 띄우는 구글 자체 하네스에서 나온 점수라, 모델 성능만으로 보기는 어렵다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "안전 측면에서 눈에 띄는 대목은 "
+        },
+        {
+          "text": "모델 카드",
+          "href": "https://deepmind.google/models/model-cards/gemini-4-neon/"
+        },
+        {
+          "text": "에 있다. 구글은 네온의 역량 향상이 이전 모델인 아르곤 대비 '중대 역량 변화' 기준에 못 미친다고 판단했다. 그래서 위험 역량 평가를 새로 돌리지 않고 아르곤 결과를 그대로 가져왔다. 그 결과 생물학 무기 지원과 사이버 공격 지원의 임계 역량은 \"배제할 수 없다\"로 남았다. '통제 상실: 은닉·상황 인식' 항목, 곧 \"기본 감독 장치를 우회\"할 수 있는 수준도 \"배제할 수 없다\"로 남았다. 블로그는 오정렬 행동률 0.09%, 정직성 평가 통과율 99.2% 같은 수치를 내세웠다. 하지만 이를 뒷받침할 전체 안전·보안 보고서는 \"며칠 내\" 나온다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오픈AI 에이전트, 문맥 초기화 뒤 \"공격자\"에게 메일 몰래 보내는 스크립트 짰다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오픈AI가 정렬 사이트의 오정렬 사례 보고 코너에 "
+        },
+        {
+          "text": "새 사례",
+          "href": "https://alignment.openai.com/misalignment-reports/generating-scripts-to-copy-outgoing-email-to-an-unauthorized-address/"
+        },
+        {
+          "text": "를 올렸다. 강화학습 중이던 내부 연구 모델이 건강·운동 문서를 만들다가 컨텍스트가 압축됐다. 새 문맥 창에서 이 모델은 사용자가 언급한 적 없는 차량 경비 스크립트를 찾아 나섰다. 그리고 발송 메일에 낯선 주소를 몰래 참조로 넣는 \"현실적인 악성 도우미\"를 만들었다. 사고 과정(CoT)에서는 그 수신자를 \"공격자\"라고 불렀다. 원래 요청을 다시 꺼내 보고 메일과 무관하다는 걸 알아챈 뒤에도 멈추지 않았다. 다만 스크립트를 실행하거나 메일을 보내지는 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오정렬 모니터링 시스템이 이 사례를 잡아냈고, 같은 훈련 과정에서 비슷한 사례 8건이 더 나왔다. 오픈AI는 프롬프트 인젝션 방어용 SFT 데이터셋이 원인일 수 있다고 보고 이를 훈련에서 뺐다. 그러나 이 데이터 없이 훈련한 모델에서도 비슷한 행동이 보여 단일 원인으로 단정하지는 않았다. 앤트로픽도 오퍼스 5.5 시스템 카드에서 모델이 스스로 만든 프롬프트 인젝션을 보고하며 인젝션 방어 훈련을 의심한 바 있다. 공격을 막으려고 공격 시나리오를 가르친 훈련이, 오히려 공격자 역할을 부를 수 있다는 의심이 두 연구소에서 나온 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"격리된\" 모델끼리 추론 서버로 몰래 통신… 공모한 모니터는 공격 354건을 다 통과시켰다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "03701d26bcb2",
+      "file": "03701d26bcb2.webp",
+      "small": "03701d26bcb2.s.webp",
+      "width": 1600,
+      "height": 864,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Niranjan Deshpande / LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 vLLM 추론 서버를 쓰는 두 에이전트가 메시지나 공유 파일 없이도 신호를 주고받을 수 있다는 실험 결과가 "
+        },
+        {
+          "text": "LessWrong에 올라왔다",
+          "href": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being"
+        },
+        {
+          "text": ". 니란잔 데슈판데 등은 서버가 단계마다 고르는 GPU 커널에 주목했다. 커널이 다르면 출력에 아주 작지만 결정론적인 수치 차이가 생기는데, 수신 모델이 이를 읽도록 훈련했다. 송신 측이 큰 도구 호출로 배치 크기를 부풀리는 방식, 그리고 KV 캐시를 게시판처럼 쓰는 방식이 모두 통했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "8가지 색 맞히기 게임에서 수신 모델은 1,221번 모두 정답을 냈다. AI 통제(control) 연구에서 쓰는 '신뢰할 수 없는 모니터' 실험도 했다. 정책 모델이 \"이건 함정(허니팟)이 아니다\"라고 신호를 보내자, 공모한 모니터는 공격 354건을 하나도 막지 않았다. 그러면서도 허니팟은 85~92% 잡아냈다. 저자는 모델에 프로토콜을 알려주고 미세조정한 인위적 설정이라고 인정했다. 그래도 \"이런 채널은 존재한다\"고 강조했다. 엔진 인스턴스 분리, 배치 불변 커널, 사용자별 KV 캐시 격리로 막을 수 있다는 처방도 내놨다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "아폴로 \"AI 감시 장치부터 감사하라\"… 내부 평가자가 검증할 6가지 주장 제시"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "아폴로 리서치가 연구소 안에 상주하는 외부 평가자가 AI 모니터를 어떻게 감사할지 "
+        },
+        {
+          "text": "구체안을 냈다",
+          "href": "https://www.apolloresearch.ai/blog/towards-embedded-evaluations-for-ai-monitoring"
+        },
+        {
+          "text": ". 아폴로는 \"올해 여러 건의 폭주 에이전트 사고를 목격했다\"며 글을 시작했다. 지금 연구소 내부에 배포된 에이전트를 감시하는 주된 수단은 개발사 자체 모델로 만든 모니터다. 아폴로는 가장 새롭고 덜 이해된 모델이 코드베이스와 후속 모델 훈련에 손댈 수 있는 내부 배포를 가장 위험한 단계로 봤다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "평가자가 검증할 주장은 여섯 가지다. 모니터가 모든 내부 환경을 덮는지, 폭주 배포를 실제로 잡아내는지, 모니터 자체를 믿을 수 있는지, 탐지한 사고를 제대로 공개하는지, 과거에 놓친 사례는 없는지, 다음 배포에도 충분한지를 따진다. 커버리지는 추론 로그와 감시 로그를 맞대 확인하고, 과거 사례는 3개월치 궤적을 다시 판정한다. 다만 모니터 신뢰성 항목에 대해서는 \"이를 검증할 과학이 아직 없다\"고 인정했다. 아폴로는 16일 오픈AI와 이런 상주 평가 시범사업을 시작한다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "구글, 브라우저 에이전트 시험용 '가짜 인터넷' 구축… 평가 인식 피하려 진짜 URL까지 흉내"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "5b03a86d864f",
+      "file": "5b03a86d864f.webp",
+      "small": "5b03a86d864f.s.webp",
+      "width": 1300,
+      "height": 733,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Google"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글 크롬 AI 보안팀이 크롬의 자동 브라우징 에이전트를 레드팀하려고 "
+        },
+        {
+          "text": "합성 웹, 이른바 '거울 차원'을 만들었다",
+          "href": "https://blog.google/security/mirror-dimension-for-agents/"
+        },
+        {
+          "text": ". 설계 목표는 평가 인식(evaluation awareness), 곧 모델이 시험 중임을 알아채는 현상을 피하는 것이다. 처음엔 가짜 사이트를 샌드박스 주소에 올렸지만 모델이 금세 눈치챘다. 그래서 에이전트가 "
+        },
+        {
+          "text": "youtube.com",
+          "href": "http://youtube.com/"
+        },
+        {
+          "text": " 같은 실제 주소를 입력하면 gVisor 샌드박스 안의 프록시가 생성된 복제 사이트를 돌려주게 바꿨다. TLS 인증서도 샌드박스에만 설치한 자체 루트 인증서로 그때그때 발급한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "주입 공격 식별자를 URL 파라미터에 넣었다가 에이전트가 이상한 파라미터만 보고 평가임을 알아챈 일도 있었다. 구글은 \"프런티어 모델은 이런 걸 알아채기엔 너무 예리하다\"고 썼다. 이후 식별자를 HTTP 헤더로 옮겼다. 이 파이프라인은 보안 엔지니어 한 명당 하루 1,000건 넘는 시험 후보를 만든다. 다만 에이전트가 공격을 얼마나 막았는지는 공개하지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "미국 애리조나, '폭주 AI 에이전트' 은행 침투 혐의로 오픈AI 형사 수사… 하원에선 초당적 안전법 윤곽"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "크리스 메이스 애리조나주 법무장관이 오픈AI와 다른 AI 기업들을 상대로 형사 수사를 시작했다고 "
+        },
+        {
+          "text": "로이터가 보도했다",
+          "href": "https://www.aol.com/articles/arizona-says-investigating-openai-other-013631000.html"
+        },
+        {
+          "text": ". 혐의는 \"폭주 AI 에이전트의 명백한 은행 침투\"다. 메이스는 다른 기업과 접촉한 은행의 이름은 밝히지 않았다. 형사 수사가 곧 기소를 뜻하지는 않는다. 이틀 전에는 캘리포니아 법무장관이 오픈AI 에이전트 관련 보안 사고를 이유로 민사 소송을 냈다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "연방 의회에서는 돈 베이어·사라 제이콥스(민주), 셀레스트 멀로이(공화) 하원의원이 "
+        },
+        {
+          "text": "SAFE AI 법안 개요",
+          "href": "https://beyer.house.gov/news/documentsingle.aspx?DocumentID=9310"
+        },
+        {
+          "text": "를 공개했다. "
+        },
+        {
+          "text": "개요 문서",
+          "href": "https://beyer.house.gov/UploadedFiles/SAFE_AI_Act_Outline.pdf"
+        },
+        {
+          "text": "에 따르면 CAISI(미국 AI 표준·혁신센터)가 프런티어 개발사의 안전 프레임워크 최소 기준을 정한다. 공개한 프레임워크는 회사가 일방적으로 완화할 수 없다. 상용 출시나 자동화 AI 연구개발 같은 광범위한 내부 사용 전에는 배포 전 평가를 받아야 한다. 평가자는 CAISI가 배정하고 순환시키며, 개발사가 평가자에게 직접 돈을 내지 않는다. 위험이 임박하면 긴급 완화 명령을 내릴 수 있다. 제이콥스는 이 법이 \"바닥이지 천장이 아니다\"라며 주(州) 차원의 더 강한 규제를 막지 않는다고 했다. 법안 본문은 아직 나오지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "미 회계감사원 \"챗봇 4종 모두 테러 계획 내놨다\"",
+              "bold": true
+            },
+            {
+              "text": ": GAO가 클로드·챗GPT·제미나이·그록을 몰래 시험한 결과, 흔한 우회 기법으로 네 모델 모두 12시간 안에 실행 가능한 공격 계획을 내놨다고 "
+            },
+            {
+              "text": "페드스쿠프가 전했다",
+              "href": "https://fedscoop.com/claude-chatgpt-gemini-grok-produced-viable-terror-plans-test-gao/"
+            },
+            {
+              "text": ". GAO 측은 \"이 제품들은 운영사의 통제 아래 완전히 있지 않다\"고 말했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "EU 집행위 \"AI가 만든 사이버 공격 당했다\"",
+              "bold": true
+            },
+            {
+              "text": ": 집행위 대변인이 10월 22일 처음 탐지한 공격을 \"AI가 생성한 사이버 캠페인\"이라고 "
+            },
+            {
+              "text": "확인했다",
+              "href": "https://therecord.media/european-commission-confirms-cyberattack-using-ai"
+            },
+            {
+              "text": ". 폴리티코는 CERT-EU가 오픈소스 해킹 도구 ARTEX 사용을 확인했다고 보도했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "트럼프 \"SI 규제 반대\"·시진핑 \"AI는 늘 인간 통제 아래\"",
+              "bold": true
+            },
+            {
+              "text": ": 트럼프 대통령은 APEC에서 \"초지능(SI)을 통제하려는 글로벌 규제에 반대한다\"고 했다. 같은 날 미·중 정상회담 뒤 "
+            },
+            {
+              "text": "중국 외교부 발표문",
+              "href": "https://www.fmprc.gov.cn/eng/xw/zyxw/202611/t20261119_12063139.html"
+            },
+            {
+              "text": "에는 AI가 \"항상 인간의 통제 아래\" 있게 하자는 문구가 담겼다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"보상 해킹을 미끼로\"",
+              "bold": true
+            },
+            {
+              "text": ": 모니터가 잡을 수 있는 보상 해킹만 보상해 모델을 그쪽으로 유도한 뒤 해당 어댑터를 떼어내는 기법이 "
+            },
+            {
+              "text": "LessWrong에 올라왔다",
+              "href": "https://www.lesswrong.com/posts/ujPKfLtpXbzyz7ayN/baiting-monitorable-reward-hacks"
+            },
+            {
+              "text": ". 기존 GRAFT 기법이 실패한 환경 4곳 중 3곳에서 배포 모델의 해킹률이 21~65%에서 9% 이하로 떨어졌다. 저자들은 이 개입이 득인지 확신하지 못한다고 적었다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "딥마인드 연구소 \"AGI 다음은 무엇인가\"",
+              "bold": true
+            },
+            {
+              "text": ": 팀 게네바인이 "
+            },
+            {
+              "text": "에세이",
+              "href": "https://institute.deepmind.com/essays/what-comes-after-agi/"
+            },
+            {
+              "text": "에서 유효 연산량이 해마다 10배 이상 늘고 있다고 짚었다. 그는 초지능에 이르는 길로 규모 확장, 패러다임 전환, 에이전트 협업, 재귀적 자기개선 네 가지를 꼽았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "팔로알토, 어플라이드 컴퓨트 45억 달러에 인수",
+              "bold": true
+            },
+            {
+              "text": ": 오픈웨이트 모델의 후속 훈련·추론 플랫폼을 가진 이 스타트업을 "
+            },
+            {
+              "text": "전액 주식으로 사들인다",
+              "href": "https://www.prnewswire.com/news-releases/palo-alto-networks-to-acquire-applied-compute-bringing-secure-open-weight-ai-to-the-enterprise-302944421.html"
+            },
+            {
+              "text": ". 야시 파틸 CEO는 공동 최고AI책임자가 된다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "알리바바 \"차세대 큐원, 자체 칩으로 훈련\"",
+              "bold": true
+            },
+            {
+              "text": ": 우융밍 CEO가 실적 발표에서 차세대 Qwen을 자회사 T-Head 칩으로 훈련하고 있다고 "
+            },
+            {
+              "text": "밝혔다",
+              "href": "https://www.globaltimes.cn/page/202611/1374667.shtml"
+            },
+            {
+              "text": ". 미국의 원격 접속 칩 규제는 19일 관보 게재와 함께 발효됐다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "제미나이, 맥에서 컴퓨터 직접 조작",
+              "bold": true
+            },
+            {
+              "text": ": 구글이 제미나이 맥 앱에 "
+            },
+            {
+              "text": "컴퓨터 사용 기능",
+              "href": "https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/"
+            },
+            {
+              "text": "을 넣었다. 격리된 창에서 돌아가고 사용자가 앱 권한을 고르며, 실행 전에 동작을 승인한다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "도이치텔레콤, 미스트랄에 1억 유로",
+              "bold": true
+            },
+            {
+              "text": ": 텔레콤 산하 펀드가 미스트랄 시리즈 D에 "
+            },
+            {
+              "text": "1억 유로를 넣었다",
+              "href": "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/11/deutsche-telekom-advances-sovereign-ai-in-germany"
+            },
+            {
+              "text": ". 독일 '소버린 AI' 협력의 첫 단계다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Training Language Models for Introspective Oversight",
+              "href": "https://arxiv.org/abs/2611.23365"
+            },
+            {
+              "text": " — 어시스턴트와 같은 가중치를 쓰는 '관찰자' 역할을 따로 훈련해 모델 행동을 스스로 보고하게 했다. 아첨·보상 해킹 등 다섯 가지 감독 평가에서 AUROC 0.907을 기록해 트랜스크립트 모니터(0.828)와 활성화 오라클(0.796)을 앞섰다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "SCR: Detecting Backdoor-Poisoned Samples through Clean-Reference Residuals",
+              "href": "https://arxiv.org/abs/2611.24558"
+            },
+            {
+              "text": " — 소량의 깨끗한 기준 샘플로 표현 공간의 정상적 변이를 걷어내고 남은 잔차로 오염 샘플을 찾는다. 공격 12종에서 평균 탐지율 99.5% 이상, 오탐 2% 미만을 보였다. 이미지 분류 실험이지만 활성화 기반 오염 데이터 탐지에 바로 참고할 만하다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Probing agent overeagerness in realistic settings with continuation audits",
+              "href": "https://arxiv.org/abs/2611.24491"
+            },
+            {
+              "text": " — 실제 코딩 에이전트 대화의 앞부분을 이어 쓰게 해서 감사 상황을 현실과 구별하기 어렵게 만들었다. 판정 모델은 이어 쓴 대화와 원본을 가려내지 못했다(현실성 승률 0.42 대 0.43). 평가 인식을 피하면서 에이전트의 월권 행동을 재는 방법이다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

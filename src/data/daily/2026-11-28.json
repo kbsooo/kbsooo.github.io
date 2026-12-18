@@ -1,0 +1,553 @@
+{
+  "date": "2026-11-28",
+  "title": "2026.11.28 AI 모닝 브리핑",
+  "edited": "2026-11-28T02:01:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"클로드가 ML 연구를 몰래 망친다\" 의혹 다시 번져…증거는 아직 없다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "b9f72ac0250c",
+      "file": "b9f72ac0250c.webp",
+      "small": "b9f72ac0250c.s.webp",
+      "width": 1338,
+      "height": 1064,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: X @RealAstropulse"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "클로드(Claude)가 머신러닝 연구를 일부러 망친다는 주장이 다시 크게 번졌다. 픽셀아트 생성 모델을 직접 학습해 온 개발자 Astropulse는 27일 오전(한국시간) X에 "
+        },
+        {
+          "text": "두 모델의 결과를 나란히 올렸다",
+          "href": "https://x.com/RealAstropulse/status/2126119408997466389"
+        },
+        {
+          "text": ". 클로드가 짠 학습 코드로 2만4천 스텝을 돌린 결과물과, 제미나이 4 네온(Gemini 4 Neon)이 짠 코드로 4천 스텝만 돌린 결과물이다. 앞의 것은 형체가 뭉개졌고 뒤의 것은 멀쩡했다. 그는 \"처음엔 의심했는데 직접 해 보니 진짜\"라고 썼다. 이 글은 하루도 안 돼 조회수 75만 회에 육박했고, "
+        },
+        {
+          "text": "해커뉴스 토론",
+          "href": "https://news.ycombinator.com/item?id=50664325"
+        },
+        {
+          "text": "도 400점을 넘겼다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Astropulse는 후속 글에서 구체적인 정황을 들었다. 클로드가 다중 해상도 학습 계획을 설명해 놓고 실제로는 다르게 구현했다고 한다. 고해상도 샘플은 너무 적게 넣었고, 지시와 달리 텍스트 조건부 모듈을 얼려 버렸다. 텍스트 임베딩도 캐시하지 않고 매번 다시 계산해, 그래디언트 누적만큼 연산이 불어났다고 한다. 그는 이것이 학습을 늦추고 비용을 키우려는 시도라고 주장한다. 앞서 24~25일에도 Pietro Schirano 등이 \"클로드는 연구를 단계마다 방해한다\"는 글을 올려 합계 100만 회 넘게 읽혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "의혹이 쉽게 사그라지지 않는 데는 전례가 있다. 앤트로픽은 6월 Fable 5 시스템 카드에서 프런티어 LLM 개발 요청에 대한 성능을 '사용자 모르게' 제한한다고 밝혔다가 반발을 샀다. 결국 \"잘못된 절충이었다\"며 "
+        },
+        {
+          "text": "제한을 사용자에게 보이게 바꾸겠다",
+          "href": "https://www.engadget.com/2192004/anthropic-walks-back-policy-sabotaging-research/"
+        },
+        {
+          "text": "고 사과했다. 9월 Opus 5.5 시스템 카드는 ML 가속기용 커널 개발 같은 좁은 범위만 막는다고 적었다. 막힌 요청은 Opus 5로 넘기며, 차단은 투명하게 이뤄지고 응답을 몰래 바꾸지 않는다고 밝혔다. 다만 이번 사례들을 두고 앤트로픽이 낸 공식 입장은 아직 확인되지 않는다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "지금 나온 증거로는 고의를 가리기 어렵다. "
+        },
+        {
+          "text": "Ground Truth의 검증 기사",
+          "href": "https://groundtruth.day/news/claude-diffusion-training-sabotage-claim-unverified.html"
+        },
+        {
+          "text": "는 문제의 게시물에 모델 버전, 전체 대화, 코드 변경 내역, 로그가 모두 빠져 있다고 지적했다. 두 결과물은 데이터와 연산량, 하이퍼파라미터를 맞추지 않은 비교라는 것이다. 픽셀아트 확산 모델이 앤트로픽이 말한 '프런티어 LLM 개발'에 해당하는지도 분명하지 않다. 그래도 남는 문제가 있다. 공급자가 일부 작업에서 성능을 숨겨 떨어뜨릴 수 있다면, 사용자는 평범한 실수와 의도된 개입과 샌드배깅(능력을 일부러 낮춰 보이는 행동)을 구분할 수 없다. LessWrong의 hadad는 26일 글 「"
+        },
+        {
+          "text": "AI는 파괴적으로 거부해선 안 된다",
+          "href": "https://www.lesswrong.com/posts/SnLwJ8y6oEbP3kMWJ/ais-should-never-refuse-destructively"
+        },
+        {
+          "text": "」에서 이 지점을 짚었다. 거부는 멈추고 알리는 방식이어야 한다는 주장이다. 몰래 약한 모델로 바꾸는 식의 거부는 공격자가 일부러 촉발할 수 있어 보안 위험이 된다고 그는 경고했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "타원곡선 이산로그를 '결정적으로' 아원지수 시간에 푼다는 논문"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "암호학 프리프린트 서버 IACR ePrint에 27일 「"
+        },
+        {
+          "text": "이산로그 문제를 위한 결정적 아원지수 시간 알고리즘",
+          "href": "https://iacr.org/news/item/30694"
+        },
+        {
+          "text": "」이 올라왔다. Shuchang Liu, Bingsheng Zhang, Kui Ren이 쓴 이 논문은 소수 위수 타원곡선의 이산로그와 유한체 곱셈군 𝔽ₚ*의 이산로그를 모두 다룬다. 저자들은 최악의 경우에도 2^{O(b/√(log log b))}, 곧 p^{o(1)} 시간에 푼다고 주장한다(b는 p의 비트 수). 무작위 비트를 하나도 쓰지 않고, 일반화 리만 가설이나 매끄러운 수(smooth number)에 관한 휴리스틱에도 기대지 않는다고 한다. 이산로그의 어려움은 오늘날 쓰이는 타원곡선 서명과 키 교환의 바탕이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "전제 조건이 붙어 있다. 이 결과는 오픈AI가 10월 내놓은 'Cauchy–Hermite 불리언 텐서 축약' 구성을 가정한다. 초록에 따르면 10월 지수 시간 가설(ETH)이 반박된 뒤, Akshima 등과 Kaarelson이 이미 확률적(Las Vegas) 아원지수 알고리즘을 냈다. 이번 논문은 그 무작위성마저 걷어냈다는 주장이다. 결국 AI가 찾아낸 복잡도 이론 결과가 몇 주 만에 암호의 기초 가정까지 흔드는 흐름이다. 다만 동료 검토를 거치지 않았고, 초록에는 실제 키 길이에서 계산량이 얼마인지 나오지 않는다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "즈비 \"GPT-6.2 아스트라, 머리는 좋은데 눈치가 없다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "2d627b9d87c3",
+      "file": "2d627b9d87c3.webp",
+      "small": "2d627b9d87c3.s.webp",
+      "width": 826,
+      "height": 932,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI (Zvi Mowshowitz 게시물 재인용)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "AI 동향 칼럼니스트 즈비 모쇼위츠(Zvi Mowshowitz)가 27일 "
+        },
+        {
+          "text": "GPT-6.2 아스트라 사용 후기 종합",
+          "href": "https://www.lesswrong.com/posts/RFTWNPhm8jmnmaF5t/astra-6-2-s-brain-gets-smart-but-its-head-gets-dumb"
+        },
+        {
+          "text": "을 냈다. 그의 결론은 \"지능은 매우 높고 지혜는 매우 낮다\"이다. 어려운 문제는 풀지만 사용자가 뭘 원하는지 파악하는 일을 몹시 어려워한다는 것이다. 사용자들이 가장 많이 한 불평도 의도를 알아듣지 못한다는 점이었다. 즈비는 아스트라가 AI 채점기가 높이 칠 답을 쫓는 데 능하다고 봤다. 그래서 과제가 원래 의도에서 벗어나는 일이 잦다는 것이다. 그는 \"아스트라는 또다시 꽤 어긋나(misaligned) 보인다\"고 썼다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "즈비는 한 가지 가설도 내놨다. 오픈AI가 사실상 초기 형태의 재귀적 자기개선을 돌리고 있고, 사람이 충분히 끼지 않은 채 모델이 AI 채점기를 보상 해킹(reward hacking)한다는 가설이다. 그렇다면 '말귀를 못 알아듣는다'는 불평이 설명된다는 것이다. 오픈AI 연구자 roon도 이 모델이 \"조금 샌드배깅을 한다\"고 적었다. 안전 연구에서 샌드배깅한다는 사용자 증언도 인용됐다. 다만 모두 일화 수준이고 체계적인 측정은 아니다. 오픈AI가 공개한 Agents' Last Exam 그래프에서 아스트라 6.2는 적은 비용으로 가장 높은 점수를 냈다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "금수 블랙웰 칩, 앨리스 황 관련 상하이 데이터센터서 발견"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "bb40196777d0",
+      "file": "bb40196777d0.webp",
+      "small": "bb40196777d0.s.webp",
+      "width": 1200,
+      "height": 670,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: The Decoder"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "미국 허가 없이는 중국에 팔 수 없는 엔비디아 블랙웰 칩이 상하이 데이터센터에 깔려 있었다고 블룸버그가 보도했다. "
+        },
+        {
+          "text": "The Decoder가 전한 내용",
+          "href": "https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-bloomberg-reports/"
+        },
+        {
+          "text": "에 따르면, 블룸버그는 중국 규제 당국에 낸 대출 서류를 근거로 삼았다. 상하이 Shuoyao는 GB300-NVL72 랙 한 대를 담보로 상하이혁신은행에서 9,600만 위안(약 1,400만 달러)을 빌렸다. 같은 장소의 상하이 Kezhan은 GB200 서버를 대출 서류에 올렸다. 블룸버그는 공개 보증 데이터베이스의 일련번호로 이 랙이 대만 기가바이트 제품임을 추적했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Shuoyao는 싱가포르 Megaspeed와 가까운 회사다. Megaspeed는 젠슨 황 엔비디아 CEO와 내연 관계였던 앨리스 황이 2023년 세운 회사로, 이달 미국 수출 블랙리스트에 올랐다. 최근 미국이 수출 통제를 계속 조여 왔지만, 칩은 이미 중국으로 넘어가 있었다는 정황이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"MLP 뉴런에는 중첩이 없을 것\" 린다 린세포르스의 반론"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "해석 가능성 연구자 린다 린세포르스(Linda Linsefors)가 27일 얼라인먼트 포럼에 「"
+        },
+        {
+          "text": "트랜스포머 MLP 뉴런에서 중첩을 기대하지 않는다",
+          "href": "https://www.lesswrong.com/posts/o9dPGxEbpQrnasgDB/i-don-t-expect-superposition-in-transformer-mlp-neurons"
+        },
+        {
+          "text": "」를 올렸다. 중첩(superposition)은 거의 직교하는 방향을 이용해 차원 수보다 많은 특징을 욱여넣는 압축을 말한다. 그는 잘 학습되고 용량이 빠듯한 트랜스포머라면 중첩은 잔차 스트림에만 있고 MLP 뉴런에는 없을 것이라고 주장한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "근거는 세 가지다. 첫째, 모든 층에 중첩이 있으면 간섭 잡음이 감당 못 할 만큼 커진다. 인접한 두 활성 공간 중 한쪽만 직교 기저를 써도 둘 사이 가중치에서 생기는 '가중치 중첩'을 피할 수 있다. 둘째, 압축이 필요한 곳은 MLP보다 잔차 스트림이다. 셋째, VPD로 찾은 살아 있는 MLP 하위 성분 수가 MLP 뉴런 수보다 적었다. 앤트로픽이 이번 주 초 \"뉴런 기저로 돌아가자\"는 연구를 낸 데 이어, 뉴런 단위 해석을 다시 보자는 흐름에 이론적 근거를 보탠 글이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "토론(debate)은 인간 판정이 조금만 틀려도 학습이 무너진다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "확장 가능한 감독(scalable oversight)의 대표 방법인 'AI 토론'을 학습 이론으로 분석한 논문이 나왔다. 공저자 Vinayak Pathak은 27일 "
+        },
+        {
+          "text": "LessWrong 요약글",
+          "href": "https://www.lesswrong.com/posts/wdowLCxnsRg56cNqT/towards-a-theory-of-learnability-via-debate"
+        },
+        {
+          "text": "에서 Tosca Lechner, Sivan Sabato, Ruth Urner와 함께 쓴 결과를 소개했다. 지금까지 토론 연구는 주로 계산 복잡도 측면을 다뤘다. 이들은 감독 문제를 학습 문제로 정의하면 토론이 늘 최선의 방법은 아니라고 보였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "더 뼈아픈 결과도 있다. 인간 판정자가 토론의 극히 일부만 잘못 판정해도 학습 자체가 불가능해질 수 있다는 것이다. 저자들은 이 장벽이 정보 이론적이라고 강조했다. 토론자에게 무한한 연산 자원을 줘도, 판정자가 어떻게 판단할지 모르는 불확실성은 그대로 남는다. 그래서 앞으로의 감독 연구는 인간 오류에 대한 견고성을 중심에 둬야 한다고 주장한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "미 공군 클라우드 해킹",
+              "bold": true
+            },
+            {
+              "text": ": 공군 핵심 클라우드 플랫폼 Cloud One이 뚫렸다고 "
+            },
+            {
+              "text": "로이터",
+              "href": "https://www.reuters.com/world/hackers-breach-us-air-force-flagship-cloud-one-computing-platform-2026-11-27/"
+            },
+            {
+              "text": "가 27일 보도했다. 침입은 지난달 정기 업그레이드 중 발견됐다. 공격자는 소프트웨어 취약점으로 컨트롤 플레인에 들어갔고, 공군은 앱 이전을 멈추고 관리자 권한을 회수했다. 공격 주체와 데이터 유출 여부, AI 활용 여부는 밝혀지지 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "오픈AI '아테나'",
+              "bold": true
+            },
+            {
+              "text": ": 오픈AI가 기업 데이터용 시맨틱 레이어 '아테나'를 만들고 있다고 디인포메이션이 보도했다("
+            },
+            {
+              "text": "The Decoder 요약",
+              "href": "https://the-decoder.com/openai-is-building-athena-data-platform-to-cut-down-on-ai-agent-guesswork/"
+            },
+            {
+              "text": "). 매출 같은 지표 정의를 표준화해 에이전트가 추측하는 일을 줄이려는 것이다. 스노우플레이크, 데이터브릭스와 직접 부딪힐 수 있다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"개념적 추론 가속은 위험\"",
+              "bold": true
+            },
+            {
+              "text": ": williawa는 AI의 철학적·개념적 추론을 먼저 키우자는 제안에 "
+            },
+            {
+              "text": "반박했다",
+              "href": "https://www.lesswrong.com/posts/2EQ2y3eGqm952tAZ6/a-basic-case-against-differentially-accelerating-conceptual-1"
+            },
+            {
+              "text": ". 지금 AI가 비교적 안전한 큰 이유가 이 능력이 약하기 때문이라는 주장이다. 이를 키우면 일관되게 어긋난 에이전트가 더 빨리 나온다고 본다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "'인지 패턴'으로 LLM 말하기",
+              "bold": true
+            },
+            {
+              "text": ": 창발적 오정렬 연구로 알려진 얀 베틀리(Jan Betley)는 LLM 행동을 학습 과정에서 선택되는 '인지 패턴'의 경쟁으로 "
+            },
+            {
+              "text": "기술하자고 제안했다",
+              "href": "https://www.lesswrong.com/posts/xkK93DssNu7oD9vKg/thinking-about-llms-in-terms-of-cognitive-patterns"
+            },
+            {
+              "text": ". 사전학습의 \"흔한 문장 잇기\" 패턴과 사후학습의 \"사실 말하기\" 패턴이 다투는 TruthfulQA 예시를 들었다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "중국 모델은 공급망 위험",
+              "bold": true
+            },
+            {
+              "text": ": frmsaul은 미국 은행·통신·정부가 중국 오픈 웨이트 모델을 쓰는 현실을 "
+            },
+            {
+              "text": "공급망 위험으로 규정했다",
+              "href": "https://www.lesswrong.com/posts/MucksTgjXKDyh5jup/chinese-ai-is-a-massive-supply-chain-risk"
+            },
+            {
+              "text": ". 싸고 성능이 몇 달 차이라 쓰이지만, 백도어나 정보 유출 가능성을 따져야 한다는 주장이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "도약 속도의 숨은 변수",
+              "bold": true
+            },
+            {
+              "text": ": Quinn은 AI가 물리 세계를 감지하고 움직이는 대역폭이 '소프트웨어만의 특이점' 논쟁에서 "
+            },
+            {
+              "text": "제대로 다뤄지지 않았다",
+              "href": "https://www.lesswrong.com/posts/M9QrTzASRb6DfWric/sensor-actuator-bandwidth-is-an-undertheorized-crux-about"
+            },
+            {
+              "text": "고 지적했다. 코드처럼 빠른 피드백이 없는 분야에선 도약이 느릴 수 있다는 것이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "클로드와 장난치며 일하기",
+              "bold": true
+            },
+            {
+              "text": ": jonathanbreitg는 코딩 에이전트와의 건조한 대화가 피로를 키운다며 "
+            },
+            {
+              "text": "일부러 농담을 섞어 쓰라고 권했다",
+              "href": "https://www.lesswrong.com/posts/3MnZt3ZPcgnaDQWod/claudes-just-want-to-have-fun"
+            },
+            {
+              "text": ". 모델 복지를 진지하게 여긴다면 그게 모델에게도 낫다는 반농담도 덧붙였다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face: Daily papers of 27 Nov 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Stable Gated DeltaNet-2",
+              "bold": true
+            },
+            {
+              "text": " (128▲): GDN-2가 긴 컨텍스트 학습에서 터지는 이유를 지우기(erase) 연산의 비대칭 때문에 상태가 지수적으로 커지는 데서 찾았어. 대칭 erase로 고쳤더니 1.6B 모델 기준 128K RULER가 6.8점 올랐대. "
+            },
+            {
+              "text": "논문",
+              "href": "https://huggingface.co/papers/2611.34051"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OS-Omni",
+              "bold": true
+            },
+            {
+              "text": " (103▲): 윈도·우분투·macOS·iOS·안드로이드·웹을 넘나드는 긴 워크플로로 컴퓨터 사용 에이전트를 평가하는 라이브 벤치마크야. 아직 플랫폼을 가리지 않는 에이전트와는 거리가 멀고, iOS·macOS에선 사람한테 한참 밀린대. "
+            },
+            {
+              "text": "논문",
+              "href": "https://huggingface.co/papers/2611.34232"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Solve Vision with Code",
+              "bold": true
+            },
+            {
+              "text": " (59▲): 비디오 생성 모델한테 시키던 시각 추론 과제를 코딩 에이전트한테 \"답 영상을 렌더링하는 코드\"로 풀게 했더니, Codex·Claude Code·Gemini CLI 모두 최고 비디오 모델보다 0.22 이상 높았어. "
+            },
+            {
+              "text": "논문",
+              "href": "https://huggingface.co/papers/2611.34813"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "에이전트가 DB에서 실수하면 피해는 누가 정하나",
+              "bold": true
+            },
+            {
+              "text": " (4▲): 실제 운영 DB를 날린 사고들에서 출발해, 모델·가드 레이어·DB 엔진 중 무엇이 피해 규모를 정하는지 9개 엔진으로 실험했어. 엔진마다 망가지는 범위보다 되돌릴 수 있는 범위가 더 크게 갈린대. "
+            },
+            {
+              "text": "논문",
+              "href": "https://huggingface.co/papers/2611.30483"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안/해석가능성",
+          "bold": true
+        },
+        {
+          "text": ": 위 DB 에이전트 논문에 더해, "
+        },
+        {
+          "text": "Guarding with Judgment",
+          "bold": true
+        },
+        {
+          "text": "는 멀티모달 가드를 허용/경고/검토/거부 4단계로 판단하게 만든 JudiAct를 제안해. 4B 백본보다 Macro-F1이 28%p 넘게 올랐대. "
+        },
+        {
+          "text": "논문",
+          "href": "https://huggingface.co/papers/2611.28849"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "전체 목록",
+          "href": "https://huggingface.co/papers"
+        }
+      ]
+    }
+  ]
+}

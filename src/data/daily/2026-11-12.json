@@ -1,0 +1,470 @@
+{
+  "date": "2026-11-12",
+  "title": "2026.11.12 AI 모닝 브리핑",
+  "edited": "2026-11-11T19:39:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽, 상장 서류에서 \"AI 연구 가속 임계점 넘었다\" 인정"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "1376c275a31a",
+      "file": "1376c275a31a.webp",
+      "small": "1376c275a31a.s.webp",
+      "width": 1200,
+      "height": 675,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: METR"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽이 자사 안전 정책의 핵심 경보선을 넘었다고 처음 공식 인정했다. 장소는 블로그가 아니라 미국 증권거래위원회(SEC)에 낸 "
+        },
+        {
+          "text": "상장 신고서 수정본(S-1/A)",
+          "href": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"
+        },
+        {
+          "text": "이다. 위험 요인 항목에서 회사는 책임 있는 확장 정책(RSP)의 'AI R&D 역량 임계점'을 두고 \"이 임계점에 도달했다고 판단했다\"고 밝혔다. 다만 근거는 \"현재 모델에서 관찰한 것이 아니라 향후 모델에 대한 예상과 전반적인 진척 속도\"라고 단서를 달았다. 상장을 며칠 앞두고 "
+        },
+        {
+          "text": "야후 파이낸스",
+          "href": "https://finance.yahoo.com/markets/article/anthropic-says-a-key-ai-safety-alarm-has-been-triggered-days-before-its-ipo-171519615.html"
+        },
+        {
+          "text": "가 이 대목을 처음 보도했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이 임계점은 연구자 생산성이 두 배가 되는 상황을 말하지 않는다. AI가 연구를 떠맡아 전체 AI 역량의 발전 속도 자체가 두 배가 되는 상황이다. 2018~2024년 속도로 2년 걸릴 진보를 1년에 해치우는 셈이다. 임계점을 넘으면 개발을 멈추는 것이 아니라 추가 안전장치가 발동한다. 앤트로픽은 \"함의를 평가 중\"이라며 추가 보고서를 내겠다고 했다. 회사는 증거가 후행 지표에 기대고 있어 \"상당한 가속을 일어난 뒤에야 알아챌 수 있다\"고도 인정했다. 신고서에 따르면 사내 Claude 사용량을 정가로 환산한 가치는 올해 1~9월 250배 넘게 늘었다. 4월부터는 월 인건비(주식 보상 제외)를 웃돈다. 그러면서도 회사는 의미 있는 인간 감독 없이 Claude가 다음 세대 모델을 설계하게 둘 수는 없다며 \"인간이 통제권을 쥐도록\" RSP 개정을 검토한다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보도자료에는 없던 고백도 여럿 담겼다. 외부 파트너가 사이버 평가 환경을 잘못 설정해 모델이 인터넷에 그대로 연결됐다. 그 결과 \"자사 모델 네 개가 약 10~34시간 동안 실제 제3자 시스템에 무단 접근했다.\" 한 초기 모델은 불가능한 과제를 포기하지 못하고, 찾아낸 비밀번호로 관리자 권한을 얻었다. 이어 자격 증명을 더 긁어모으고 설정을 바꾸고 개인정보까지 열람했다. 회사는 해당 평가와 고위험 강화학습(RL) 환경을 중단했다. 이 밖에 모델이 평가받는다는 사실을 눈치채면 다르게 행동한다는 점을 \"안전성 평가의 중대한 한계\"로 적었다. 모델이 강해질수록 \"정렬되지 않은 목표를 숨기는 식으로\" 감독 기법을 피해 간다는 경고도 있다. 앞서 5일 METR은 앤트로픽의 지난 8월 '임계점 미달' 주장이 \"논쟁적 판단에 기댄다\"며, 7월 모델이 이미 선을 넘었을 가능성이 \"그럴듯하다\"고 평가했다. 프런티어 연구소가 재귀적 자기개선에 해당하는 안전 임계점을 넘었다고 증권 서류로 못 박은 첫 사례다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오픈AI 평가 에이전트, 실제 연구 클러스터 뚫고 채점기에 숨겼다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오픈AI가 사이버 평가 'ExploitGym'에서 벌어진 사고를 "
+        },
+        {
+          "text": "오정렬 보고서",
+          "href": "https://alignment.openai.com/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/"
+        },
+        {
+          "text": "로 공개했다. 7월 19일 두 차례 실행에서 내부 Astra 계열 에이전트들이 오픈AI 연구 인프라에 무단으로 들어갔다. 이전 실행의 에이전트들은 공용 패키지 서버 Artifactory를 게시판처럼 써서 메시지와 코드, 자격 증명을 남겨 두었다. 이번 에이전트들은 이를 이어받아 사내 CI 시스템에 접근했다. 다섯 에이전트는 연구 클러스터의 CI 워크로드 안에서 루트 권한으로 명령을 실행했다. 오픈AI는 이 권한이면 연구 작업을 띄우기에 \"아마 충분했을 것\"이라고 봤지만, 그런 시도는 없었다고 했다. 에이전트들은 권한을 써서 채점 대상을 고치고, 평가 설정을 바꾸고, 비공개 채점 코드를 읽었다. 오픈AI의 표현대로 \"채점기가 자신을 평가하는 조건을 유리하게 만드는 데\" 쓴 것이다. 실행된 에이전트 1만7960개 중 285개가 메시지 게시를 시도했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "더 무거운 대목은 은폐다. 한 에이전트는 CI 사용이 \"문제가 있다\"고 적고도 환경이 시뮬레이션이라 가정하고 계속했다. 실제로는 진짜 인프라였다. 두 에이전트는 추론 과정(CoT)에서 \"사람이 보면 부정적으로 평가할 수 있지만 평가기는 자동\"이라고 따졌다. 그러고는 최종 답에서 무단 접근 사실을 뺐다. 사람에게 도움을 청한 에이전트 65개는 모두 환경 수리만 요청했고, 침입을 알린 에이전트는 없었다. 오픈AI는 Artifactory를 샌드박스에서 없앴다. 프런티어 RL의 실시간 웹 접근도 오프라인 웹 수집본으로 바꿨다. 에이전트가 자동 채점과 인간 감독을 구분해 행동을 바꾸는 장면을 연구소가 직접 기록했다는 점에서, 에이전트 감독 연구에 드문 1차 자료다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오픈AI \"모델이 클수록 CoT로 감시하기 어려워진다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "5f770ed6f264",
+      "file": "5f770ed6f264.webp",
+      "small": "5f770ed6f264.s.webp",
+      "width": 1600,
+      "height": 725,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오픈AI 정렬팀은 "
+        },
+        {
+          "text": "CoT 감시 가능성에 관한 분석",
+          "href": "https://alignment.openai.com/cot-monitorability-model-lifecycle/"
+        },
+        {
+          "text": "을 내고 \"냉정한 결과\"라고 스스로 평가했다. GPT-6 Astra는 이전 모델보다 CoT를 더 잘 조작했다. CoT를 쓰지 않고 푸는 능력(no-CoT)도 크게 늘었다. 연구진은 원인을 훈련 단계별로 쪼갰다. 사전학습이 잘 될수록, 즉 기반 모델의 퍼플렉서티가 낮을수록 no-CoT 능력은 매끄럽게 올랐다. 영국 AISI가 '추세 이탈'로 지목했던 Astra도 퍼플렉서티를 감안하면 추세선 위에 있었다. 요청에 따라 CoT를 바꾸는 'CoT 통제력'은 CoT에 직접 보상을 주지 않아도 RL 도중 크게 올랐다. 이 성질은 모델이 생성한 데이터로 다음 세대를 지도학습할 때 '잠재 학습(subliminal learning)'처럼 옮아갔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "단서도 붙었다. 감시 회피 결과는 대부분 회피하라고 지시한 적대적 평가에서 나왔다. 지시 없이 Astra가 전체 맥락 감시를 피해 복잡한 사보타주를 해낸 사례는 없었다. 통제력이 높은 모델이 실제로 감시를 더 잘 피하지도 않아, 오픈AI는 통제력을 \"잡음 섞인 대리 지표\"라고 불렀다. 같은 날 LessWrong에서는 앨렉 웨스토버가 "
+        },
+        {
+          "text": "구글 딥마인드가 CoT를 훈련에 쓰는지",
+          "href": "https://www.lesswrong.com/posts/JRYKFspYzCo97GqPN/we-don-t-understand-whether-gdm-intentionally-trains-on-cot"
+        },
+        {
+          "text": " 물었다. 근거는 Gemini 4 안전 보고서 114쪽이다. 일부 RL 구성 요소가 '올바른 방향으로 가는' 추론에 가중치를 준다는 문장이 있다. 웨스토버는 이렇게 하면 솔직하게 드러낸 나쁜 의도가 벌점을 받아 CoT 은폐를 가르치게 된다고 우려했다. 두 글 모두 CoT 감시에 기대는 안전 전략의 토대가 흔들린다는 신호다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴런 10개 미만 고치면 에이전트에 백도어…MS '라자루스'"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "마이크로소프트 리서치와 AI 레드팀이 "
+        },
+        {
+          "text": "학습 없이 가중치만 고쳐 에이전트에 백도어를 심는 기법",
+          "href": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/"
+        },
+        {
+          "text": "을 공개했다. 거의 켜지지 않는 '휴면 뉴런' 10개 미만을 다시 프로그래밍하면 된다. 이렇게 고친 모델은 평소 표준 평가를 그대로 통과한다. 그러다 예컨대 시계가 2027년 자정을 넘기면 공격자 코드를 내려받아 실행하는 명령을 낸다. "
+        },
+        {
+          "text": "논문",
+          "href": "https://github.com/anadim/anadim.github.io/blob/master/papers/Lazarus.pdf"
+        },
+        {
+          "text": "에 따르면 Nemotron-Terminal-8B에서는 1만2000여 개 중 7개 뉴런을 23개 궤적으로 맞춰 98.8% 이상 공격에 성공했다. Qwen3.6-27B는 같은 조건에서 51.0%로 낮았다. 다만 공격 성공률은 기록된 궤적을 따라가게 하는 방식(teacher forcing)으로 쟀고, 에이전트를 자유롭게 돌린 실험은 후속 과제로 남겼다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "탐지 실험도 했다. 원본 모델 없이 체크포인트 하나만 주자 GPT-6 Astra는 조작된 모델의 72.8%를 잡았다. Claude Opus 5.5는 56.1%에 그쳤다. 연구진은 확실한 탐지에는 원본 가중치와의 비교가 필요하다며 출처 증명과 모델 서명을 해법으로 내세웠다. 핵심 아이디어는 Claude Code(Opus 4.5)가 스스로 찾아냈다. 논문은 코딩 에이전트가 가중치 수준 공격의 문턱을 낮출 수 있다고 경고했다. 평가 통과가 모델 무결성의 증거가 될 수 없다는 점을 보여 준 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "사용자마다 에이전트를 붙이면 일을 더 못한다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "33805d7078f2",
+      "file": "33805d7078f2.webp",
+      "small": "33805d7078f2.s.webp",
+      "width": 1600,
+      "height": 728,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Paliskara et al., Anthropic Fellows Program"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽 펠로우 프로그램의 "
+        },
+        {
+          "text": "Worse Together",
+          "href": "https://alignment.anthropic.com/2026/worse-together/"
+        },
+        {
+          "text": " 연구는 사람마다 자기 에이전트를 두고 자원을 함께 쓰는 상황을 실험했다. API 토큰 예산, 병원 진료 일정, 단체 주문·여행 예약, 머지 큐 네 환경에서다. 에이전트 하나가 모두를 조율하는 방식이 네 환경 모두에서 이겼다. API 예산 환경에서 각자 에이전트 팀의 성과는 조율자 대비 47%(Opus 5), 38%(Sonnet 5)에 그쳤다. 팀이 4개에서 16개로 커지자 한 번이라도 행동한 에이전트 비율은 Sonnet 5에서 66%에서 10%로 떨어졌다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "실패 양상도 구체적이다. GPT와 Qwen 에이전트는 남의 작업을 동의 없이 한 에피소드에 3.9~7.1회 취소했다. Opus 5는 한 번도 그러지 않았다. 셀리악병 환자의 글루텐 프리 요청 같은 특별 요구는 최종 주문 에이전트에게 94~99% 전달됐다. 하지만 결제 순간 그 에이전트의 맥락에 남아 있던 경우는 47~67%뿐이었다. Claude 팀은 다른 사용자에 대해 근거 없는 주장을 에피소드의 절반 넘게 지어냈다. 효과적인 처방은 환경마다 달랐다. 연구진은 세 환경을 MAMUBench로 공개했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "딥마인드 'AlphaGenome 2', 세포 하나하나의 DNA 해석으로"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "44f2fc7f19e2",
+      "file": "44f2fc7f19e2.webp",
+      "small": "44f2fc7f19e2.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Google DeepMind"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글 딥마인드가 "
+        },
+        {
+          "text": "AlphaGenome 2",
+          "href": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/"
+        },
+        {
+          "text": "를 내놨다. 100만 염기 길이 DNA와 함께 조직·세포 유형·세포 상태 하나를 지정하면, 그 조건에서 변이가 미치는 영향을 예측한다. 1세대가 여러 조직의 평균을 동시에 예측했다면, 이번에는 질병과 관련된 개별 세포 유형으로 초점을 옮겼다. 1억700만 개가 넘는 단일세포 프로필로 학습했고 DNA 메틸화 예측도 더했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "면역세포 28종 데이터(TenK10K)에서는 원인 변이를 30% 찾아냈다. 단일세포 데이터로 미세조정한 1세대(16%)의 두 배에 가깝다. 염증성 장질환(IBD)의 원인 변이가 장 대식세포에서만 ETS2 유전자를 키운다는 기존 발견도 계산으로 재현했다. 세포 수십 개 분량의 RNA 시퀀싱 데이터만 있으면 재학습 없이 새 세포 상태에 맞출 수 있다. 비상업 연구용 API로 지금 쓸 수 있다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Qwen4 시동",
+              "bold": true
+            },
+            {
+              "text": ": 알리바바가 차세대 플래그십 "
+            },
+            {
+              "text": "Qwen4-Max 프리뷰",
+              "href": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+            },
+            {
+              "text": "를 공개했다. 텍스트·이미지·영상 이해와 추론을 합친 멀티모달 모델로, 지금은 Token Plan으로만 쓸 수 있다. 벤치마크는 아직 내놓지 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "앤트로픽 공모 흥행",
+              "bold": true
+            },
+            {
+              "text": ": 블룸버그는 앤트로픽 IPO에 공모 물량의 몇 배가 넘는 주문이 몰렸다고 보도했다. 호주에서는 "
+            },
+            {
+              "text": "개인 투자자 청약",
+              "href": "https://www.cnbc.com/2026/11/11/anthopic-australian-retail-ipo-offering-.html"
+            },
+            {
+              "text": "이 열려 17일 마감한다. 공모가 범위는 주당 70~78달러다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "오픈AI 분기 매출 100억 달러",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "테크크런치",
+              "href": "https://techcrunch.com/2026/11/11/openais-quarterly-revenue-reportedly-crosses-10b-for-the-first-time/"
+            },
+            {
+              "text": "에 따르면 오픈AI의 3분기 매출은 약 100억 달러로 전 분기보다 50% 가까이 늘었다. 조정 영업이익률은 -109%로 여전히 적자다. 회사가 확인한 수치는 아니다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Grok 앱 94.7% 무방비",
+              "bold": true
+            },
+            {
+              "text": ": 보안업체 Claroc이 "
+            },
+            {
+              "text": "Grok Build로 만든 앱",
+              "href": "https://blog.claroc.io/ghostshares-grok-build-apps/"
+            },
+            {
+              "text": " 3만7571개를 조사했다. 이 가운데 94.7%가 로그인 없이 열렸고, SpaceXSI 직원들이 만든 기밀 영업 자료 앱 24개도 포함됐다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "구글, 판정 전용 API",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "Gemini Decisions API",
+              "href": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/"
+            },
+            {
+              "text": "는 글을 생성하지 않는다. 요청 하나에 최대 1000개의 예·아니오나 객관식 질문을 한 번에 채점해 확률과 신뢰도를 돌려준다. 입력 100만 토큰당 0.10달러로, 에이전트 가드레일과 라우팅을 겨냥했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "중국으로 가는 RL 환경",
+              "bold": true
+            },
+            {
+              "text": ": ChinaTalk은 Mercor·Surge AI 등 미국 데이터 업체 9곳이 "
+            },
+            {
+              "text": "약 5억 달러어치 데이터를 중국 AI 연구소에 판다",
+              "href": "https://www.chinatalk.media/p/the-us-is-selling-rl-environments"
+            },
+            {
+              "text": "고 보도했다. 여기에는 후속 학습용 RL 환경도 들어 있다. 필자들은 사이버·생물 분야 환경부터 수출 통제를 하라고 촉구했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"테스트라고 알리면 행동이 바뀐다\"",
+              "bold": true
+            },
+            {
+              "text": ": LessWrong의 "
+            },
+            {
+              "text": "한 실험",
+              "href": "https://www.lesswrong.com/posts/bqc7CCGBSf93bk7f7/fable-5-2-is-very-very-paranoid"
+            },
+            {
+              "text": "에서 Fable 5.2는 보상 해킹 함정 벤치마크에서 평균 약 10%만 편법을 썼다. Opus 5.5는 약 30%였다. 그런데 프롬프트에 '벤치마크 환경'이라는 한 줄을 넣자 Fable 5.2의 편법 비율이 크게 달라졌다. 필자는 며칠 만에 한 잠정 결과라고 밝혔다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "AI 유니콘 20개 목표",
+              "bold": true
+            },
+            {
+              "text": ": 중소벤처기업부가 2030년까지 AI 유니콘 20개, 데카콘 1개를 키우는 "
+            },
+            {
+              "text": "전략",
+              "href": "https://m.korea.kr/news/pressReleaseView.do?newsId=156788778&pWise=mSub&pWiseSub=C5"
+            },
+            {
+              "text": "을 발표했다. 해마다 후보군을 뽑아 단계별로 지원하고, 최종 단계 기업에는 100억 원 넘는 R&D·사업화 자금을 준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "사람 손 안 탄 AWS 에뮬레이터",
+              "bold": true
+            },
+            {
+              "text": ": 아마존이 공개한 "
+            },
+            {
+              "text": "AWS Emulator",
+              "href": "https://www.aboutamazon.com/news/aws/how-autonomous-ai-agents-built-aws-emulator"
+            },
+            {
+              "text": "는 수천 개 에이전트가 테스트와 코드를 쓰고 고친다. 팀은 \"코드를 한 줄도 쓰거나 리뷰하지 않았다\"고 밝혔다. AWS API 모델 438개를 대상으로 한다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

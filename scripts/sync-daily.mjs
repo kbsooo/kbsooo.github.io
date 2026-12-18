@@ -25,7 +25,7 @@ const mediaDir = join(root, "public", "media", "daily");
 /** The Notion page that holds every day's pages. */
 const parentPage = process.env.NOTION_DAILY_PAGE ?? "3dfb3708215a80c78790dc3ce77c6414";
 /** The first day that goes on the site. */
-const since = "2026-12-01";
+const since = "2026-11-01";
 /** Days this recent are read again on every run: a page is often revised later in the day. */
 const recentDays = 4;
 const titlePattern = /^(\d{4})\.(\d{2})\.(\d{2}) AI 모닝 브리핑$/;
