@@ -1,0 +1,243 @@
+// The clock of the daily briefing. It is run by .github/workflows/clock.yml.
+//
+// GitHub starts the scheduled runs of this repository hours late, but a run
+// started through the API begins at once. So a run of the Clock workflow waits
+// behind the wait timer of the "clock" environment, and when it wakes it does
+// two things here:
+//
+//   1. it starts the GitHub Pages workflow when the briefing is due: once
+//      after 06:00 and once after 11:40 in Korea, again an hour later while a
+//      run failed or the page of the day is not in Notion yet;
+//   2. it starts the next run of the Clock workflow, so the chain goes on.
+//
+//   node scripts/clock.mjs tick     a run that has waited behind the timer
+//   node scripts/clock.mjs revive   a run started by the schedule: it starts
+//                                   the chain again if it has stopped
+//
+// It needs GITHUB_TOKEN (actions: write), GITHUB_REPOSITORY and GITHUB_RUN_ID,
+// which a workflow run has. Nothing here reads Notion or holds a secret.
+
+import { pathToFileURL } from "node:url";
+
+const second = 1000;
+const minute = 60 * second;
+const hour = 60 * minute;
+const day = 24 * hour;
+/** Korea is nine hours ahead of UTC all year. */
+const korea = 9 * hour;
+
+export const settings = {
+  publisher: "gh-pages.yml",
+  clock: "clock.yml",
+  branch: "main",
+  /** The two times of the Korean day after which the briefing is published. */
+  morning: 6 * hour,
+  midday: 11 * hour + 40 * minute,
+  /** The minute of the hour at which the next run is started, so a run wakes just after the hour. */
+  mark: 3 * minute,
+  /** A run that wakes this long after the mark does not wait for the next one. */
+  late: 5 * minute,
+  /** Only a run that waited about an hour keeps to the mark; a short timer is a test. */
+  hourly: 50 * minute,
+  /** Runs of the publisher that this clock and the schedule may start in a day. */
+  startsADay: 8,
+  /** Of those, how many may be spent on asking again for a page that is not there. */
+  startsForAMissingPage: 5,
+  /** A run that has not finished after this long is taken to be stuck. */
+  stuck: 30 * minute,
+  /** A waiting run of the clock older than this is taken to be lost. */
+  lost: 3 * hour,
+  /** A run that waited less than this has no timer in front of it: the chain stops. */
+  shortestWait: 45 * second,
+  /** More runs of the clock than this in ten minutes: the chain stops. */
+  mostInTenMinutes: 8,
+};
+
+/** The UTC time, in ms, at which the Korean day that holds `now` began. */
+export function koreanDayStart(now) {
+  return Math.floor((now + korea) / day) * day - korea;
+}
+
+/** The Korean date of `now`, as YYYY-MM-DD. */
+export function koreanDate(now) {
+  return new Date(now + korea).toISOString().slice(0, 10);
+}
+
+/** The Korean time of `now`, for the log. */
+function koreanTime(now) {
+  return `${new Date(now + korea).toISOString().slice(11, 19)} in Korea`;
+}
+
+/**
+ * Why the publisher should be started now, or null if it should not.
+ * `runs` are its recent runs ({ event, status, conclusion, created }, created
+ * in ms); `hasToday` says whether the page of the Korean day is on the site.
+ * A run started by a push does not read Notion, so it does not count.
+ */
+export function publishDue(now, runs, hasToday) {
+  const start = koreanDayStart(now);
+  const morning = start + settings.morning;
+  const midday = start + settings.midday;
+  if (now < morning) return null;
+
+  const reading = runs.filter((run) => run.event !== "push");
+  // A run that is on its way will do the work.
+  if (reading.some((run) => run.status !== "completed" && now - run.created < settings.stuck)) return null;
+
+  const today = reading.filter((run) => run.created >= morning);
+  if (today.length >= settings.startsADay) return null;
+
+  const since = now >= midday ? midday : morning;
+  const done = today.some((run) => run.created >= since && run.status === "completed" && run.conclusion === "success");
+  if (!done) return now >= midday ? "it is past 11:40 in Korea" : "it is past 06:00 in Korea";
+
+  if (!hasToday && today.length < settings.startsForAMissingPage) {
+    const newest = Math.max(...today.map((run) => run.created));
+    if (now - newest >= settings.hourly) return "the page of the day is not on the site yet";
+  }
+  return null;
+}
+
+/**
+ * Whether another run of the clock will carry the chain on, so this one must
+ * not start a next run. `runs` are the clock's runs that were started through
+ * the API ({ id, status, created }).
+ */
+export function chainGoesOn(now, runs, self, mode) {
+  const others = runs.filter((run) => run.id !== self && run.status !== "completed" && now - run.created < settings.lost);
+  const awake = others.filter((run) => run.status === "in_progress");
+  const waiting = others.filter((run) => run.status !== "in_progress");
+  if (waiting.length > 0) return true;
+  // A run started by the schedule leaves the chain to any run that is awake.
+  // Of two runs of the chain awake at once, the older goes on.
+  return mode === "revive" ? awake.length > 0 : awake.some((run) => run.id < self);
+}
+
+/** Ms to wait before starting the next run, so that it is started on the mark. */
+export function untilMark(now) {
+  const sinceMark = (((now - settings.mark) % hour) + hour) % hour;
+  return sinceMark <= settings.late ? 0 : hour - sinceMark;
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** One call to GitHub; a 5xx or a network error is tried again. */
+async function github(path, { method = "GET", body, missingIsNull = false } = {}) {
+  const url = `${process.env.GITHUB_API_URL ?? "https://api.github.com"}/repos/${process.env.GITHUB_REPOSITORY}${path}`;
+  for (let attempt = 1; ; attempt += 1) {
+    let failure;
+    try {
+      const response = await fetch(url, {
+        method,
+        headers: {
+          accept: "application/vnd.github+json",
+          authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+          "x-github-api-version": "2022-11-28",
+          ...(body ? { "content-type": "application/json" } : {}),
+        },
+        body: body ? JSON.stringify(body) : undefined,
+        signal: AbortSignal.timeout(30 * second),
+      });
+      if (response.status === 404 && missingIsNull) return null;
+      if (response.ok) return response.status === 204 ? {} : await response.json();
+      failure = new Error(`${method} ${path}: ${response.status} ${(await response.text()).slice(0, 200)}`);
+      if (response.status < 500) throw Object.assign(failure, { final: true });
+    } catch (error) {
+      if (error.final) throw error;
+      failure = error;
+    }
+    if (attempt === 3) throw failure;
+    await sleep(10 * second);
+  }
+}
+
+/** The recent runs of a workflow, with times in ms. */
+async function runsOf(workflow, query = "") {
+  const answer = await github(`/actions/workflows/${workflow}/runs?per_page=40${query}`);
+  return answer.workflow_runs.map((run) => ({
+    id: run.id,
+    event: run.event,
+    status: run.status,
+    conclusion: run.conclusion,
+    created: Date.parse(run.created_at),
+  }));
+}
+
+async function start(workflow) {
+  await github(`/actions/workflows/${workflow}/dispatches`, { method: "POST", body: { ref: settings.branch } });
+}
+
+/** Start the publisher if the briefing is due. A failure here must not stop the chain. */
+async function publishIfDue() {
+  try {
+    const now = Date.now();
+    const runs = await runsOf(settings.publisher);
+    const page = await github(`/contents/src/data/daily/${koreanDate(now)}.json?ref=${settings.branch}`, { missingIsNull: true });
+    const why = publishDue(now, runs, page !== null);
+    if (!why) {
+      console.log(`${koreanTime(now)}: nothing to publish now.`);
+      return;
+    }
+    await start(settings.publisher);
+    console.log(`::notice::${koreanTime(now)}: started ${settings.publisher}, because ${why}.`);
+  } catch (error) {
+    console.log(`::warning::Could not look after the briefing this time: ${error.message}`);
+  }
+}
+
+/** Start the next run of the clock, unless another run already carries the chain. */
+async function carryOn(mode) {
+  const self = Number(process.env.GITHUB_RUN_ID);
+  const now = Date.now();
+  const runs = await runsOf(settings.clock, "&event=workflow_dispatch");
+  const lately = runs.filter((run) => now - run.created < 10 * minute).length;
+  if (lately > settings.mostInTenMinutes) {
+    throw new Error(`${lately} runs of the clock in ten minutes: the chain is stopped here.`);
+  }
+  if (chainGoesOn(now, runs, self, mode)) {
+    console.log("Another run carries the chain on; no new run is started.");
+    return;
+  }
+  await start(settings.clock);
+  console.log(`::notice::${koreanTime(now)}: started the next run of the clock.`);
+}
+
+async function main() {
+  const mode = process.argv[2];
+  if (mode !== "tick" && mode !== "revive") throw new Error("Say tick or revive.");
+  for (const name of ["GITHUB_TOKEN", "GITHUB_REPOSITORY", "GITHUB_RUN_ID"]) {
+    if (!process.env[name]) throw new Error(`${name} is not set; this is run by the Clock workflow.`);
+  }
+
+  if (mode === "revive") {
+    await publishIfDue();
+    await carryOn(mode);
+    return;
+  }
+
+  const self = await github(`/actions/runs/${process.env.GITHUB_RUN_ID}`);
+  const waited = Date.now() - Date.parse(self.created_at);
+  console.log(`This run waited ${Math.round(waited / second)} s behind the timer.`);
+  if (waited < settings.shortestWait) {
+    throw new Error('The "clock" environment has no wait timer in front of this run: the chain is stopped here, or it would start itself without end.');
+  }
+
+  await publishIfDue();
+  if (waited >= settings.hourly) {
+    const wait = untilMark(Date.now());
+    if (wait > 0) {
+      console.log(`Waiting ${Math.round(wait / second)} s, to start the next run at ${settings.mark / minute} past the hour.`);
+      await sleep(wait);
+      // A time to publish may have passed during a long wait.
+      if (wait > 2 * minute) await publishIfDue();
+    }
+  }
+  await carryOn(mode);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  main().catch((error) => {
+    console.error(`::error::${error.message}`);
+    process.exit(1);
+  });
+}
