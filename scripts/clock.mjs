@@ -51,6 +51,12 @@ export const settings = {
   shortestWait: 45 * second,
   /** More runs of the clock than this in ten minutes: the chain stops. */
   mostInTenMinutes: 8,
+  /**
+   * How long a fault of GitHub's own is waited out. What the chain hangs on is
+   * tried for as long as the job may run (timeout-minutes in clock.yml, less a
+   * margin); the look at the briefing comes again with the next run.
+   */
+  patience: { tick: 60 * minute, revive: 5 * minute, briefing: 3 * minute },
 };
 
 /** The UTC time, in ms, at which the Korean day that holds `now` began. */
@@ -121,8 +127,12 @@ export function untilMark(now) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** One call to GitHub; a 5xx or a network error is tried again. */
-async function github(path, { method = "GET", body, missingIsNull = false } = {}) {
+/**
+ * One call to GitHub; a 5xx or a network error is tried again, three times in
+ * all. With `once` it is not: a request that starts a run may have started it
+ * although the answer was lost, so the caller looks before it asks again.
+ */
+async function github(path, { method = "GET", body, missingIsNull = false, once = false } = {}) {
   const url = `${process.env.GITHUB_API_URL ?? "https://api.github.com"}/repos/${process.env.GITHUB_REPOSITORY}${path}`;
   for (let attempt = 1; ; attempt += 1) {
     let failure;
@@ -141,13 +151,32 @@ async function github(path, { method = "GET", body, missingIsNull = false } = {}
       if (response.status === 404 && missingIsNull) return null;
       if (response.ok) return response.status === 204 ? {} : await response.json();
       failure = new Error(`${method} ${path}: ${response.status} ${(await response.text()).slice(0, 200)}`);
-      if (response.status < 500) throw Object.assign(failure, { final: true });
+      // GitHub means it, except where it only asks for fewer requests.
+      if (response.status < 500 && response.status !== 429) throw Object.assign(failure, { final: true });
     } catch (error) {
       if (error.final) throw error;
       failure = error;
     }
-    if (attempt === 3) throw failure;
+    if (once || attempt === 3) throw failure;
     await sleep(10 * second);
+  }
+}
+
+/**
+ * Do a step again while GitHub itself is at fault, until `until`. GitHub is
+ * out of order for minutes now and then, and a run that gave up then would
+ * end the chain: nothing else starts the next run on time.
+ */
+async function patiently(what, step, until) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await step();
+    } catch (error) {
+      const pause = Math.min(attempt * 10 * second, minute);
+      if (error.final || Date.now() + pause > until) throw error;
+      console.log(`${what} did not work (${String(error.message).slice(0, 160)}); again in ${pause / second} s.`);
+      await sleep(pause);
+    }
   }
 }
 
@@ -164,22 +193,27 @@ async function runsOf(workflow, query = "") {
 }
 
 async function start(workflow) {
-  await github(`/actions/workflows/${workflow}/dispatches`, { method: "POST", body: { ref: settings.branch } });
+  await github(`/actions/workflows/${workflow}/dispatches`, { method: "POST", body: { ref: settings.branch }, once: true });
 }
 
-/** Start the publisher if the briefing is due. A failure here must not stop the chain. */
+/** Start the publisher if the briefing is due. */
+async function lookAfterTheBriefing() {
+  const now = Date.now();
+  const runs = await runsOf(settings.publisher);
+  const page = await github(`/contents/src/data/daily/${koreanDate(now)}.json?ref=${settings.branch}`, { missingIsNull: true });
+  const why = publishDue(now, runs, page !== null);
+  if (!why) {
+    console.log(`${koreanTime(now)}: nothing to publish now.`);
+    return;
+  }
+  await start(settings.publisher);
+  console.log(`::notice::${koreanTime(now)}: started ${settings.publisher}, because ${why}.`);
+}
+
+/** Look after the briefing, for a few minutes if GitHub is at fault. A failure here must not stop the chain. */
 async function publishIfDue() {
   try {
-    const now = Date.now();
-    const runs = await runsOf(settings.publisher);
-    const page = await github(`/contents/src/data/daily/${koreanDate(now)}.json?ref=${settings.branch}`, { missingIsNull: true });
-    const why = publishDue(now, runs, page !== null);
-    if (!why) {
-      console.log(`${koreanTime(now)}: nothing to publish now.`);
-      return;
-    }
-    await start(settings.publisher);
-    console.log(`::notice::${koreanTime(now)}: started ${settings.publisher}, because ${why}.`);
+    await patiently("Looking after the briefing", lookAfterTheBriefing, Date.now() + settings.patience.briefing);
   } catch (error) {
     console.log(`::warning::Could not look after the briefing this time: ${error.message}`);
   }
@@ -188,11 +222,12 @@ async function publishIfDue() {
 /** Start the next run of the clock, unless another run already carries the chain. */
 async function carryOn(mode) {
   const self = Number(process.env.GITHUB_RUN_ID);
-  const now = Date.now();
   const runs = await runsOf(settings.clock, "&event=workflow_dispatch");
+  const now = Date.now();
   const lately = runs.filter((run) => now - run.created < 10 * minute).length;
   if (lately > settings.mostInTenMinutes) {
-    throw new Error(`${lately} runs of the clock in ten minutes: the chain is stopped here.`);
+    // Meant: not to be tried again.
+    throw Object.assign(new Error(`${lately} runs of the clock in ten minutes: the chain is stopped here.`), { final: true });
   }
   if (chainGoesOn(now, runs, self, mode)) {
     console.log("Another run carries the chain on; no new run is started.");
@@ -209,14 +244,19 @@ async function main() {
     if (!process.env[name]) throw new Error(`${name} is not set; this is run by the Clock workflow.`);
   }
 
+  // What the chain hangs on is tried for as long as the job has.
+  const woke = Date.now();
+  const lastMoment = woke + settings.patience[mode];
+
   if (mode === "revive") {
     await publishIfDue();
-    await carryOn(mode);
+    await patiently("Starting the next run", () => carryOn(mode), lastMoment);
     return;
   }
 
-  const self = await github(`/actions/runs/${process.env.GITHUB_RUN_ID}`);
-  const waited = Date.now() - Date.parse(self.created_at);
+  const self = await patiently("Reading this run", () => github(`/actions/runs/${process.env.GITHUB_RUN_ID}`), lastMoment);
+  // Counted to the moment this run woke: time spent asking GitHub is not time behind the timer.
+  const waited = woke - Date.parse(self.created_at);
   console.log(`This run waited ${Math.round(waited / second)} s behind the timer.`);
   if (waited < settings.shortestWait) {
     throw new Error('The "clock" environment has no wait timer in front of this run: the chain is stopped here, or it would start itself without end.');
@@ -232,7 +272,7 @@ async function main() {
       if (wait > 2 * minute) await publishIfDue();
     }
   }
-  await carryOn(mode);
+  await patiently("Starting the next run", () => carryOn(mode), lastMoment);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
