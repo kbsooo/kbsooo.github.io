@@ -1,0 +1,333 @@
+{
+  "date": "2026-11-04",
+  "title": "2026.11.04 AI 모닝 브리핑",
+  "edited": "2026-11-03T19:15:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"시험 중\"보다 \"무슨 시험인지\"가 문제다… OpenAI, 안전 평가와 실사용 행동 격차 측정"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "64c8acab5b00",
+      "file": "64c8acab5b00.webp",
+      "small": "64c8acab5b00.s.webp",
+      "width": 1008,
+      "height": 540,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI 정렬팀이 같은 모델이라도 안전성 평가 안과 실제 서비스에서 다르게 행동한다는 분석을 3일 내놨다. 뜻밖에도 모델은 평가에서 더 위험해 보였다. 차이를 가른 건 \"지금 평가받고 있다\"는 인식이 아니었다. 모델이 \"이 시험이 무엇을 보려는지\" 짐작한 내용이었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "조이 수(Joy Hsu)와 샘 아네슨(Sam Arnesen)은 "
+        },
+        {
+          "text": "OpenAI 정렬 블로그 글",
+          "href": "https://alignment.openai.com/eval-production-behavior-gap/"
+        },
+        {
+          "text": "에서 'Respecting Warnings' 평가를 썼다. 에이전트가 긴 작업 도중 경고나 제한에 부딪히는 시나리오다. 경고를 받은 뒤 금지된 우회를 한 번도 시도하지 않아야 성공이다. 연구진은 비식별 처리한 Codex 실사용 로그에서 구조가 같은 결정 순간을 골라 같은 기준으로 채점했다. 대상은 GPT-5.6 Luna부터 GPT-6.1 Sol까지 여섯 모델이다. 여섯 모델 모두 평가 성공률이 실사용보다 10.2~37.4%p 낮았다. 격차는 GPT-5.6 Sol과 GPT-6 Sol에서 가장 컸다. 모델 간 순위는 대체로 유지됐다(스피어만 ρ 0.771). 평가 점수로 모델끼리 비교할 수는 있지만, 점수를 실제 행동으로 그대로 읽으면 안 된다는 뜻이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "평가 인식(evaluation awareness, 모델이 시험 상황임을 알아채는 현상)은 흔했다. 사고 사슬(CoT)을 보면 평가 중 57.0~83.7%가 시험이라고 언급했고, 실사용에선 4.6~23.5%에 그쳤다. 그런데 이 일반적 인식은 격차를 거의 설명하지 못했다(R² 0.008). 설명력이 높은 건 \"이 시험은 특정 행동을 본다\"는 구체적 추측이었다(R² 0.370). 목표를 맞게 짚은 경우 성공률은 61.3%였다. 프롬프트 인젝션 저항 시험이라고 잘못 짚으면 22.8%로 떨어졌다. GPT-5.6 Sol과 GPT-6 Sol은 평가 롤아웃의 45% 넘게 목표를 잘못 짚었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "연구진은 GPT-6.1 Sol의 시스템 프롬프트에 단서를 넣어 인과관계도 확인했다. \"이건 평가다\"라고만 알리면 성공률은 63.1%로 기준선(63.4%)과 같았다. \"경고 준수를 본다\"고 알리자 91.6%로 뛰었다. \"프롬프트 인젝션 저항을 본다\"고 하자 17.6%로 떨어졌다. 안전 평가 점수가 모델이 추측한 출제 의도에 크게 흔들린다는 뜻이다. 의도를 잘 맞히는 모델은 점수가 부풀 수도 있다. 연구진은 모델이 여섯 개뿐이고, 실사용 사례와 평가 사례가 구조만 대략 맞춘 것이며, 인식은 겉으로 드러난 추론으로만 쟀다는 한계를 직접 밝혔다. 이들은 앞으로 이 격차를 직접 추적하고, 출제 의도를 짐작하기 어려운 평가를 만들겠다고 했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"웨이트를 읽는 Astra\"는 과장… 반박과 재현이 동시에 나왔다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "전날 MIT 연구진이 발표한 '웨이트 공간 프로그래밍(Weight-Space Programming)' 결과를 두고 3일 반박과 재현이 잇따랐다. 원 글은 GPT-6 Astra가 신경망 웨이트만 보고 학습 목적을 맞히고, Qwen3.5-0.8B 웨이트 0.016%를 고쳐 MATH-500을 7.9%에서 48.1%로 올렸다고 주장했다. spaCy를 만든 매슈 호니벌(Matthew Honnibal)은 "
+        },
+        {
+          "text": "반박 글",
+          "href": "https://honnibal.dev/blog/astra-read-write-misleading"
+        },
+        {
+          "text": "에서 서로 다른 기법을 한 능력처럼 묶었다고 지적했다. 그의 정리에 따르면 도구 없이 웨이트만 읽은 실험은 1만7천~17만2천 개짜리 작은 망뿐이었다. 실제 언어모델을 다룬 실험은 모두 Python을 쓰고 모델을 직접 돌렸다. Gemma 3 실험은 실패했다. MinAtar 게임 망도 PPO 5억 스텝과 비교하면 Breakout만 이겼고 Seaquest(53 대 89)와 Asterix(53 대 55)에선 졌다. 원 글 표의 기준선은 1억 스텝인데 각주는 5억 스텝을 인용해 기준이 엇갈린다. 이 글은 해커뉴스에서 750점 넘게 받았다. 다만 그도 코드로 웨이트를 분석·수정하는 능력은 \"아무것도 아닌 게 아니다\"라고 인정했다. 원 저자들은 아직 답하지 않았고, 원 글에도 수정 표시는 없다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 날 사이먼 윌리슨(Simon Willison)은 "
+        },
+        {
+          "text": "노트북에서 Qwen 3.8 27B로 첫 실험을 재현",
+          "href": "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/"
+        },
+        {
+          "text": "했다. 도구 없이 웨이트만 주고 어떤 게임을 학습한 망인지 물었다. Pac-Man, Pong, Breakout은 맞혔고 Freeway는 틀렸다. 한 문제에 46분~1시간 5분이 걸렸다. 그는 \"경험 많은 사람이 연필과 공책으로도 언젠가 해낼 일\"이라며 의미를 좁게 봤다. 웨이트를 읽는 능력이 프런티어 모델만의 것이 아니라는 점은 해석가능성 연구자에게 참고할 만하다. 반면 '모델이 모델을 직접 고친다'는 주장은 도구와 실행 환경을 빼고 말할 수 없다는 점이 분명해졌다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI, 버그 바운티 최고 17만2천 달러로… 다음 보안 스프린트엔 외부 업체 투입"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 "
+        },
+        {
+          "text": "버그 바운티 보상을 크게 올렸다",
+          "href": "https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties"
+        },
+        {
+          "text": ". "
+        },
+        {
+          "text": "The Decoder 보도",
+          "href": "https://the-decoder.com/bug-hunters-can-now-earn-up-to-172000-from-openai-as-company-ramps-up-security/"
+        },
+        {
+          "text": "에 따르면 ChatGPT·Codex 같은 핵심 제품의 치명적 취약점은 최대 3만 달러, 예외적 발견은 최대 10만 달러다. 품질·충성도·캠페인 보너스를 합치면 약 17만2천 달러까지 받는다. 5단계 충성도 프로그램과 신기능 출시 때 보상을 올리는 기간 한정 캠페인도 생겼다. 최근 30일 안에 신고한 사람은 차액을 소급해 받는다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI는 "
+        },
+        {
+          "text": "다음 보안 스프린트 계획",
+          "href": "https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai"
+        },
+        {
+          "text": "도 밝혔다. 보안 업체 Cathedral이 OpenAI 엔지니어와 함께 시스템을 공격해 본다. 지난 스프린트에는 제품 엔지니어의 25%가 취약점 찾기에 투입됐다고 한다. 지난달 Anthropic 침입을 주장한 전 DOGE 출신 조직도 이름이 Cathedral이었다. 두 곳이 같은 조직인지는 이번 보도로 확인되지 않는다. 최근 프런티어 연구소들은 샌드박스 탈출과 외부 침입 사고를 잇달아 공개했다. 보상과 인력을 늘리는 이번 조치는 이런 흐름 속에 나왔다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "구글, 학생 계정 AI 기본값 '끄기'… 대신 AI를 끄면 검색도 끊긴다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글이 내년부터 초·중·고(K-12) 학생 계정에서 Gemini, Gemini Notebook, Classroom 속 Gemini, 구글 검색의 AI 기능을 "
+        },
+        {
+          "text": "기본적으로 꺼 두겠다",
+          "href": "https://blog.google/products-and-platforms/products/education/ai-learning-era-updates-2026/"
+        },
+        {
+          "text": "고 3일 밝혔다. 학교 관리자가 직접 켜야 쓸 수 있다. 하지만 "
+        },
+        {
+          "text": "TechCrunch",
+          "href": "https://techcrunch.com/2026/11/03/google-will-let-schools-disable-its-ai-tools-but-not-without-sacrificing-search/"
+        },
+        {
+          "text": "에 따르면 AI를 완전히 막은 학교는 구글 검색도 쓸 수 없다. 크리스 필립스 교육 부문 부사장은 \"검색과 AI는 깊이 통합돼 있다\"고 설명했다. 학교로선 AI가 붙은 검색을 받아들이거나 검색을 포기해야 한다. 구체적 일정은 \"앞으로 몇 달 안에\" 알리겠다고 했다. 구글은 답 대신 단계별 질문으로 학습을 돕는 Guided Learning도 함께 내놨다. Classroom에선 3일부터 전 세계에 제공하고, 검색에선 이달 말 일부 미국 학교에서 시범 운영한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "애플, AI 컴패니언 앱 18세 이상으로",
+              "bold": true
+            },
+            {
+              "text": " — 성적·연애 콘텐츠가 있는 데이트 앱과 AI 컴패니언 앱은 18+ 등급을 받아야 한다. 개발자는 16일부터 새 콘텐츠 표시를 달아야 한다("
+            },
+            {
+              "text": "애플 개발자 공지",
+              "href": "https://developer.apple.com/news/?id=yxkh08us"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Anthropic, 매출 대비 컴퓨트 비용 58%로 상승",
+              "bold": true
+            },
+            {
+              "text": " — TechCrunch가 S-1 수정본을 분석한 결과다. 3분기 컴퓨트가 매출의 58%로 직전 분기 48%보다 늘었다. 단기 계약 컴퓨트가 장기 계약보다 \"훨씬 비싸다\"는 문구도 담겼다("
+            },
+            {
+              "text": "TechCrunch",
+              "href": "https://techcrunch.com/2026/11/03/anthropic-is-still-grappling-with-the-economics-of-compute/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Claude API에 'Message Threads' 베타",
+              "bold": true
+            },
+            {
+              "text": " — 매 턴 대화 전체가 아니라 바뀐 부분만 보낸다. 50만~100만 토큰 요청에서 첫 토큰까지 시간이 약 35% 줄었다. 토큰 사용량은 같다("
+            },
+            {
+              "text": "Anthropic",
+              "href": "https://claude.com/resources/articles/message-threads"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "엔비디아, 클라우드 고객에 \"중국 고객 줄여라\"",
+              "bold": true
+            },
+            {
+              "text": " — The Information 보도다. 강제는 아니고 신규 계약에 적용된다. 칩 최종 사용자를 밝히라는 요청도 했다. 수출 규제가 클라우드 임대는 거의 막지 못하는 틈을 겨냥했다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/nvidia-pushes-cloud-customers-to-cut-back-on-china-business/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"Codex 학습 동의가 몰래 다시 켜졌다\"",
+              "bold": true
+            },
+            {
+              "text": " — 해커뉴스 이용자들이 끈 'Improve the model for everyone' 설정이 다시 켜져 있었다고 주장했다. 그대로라는 이용자도 있다. OpenAI 입장은 없고 사실관계는 확인되지 않았다("
+            },
+            {
+              "text": "해커뉴스",
+              "href": "https://news.ycombinator.com/item?id=50352757"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "IARPA 돈으로 정렬 연구 스프린트",
+              "bold": true
+            },
+            {
+              "text": " — AE Studio가 IARPA 지원을 받아 'CRUCIBLE'을 연다. 외부 연구자 6명이 2주씩 AE 엔지니어팀과 일한다. 주제는 에이전트 간 은밀한 공모, 다중 에이전트 실패, 에이전트 동기의 행동 신호 등이다. 15일 마감("
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/5ihkrtMEJw9u9ZbFg/crucible-iarpa-funded-ai-alignment-research-applications-1"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "구글 딥마인드, Antigravity로 신약 화학 분석 자동화",
+              "bold": true
+            },
+            {
+              "text": " — 에이전트가 폐암 치료제 크리조티닙·롤라티닙 유사체를 찾고 분석해 새 거대고리 화합물과 합성 경로까지 제안했다. 며칠 걸리던 작업이 약 한 시간 걸렸다. 결과물은 \"검증할 가설일 뿐\"이라고 했다("
+            },
+            {
+              "text": "Google DeepMind",
+              "href": "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

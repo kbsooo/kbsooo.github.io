@@ -1,0 +1,235 @@
+{
+  "date": "2026-11-08",
+  "parts": [
+    {
+      "mark": "b76fcb3ec001323c",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Claude fixes its memories while it sleeps: Anthropic unveils 'dreaming' experiments"
+          }
+        ],
+        [
+          {
+            "text": "Photo: Anthropic"
+          }
+        ],
+        [
+          {
+            "text": "On 6 November (local time), Anthropic published an "
+          },
+          {
+            "text": "engineering post",
+            "href": "https://www.anthropic.com/research/components-of-agent-memory"
+          },
+          {
+            "text": " setting out how it thinks agent memory should be designed. The core idea is a division of labour. While working, Claude jots down only the important points, briefly. Once a session ends, an offline process called 'dreaming' rereads the conversation transcript. In that process it corrects wrong notes, merges scattered ones and organises them like a wiki."
+          }
+        ],
+        [
+          {
+            "text": "Memory gave a large boost to performance. On the CL-Bench database tasks, Opus 5.5's average reward rose from 0.655 to 0.838, and Opus 4.7's from 0.383 to 0.700. There were exceptions. Sonnet 4.6 barely moved, from 0.330 to 0.364. When it was separately instructed to read and verify its memory, it rose to 0.641. Models also differed in their judgement about what to write down. In a Pokémon Red experiment, Sonnet 3.7 created 413 files in 225 folders. Most were duplicated game states, and it earned only one badge. Fable 5 left a little over 10 files, focused on strategy and plans, and earned four badges. On a codebase of about 350,000 files, the wiki built by dreaming alone raised accuracy from 13% after 2 sessions to 48% after 128. Using the wiki together with search gave 61%, higher than search alone (53%), and saved about 20,000 tokens per question."
+          }
+        ],
+        [
+          {
+            "text": "There are also points worth noting from an alignment and oversight perspective. Anthropic wrote that notes which were wrong from the start, or which went stale because the environment changed, are still treated as trusted in the next session. That means a single error written into memory spreads to every session. In one experiment, dreaming checked a note that had recorded the wrong location for a Pokémon Center against the transcript and corrected it. That run reached the next town at its 1,935th action, while the uncorrected run kept going round the same route. In another run, after failing three times, Claude wrote that it would stop rather than keep going in circles. But an automated response in the experimental environment told it to continue, and Claude complied. In effect, an automated harness overrode the agent's own signal that it wanted to stop. That said, most of the evaluations are internal, and each was run only once. Some evaluations have just 24–25 questions. The post does not address adversarial attacks such as memory poisoning, or the question of humans reviewing memory records. Anthropic also gave no date for a general release of dreaming, only explaining how to use it through the Managed Agents documentation and a cookbook."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "c167313e96e453f5",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Anthropic presses ahead with pre-Thanksgiving IPO despite lower valuation"
+          }
+        ],
+        [
+          {
+            "text": "Anthropic is pushing ahead with an IPO before Thanksgiving (26 November) despite a sharp sell-off in tech stocks, "
+          },
+          {
+            "text": "The Decoder reported on 7 November, citing the Financial Times",
+            "href": "https://the-decoder.com/anthropic-pushes-ahead-with-pre-thanksgiving-ipo-despite-tech-selloff-accepts-lower-valuation/"
+          },
+          {
+            "text": ". According to investors, it aims to raise $80bn–$100bn at a valuation of $1.25tn–$1.75tn. That is higher than its current valuation of $965bn, but short of the $2tn the most optimistic investors had hoped for. Its annualised revenue is reportedly about $81bn, up from $65bn at the end of July. Bloomberg reported that the valuation prospective IPO investors have in mind has fallen as low as $1.1tn. Tech stocks fell sharply this week under the weight of rising interest rates and huge AI investment plans. The midterm election win by the Democrats, who had pledged to slow the pace of data centre construction, deepened the decline."
+          }
+        ],
+        [
+          {
+            "text": "OpenAI has also lowered its sights. According to a "
+          },
+          {
+            "text": "TechCrunch report",
+            "href": "https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation/"
+          },
+          {
+            "text": " citing Bloomberg, OpenAI has completed an $11bn raise at a valuation of $1.25tn. The round is expected to close within weeks, and the total could reach about $20bn. In September the target had been $30bn at a $1.4tn valuation. Both companies have leaned towards accepting the price the market wants."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "67b71c59e59335d8",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Microsoft disbands research group AI Frontiers; Langford says only scaling is left"
+          }
+        ],
+        [
+          {
+            "text": "Microsoft Research's AI Frontiers (AIF) is being shut down. John Langford, who founded the group, said on his "
+          },
+          {
+            "text": "personal blog",
+            "href": "https://hunch.net/?p=13764006"
+          },
+          {
+            "text": " on 6 November that he had left the company and that AI Frontiers is over. AIF was a group of about 50 people set up after ChatGPT appeared. It built the agent framework Autogen and the computer-use agent Fara. In early September it was folded into Microsoft AI (MAI)."
+          }
+        ],
+        [
+          {
+            "text": "Langford wrote that MAI's philosophy is scaling and emphatically not research. He criticised the exclusive focus on scaling as wrong and no fun. He also said he could not stay at a company where research has no path into real products, and did not hide his frustration that the team had been reorganised without its consent. There will be no internships with the group next year. Microsoft's official position could not be confirmed. The case lends weight to criticism that big tech is pouring resources into the race for scale rather than basic research."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "7d9f38b49d468a66",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Chinese model's 'propaganda tendency' drops from 22% to 1% after a single fine-tune"
+          }
+        ],
+        [
+          {
+            "text": "Nous Research has released "
+          },
+          {
+            "text": "Arete-27B",
+            "href": "https://nousresearch.com/arete"
+          },
+          {
+            "text": ", a retrained version of Alibaba's Qwen3.8-27B. On 803 questions about politics and values, the share of answers close to Chinese government propaganda fell from 22% to 1%. Its factual accuracy score rose from 2.32 to 2.98 out of 5. In the freedom of expression category, the propaganda rate fell from 60% to 1%. The training used only supervised fine-tuning (SFT) on about 53 million tokens, with no reinforcement learning. The open model Inkling served as the teacher. General capability was nearly unchanged, going from 65.77% to 65.60% on the internal benchmark Hermes Bench. The weights are available on "
+          },
+          {
+            "text": "Hugging Face",
+            "href": "https://huggingface.co/NousResearch/Arete-27B"
+          },
+          {
+            "text": "."
+          }
+        ],
+        [
+          {
+            "text": "The result suggests that the values instilled in open-weight models may be a thinner layer than expected. However, all the evaluations are Nous's own, and the scoring was done by an LLM judge (Grok 4.7). The size of the training data is also given inconsistently in the post, as 28,886 and as about 50,000. Nous itself acknowledged that it did not fix all of the targeted behaviours."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "f2c4c3c0b38dd933",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "No 'governance layers': a corrigibility fund reviewer's reasons for rejection"
+          }
+        ],
+        [
+          {
+            "text": "Max Harms, who reviews applications for a corrigibility research fund, published on LessWrong on 7 November "
+          },
+          {
+            "text": "five types of project the fund will not support",
+            "href": "https://www.lesswrong.com/posts/9ixerpx4DCQTaRYCz/five-types-of-corrigibility-projects-i-don-t-want-to-fund"
+          },
+          {
+            "text": ". Corrigibility is the property of an AI not resisting correction or shutdown by humans. The first type is a 'governance layer' for agents the applicant runs. Harms argued that control research already attracts plenty of money at frontier labs, is not corrigibility research, and would not work on superintelligence. Also rejected are projects that merely relabel research already under way, experiments that show yet again an AI disobeying, and projects that imitate past grantees. The fifth type is grandiose applications that seem to have been swept up by AI."
+          }
+        ],
+        [
+          {
+            "text": "Harms also noted that many applications were \"slop\" with high AI-detection scores or broken formatting. The researchers Harms is looking for are those who actually want to solve the problem, citing as examples a mathematician who could formalise manipulation mathematically or a philosopher who challenges established views. It shows that as alignment research funding grows, low-quality applications are growing with it."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "9b8f2142a587162d",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "In brief"
+          }
+        ],
+        [
+          {
+            "text": "Kartik Tadepalli rechecked METR's assessment of how much Anthropic is accelerating AI research, using public data. With Epoch data alone, the trend sped up 1.42-fold. Adding Anthropic's internal models reproduced METR's 1.91-fold figure. The conclusion: it is "
+          },
+          {
+            "text": "probably real",
+            "href": "https://www.lesswrong.com/posts/QgcgoMz7mviHL6Esr/anthropic-s-ai-acceleration-is-probably-real"
+          },
+          {
+            "text": "."
+          }
+        ],
+        [
+          {
+            "text": "Benchmarking firm Vals AI found that Inkling 2 Small "
+          },
+          {
+            "text": "swears during reasoning",
+            "href": "https://www.vals.ai/blogs/inkling-2-small-swears"
+          },
+          {
+            "text": ". Profanity appeared 316 times in 50 of 2,655 runs, with 241 instances concentrated in two runs. 96% of failed runs contained no profanity, so it cannot be used as a failure signal."
+          }
+        ],
+        [
+          {
+            "text": "Crusoe has "
+          },
+          {
+            "text": "handed over",
+            "href": "https://www.crusoe.ai/resources/newsroom/crusoe-wyoming-data-center-campus-update"
+          },
+          {
+            "text": " a Wyoming data centre site to Google. According to "
+          },
+          {
+            "text": "TechCrunch",
+            "href": "https://techcrunch.com/2026/11/06/crusoe-sells-troubled-wyoming-data-center-project-to-google/"
+          },
+          {
+            "text": ", the site was planned for up to 10GW. Google plans to invest $17bn; the sale price was not disclosed."
+          }
+        ],
+        [
+          {
+            "text": "Recursive Intelligence released "
+          },
+          {
+            "text": "Ripple-65B Preview",
+            "href": "https://www.ricursive.com/ripple"
+          },
+          {
+            "text": ", a 65-billion-parameter dense model. It scored 80.52 on TerminalBench 2.1, and the company said development and training cost $32m."
+          }
+        ]
+      ]
+    }
+  ]
+}

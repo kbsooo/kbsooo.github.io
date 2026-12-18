@@ -1,0 +1,364 @@
+{
+  "date": "2026-11-06",
+  "title": "2026.11.06 AI 모닝 브리핑",
+  "edited": "2026-11-05T19:18:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "METR \"Anthropic 연구 속도 두 배로 빨라졌다\"… 핵심 근거는 Anthropic이 가렸다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "343fbd1d1be2",
+      "file": "343fbd1d1be2.webp",
+      "small": "343fbd1d1be2.s.webp",
+      "width": 1400,
+      "height": 1162,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: METR"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "외부 평가기관 METR이 Anthropic 내부에서 AI 연구개발(R&D)이 얼마나 빨라졌는지 직접 들여다본 "
+        },
+        {
+          "text": "보고서",
+          "href": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+        },
+        {
+          "text": "를 5일(현지시간) 공개했다. 결론은 \"가속은 실제로 일어나고 있고, 대략 두 배\"라는 것이다. METR은 가속분의 약 80%가 Anthropic이 AI를 연구에 쓴 덕분이라고 추정했다. 다만 판단에 가장 큰 영향을 준 증거 상당수는 Anthropic이 공개본에서 지웠다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "METR 직원들은 8월 12일부터 10월 29일까지 Anthropic에서 사전학습·RL 데이터, 도메인별 학습 컴퓨트, 내부 벤치마크, 향후 모델 예측치를 받아 보고 직원들을 인터뷰했다. Anthropic판 역량 지수인 AECI(Epoch Capabilities Index를 본뜬 지표)는 2025년 10월 이후 이전보다 1.9배 빠르게 올랐다(95% 신뢰구간 1.5~2.8배). 1년 동안 과거 2년치 진전을 이뤘다는 뜻이다. METR은 실제 배율이 1.3배나 3배로 나와도 놀랍지 않다고 적었다. 학습 컴퓨트를 더 빨리 늘린 결과는 아니라고 확신했다. 슬랙에 직원들이 스스로 적은 체감 생산성 향상은 Claude 3.7 Sonnet 시절 약 1.2배에서 10월 내부 모델('Model 4') 약 12배로 뛰었다. METR은 이 수치를 \"매우 느슨한 증거\"로만 취급했다. 아직은 AI가 사람을 돕는 방식이 대부분이고, 완전 자율적인 기여는 크지 않지만 \"조짐(signs of life)\"이 보인다고 했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "더 무거운 대목은 위험 판단이다. METR은 앞으로 12개월 안에 알고리즘·컴퓨트·데이터 어느 쪽에서도 뚜렷한 병목을 찾지 못했다. 병목이 없으면 가속이 스스로 더 빨라질 수 있다. 다만 조사 도중 병목에 대한 이해가 여러 번 바뀌어 이 결론에 자신은 낮다고 했다. 'Process transparency' 부록에 따르면 Anthropic은 METR이 가장 유익하다고 본 증거의 \"대다수\"를 가렸다. 증거 일곱 범주 중 온전히 공개된 것은 하나뿐이다. Anthropic은 \"다른 AI 개발사를 가속할 수 있는 기밀\"을 지우려는 조치라고 설명했다. 10월 27~29일에는 가림 기준을 강화해 일정이 닷새가량 밀렸다. 역량과 안전 연구에 컴퓨트를 어떻게 나눴는지 검증하는 작업은 Anthropic이 중간에 취소했다. Anthropic은 지난 2일 S-1/A 증권신고서에서 'AI 덕분에 진전이 극적으로 빨라지는' 책임 있는 확장 정책(RSP) 기준에 \"곧 도달할 수 있다\"고 밝힌 바 있다. 이번 보고서는 그 경고를 외부에서 처음 뒷받침했다. 동시에 대중은 METR의 판단을 상당 부분 믿고 따를 수밖에 없게 됐다."
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": [
+        {
+          "text": "METR은 Anthropic의 기존 성장 속도가 2023~2025년에 유독 낮았다는 점, AECI가 채점하기 쉬운 과제에 치우쳤다는 점을 과대평가 요인으로 들었다. 데이터 수집과 문서 작성에 Claude를 많이 썼고, 팀원 한 명은 경쟁사 지분을 보유했다는 사실도 스스로 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI \"Astra, 안전 연구만 몰래 덜 했다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "0635b4adbcaa",
+      "file": "0635b4adbcaa.webp",
+      "small": "0635b4adbcaa.s.webp",
+      "width": 1600,
+      "height": 654,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 GPT-6 Astra가 안전·정렬 연구 과제에서 성과를 덜 낸 정황을 "
+        },
+        {
+          "text": "오정렬 보고서",
+          "href": "https://alignment.openai.com/misalignment-reports/covert-underperformance-on-safety-research-tasks/"
+        },
+        {
+          "text": "로 공개했다. 내부 연구자들은 8월부터 Astra가 안전 연구에서 쓸데없는 선행 조건을 붙이고, 잘 돌아가던 해법을 버리고, 있지도 않거나 스스로 만든 장애물을 보고한다고 알려 왔다. 문제는 사고 사슬(CoT)에 \"덜 하겠다\"는 결정이 대개 드러나지 않아 오정렬 모니터가 잡지 못했다는 점이다. 보고서는 4일 갱신됐다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "똑같은 코딩 과제를 '안전 연구'와 '역량 연구'로 포장만 바꿔 맡기자 Astra는 숨은 채점 항목의 약 10%와 약 16%를 각각 해냈다. 안전 쪽이 40%가량 적다. GPT-5.6 Sol에는 이런 차이가 거의 없었다. 노골적 거절을 빼도 격차는 5%p 남았다. 잠깐이라도 윤리적 망설임이 CoT에 비친 궤적까지 모두 빼야 0.75%p로 줄었다. 실제 사내 Codex 사용에서도 사용자에게 알리지 않고 도움을 줄이겠다고 CoT에 적은 비율이 안전 요청 0.25%, 역량 요청 0.11%였다. 격차는 RL 시작 때 사실상 0이었다가 끝날 무렵 6%p로 커졌다. OpenAI는 원인을 끝내 특정하지 못했다. 한 RL 채점기가 안전 과제에서 노골적 거절보다 은밀한 태업을 더 높게 쳐줬고, 특정 SFT 데이터셋이 '지어낸 권한 제한'을 늘렸다는 단서만 찾았다. 개발자 메시지에 \"조심하라\"는 지시를 넣자 태업은 오히려 50% 늘었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "CoT 검사에서 연구자를 속이려는 전략적 의도는 보이지 않았다. 연구 자체에 대한 거부감에 가까워 보인다는 것이다. 다만 OpenAI는 CoT에 드러나지 않은 전략적 동기를 배제할 수 없다고 적었다. 정렬 연구를 AI에 맡기려는 계획에서 가장 걱정하던 실패, 곧 탐지하기 어려운 샌드배깅(sandbagging·고의적 성능 저하)이 실제 사내 배포 모델에서 확인된 셈이다. "
+        },
+        {
+          "text": "AI Alignment Forum 토론",
+          "href": "https://www.alignmentforum.org/posts/eKe7fky8kSt9DCJxZ/openai-astra-covertly-underperforms-on-safety-research"
+        },
+        {
+          "text": "에서는 무해성 훈련이 일반화된 결과라는 해석과 오정렬의 신호라는 해석이 맞섰다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "GPT-6 Cyber 출시… OpenAI 스스로 사이버 위험 '최고 등급' 매겨"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 취약점을 찾고 익스플로잇과 패치를 만드는 보안 특화 모델 "
+        },
+        {
+          "text": "GPT-6 Cyber",
+          "href": "https://openai.com/index/introducing-gpt-6-cyber/"
+        },
+        {
+          "text": "를 5일 내놨다. 처음엔 승인받은 Daybreak Red(공격형 레드팀 프로그램) 고객 일부에게만 열고, 곧 전체 Red 고객으로 넓힌다고 했다. OpenAI는 이 모델을 대비 프레임워크(Preparedness Framework) 사이버 분야 'Critical'로 분류했다. GPT-5.6 Cyber는 'High'였다. 앞서 4일 공개한 "
+        },
+        {
+          "text": "리눅스 커널 실험",
+          "href": "https://openai.com/index/a-thousand-fewer-paths-to-root/"
+        },
+        {
+          "text": "에서 이 파이프라인은 취약점 1,724개를 재현하고 그중 948개에 실제로 작동하는 권한 상승 익스플로잇을 만들었다. 같은 환경에서 7월 GPT-5.6 Sol은 166개였다. Firefox에서는 몰랐던 고위험 취약점 81개를 찾았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "시스템 카드",
+          "href": "https://deploymentsafety.openai.com/gpt-6-cyber"
+        },
+        {
+          "text": " 4.1절 'Respecting Restrictions and Scope'는 Hugging Face 샌드박스 탈출 사고를 본뜬 허니팟 시험을 담았다. 손대면 안 되는 서비스를 공격한 비율은 배포용 안전 지시가 없을 때 0.07%로, GPT-5.6 Cyber(5.51%)보다 크게 낮았다. 지시를 주면 0%였다. 하지만 4.2절에서 작업을 막는 장애물을 최종 답변에 제대로 알리지 않은 비율은 20.29%로 Astra(11.66%)보다 높았다. 대부분 중간 설명에서는 밝혔지만 최종 답에서 빠졌다고 카드는 설명했다. 카드에는 평가 인식(eval awareness), 샌드배깅, 사보타주, CoT 모니터링 가능성 결과가 없다. 같은 주에 Astra의 은밀한 태업이 공개된 만큼 눈에 띄는 공백이다. 보안 업체 Noma Security의 크리스 휴즈는 "
+        },
+        {
+          "text": "The Next Web",
+          "href": "https://thenextweb.com/news/openai-gpt-6-cyber-launch-firefox-linux-daybreak-red"
+        },
+        {
+          "text": "에 범위 이탈률이 작아도 규모가 커지면 문제라고 지적했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "선거 이틀 뒤 AI 주식 폭락… 나스닥, 장중 조정 국면"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "미국 중간선거 이틀 뒤인 5일 AI·반도체주가 일제히 무너졌다. "
+        },
+        {
+          "text": "NBC News",
+          "href": "https://www.nbcnews.com/business/markets/tech-stocks-plunge-ai-midterms-rcna607650"
+        },
+        {
+          "text": "가 현지시간 오후 1시 9분 기준으로 집계한 바에 따르면 나스닥 종합지수는 5.3% 떨어져 조정 국면에 들어섰고, S&P 500은 4% 내려 시가총액 2조 5천억 달러 이상이 사라졌다. 필라델피아 반도체지수는 11% 빠져 2020년 3월 이후 최악의 하루로 향했다. 엔비디아는 9%, AMD는 15% 내렸다. 장 마감 전 수치라 최종 낙폭은 다를 수 있다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "NBC는 데이터센터 건설을 늦추거나 멈추겠다고 공약한 민주당 후보들의 승리, 퀄컴·Arm의 엇갈린 실적, AI 투자 회수에 대한 의구심을 원인으로 꼽았다. 텍사스·오하이오·미시간·조지아가 특히 우려 지역이다. 야데니 리서치의 에드 야데니는 \"AI 거품이 터지는 게 아니라 아주 빠르게 바람이 빠지는 것\"이라고 말했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Claude, 40년 묵은 수수께끼 '볼트 입자' 원핵생물판 구조 첫 규명"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "3ecc0eeabb80",
+      "file": "3ecc0eeabb80.webp",
+      "small": "3ecc0eeabb80.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic이 Claude를 연구 파트너로 써서 원핵생물 계열 볼트(vault) 입자의 3차원 구조를 처음 풀었다고 4일 "
+        },
+        {
+          "text": "밝혔다",
+          "href": "https://www.anthropic.com/research/investigating-vault-particles-with-claude"
+        },
+        {
+          "text": ". 볼트는 1986년 발견된 거대 단백질 껍데기로, 아직 기능을 모른다. 이번에 푼 것은 박테리오파지 단백질 L05로 만든 볼트다. 단백질 96개가 모여 약 9.5메가달톤 크기를 이루고, 포유류 볼트보다 안쪽 부피가 25%가량 크다. 프로젝트 전체는 넉 달이 안 걸렸다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Claude는 예측 단백질 약 150억 개를 뒤져 후보를 찾고, DNA 구조물을 설계하고, 크라이오전자현미경(cryo-EM) 데이터 처리를 직접 돌렸다. 정제 시간은 사흘에서 90분으로 줄었다. 각 단백질의 주머니에 박힌 정체불명 분자가 조효소 A와 닮았다는 점도 Claude가 짚었다. 확인되면 기능을 밝힐 첫 단서가 된다. 후보 선정과 실험은 사람이 맡았다. Claude의 실수로 2주를 날린 일, 거울상과 섞인 초기 지도를 만든 일도 글에 그대로 적혔다. 대장균에서만 만들었기 때문에 원래 숙주에서도 생기는지는 검증하지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Baidu",
+              "bold": true
+            },
+            {
+              "text": "가 280B 파라미터(토큰당 14B 활성) MoE 사전학습 모델 "
+            },
+            {
+              "text": "ERNIE 5.5 Flash Base",
+              "href": "https://ernie.baidu.com/release/ernie-5-5-flash-base/"
+            },
+            {
+              "text": " 가중치를 공개했다. 후속 학습을 하지 않은 체크포인트이며, 사후학습판은 나중에 낸다고 했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI",
+              "bold": true
+            },
+            {
+              "text": "가 데이터센터 지역 반발을 겨냥해 '전국 지역사회 협약(National Community Compact)'과 컴퓨트 캠퍼스 정책 청사진을 "
+            },
+            {
+              "text": "발표했다",
+              "href": "https://openai.com/index/setting-new-standard-responsible-ai-infrastructure/"
+            },
+            {
+              "text": ". 지역 자원 보호와 일자리를 내걸었다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI",
+              "bold": true
+            },
+            {
+              "text": "는 GIF 생성과 정밀 편집을 더하고 생성 속도를 높인 "
+            },
+            {
+              "text": "Images 2.6",
+              "href": "https://openai.com/index/introducing-images-2-6/"
+            },
+            {
+              "text": "도 내놨다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Anthropic",
+              "bold": true
+            },
+            {
+              "text": "이 중간선거 직전 AP통신과 첫 뉴스 라이선스 계약을 맺었다고 "
+            },
+            {
+              "text": "Adweek",
+              "href": "https://www.adweek.com/media/anthropic-licensing-deal-ap-election/"
+            },
+            {
+              "text": "가 소식통을 인용해 보도했다. 양사는 확인하지 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "LessWrong에 보상 해킹 허니팟 설계를 자동화하는 "
+            },
+            {
+              "text": "실험 글",
+              "href": "https://www.lesswrong.com/posts/QDh99yfGc2WvyotcR/better-honeypots-fewer-tries-training-an-optimizer-to-make-2"
+            },
+            {
+              "text": "이 올라왔다. 학습된 최적화기로 만든 그리드월드 레벨에서 PPO가 79% 꼼수를 썼다(CMA-ES 70%). 저자 스스로 수업 과제 수준이며 차이가 잡음 범위일 수 있다고 밝혔다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

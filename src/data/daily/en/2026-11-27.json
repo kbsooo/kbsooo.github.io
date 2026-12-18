@@ -1,0 +1,584 @@
+{
+  "date": "2026-11-27",
+  "parts": [
+    {
+      "mark": "6a817e82459e2bdc",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Claude shrinks a 17-million-line Lean proof of the Riemann hypothesis to 1/150th of its size"
+          }
+        ],
+        [
+          {
+            "text": "Photo: riemann-rev (Bartosz Naskręcki) / GitHub"
+          }
+        ],
+        [
+          {
+            "text": "Anthropic researcher Luke Sernau "
+          },
+          {
+            "text": "published on GitHub",
+            "href": "https://github.com/lsernau/grh-lean"
+          },
+          {
+            "text": ", early on 26 November, a new Lean proof of the Riemann hypothesis (RH) and of the generalised Riemann hypothesis (GRH) for Dirichlet L-functions. It is a rewrite of the 17.4-million-line proof that Levent Alpöge released with Claude on 20 November. The README describes it as a short version made together with colleagues at Anthropic and with Claude. The copyright holder is Anthropic."
+          }
+        ],
+        [
+          {
+            "text": "There are two versions. The \"readable\" version is about 300,000 lines, and the \"compressed\" version about 76,000 lines (code only, excluding comments and blank lines). The \"229-fold reduction\" cited in the press compares two numbers measured in different units. Counted on the same basis, in physical lines, the proof went from 17.4 million lines to 112,827, a reduction of about 150-fold. This calculation appears in a summary note from mathematician Bartosz Naskręcki's riemann-rev project. The core argument needed only for this proof is 24,850 lines and 1,571 theorems. The remaining 51,280 lines transcribe existing theory not yet in Mathlib (class field theory, p-adic Hodge theory, Shimura varieties and so on). The original proof required a high-end server. The new version builds in one to two hours on a PC with 12 cores and 24GB of memory. According to the note, the compression work itself took a few days."
+          }
+        ],
+        [
+          {
+            "text": "Verification is moving quickly. Andrew Sutherland of MIT ran checks with Claude Code. Sutherland "
+          },
+          {
+            "text": "recorded on a verification page",
+            "href": "https://math.mit.edu/~drew/shortgrh"
+          },
+          {
+            "text": " that both versions use only the three standard axioms, pass the independent kernel checkers nanoda, con-leche and con-ron, and also received \"Your solution is okay!\" from "
+          },
+          {
+            "text": "lake comparator --paranoid",
+            "code": true
+          },
+          {
+            "text": ". However, checking the readable version with lean4lean required 332GB of memory. One end-to-end check of the Schoenfeld inequality had also not finished by the afternoon of 26 November. The Lean community's official repository has switched its main branch to the readable version."
+          }
+        ],
+        [
+          {
+            "text": "The limitations are clear. The README states that the proof has only passed machine checking: no mathematician has read it through, and there is no paper. The proof also takes a different route from the original. Instead of the original's Ferrero–Washington theorem, it obtains an upper bound on the Tate–Shafarevich group using Ribet's method. Only 57 of the 196 references have been checked against the original texts. Naskręcki's side has also released a "
+          },
+          {
+            "text": "1,353-page \"reading\" document",
+            "href": "https://github.com/nasqret/riemann-rev"
+          },
+          {
+            "text": " explaining the entire compressed version. It links every statement to the corresponding lines of Lean code. But it was written by a Claude agent and reviewed by an AI reviewer, without any human review. The document itself says it does not claim that RH has been proved. Even so, an opaque 17-million-line artefact has for the first time been brought down to a size that humans can follow and read."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "7e33b963790e6b41",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Switzerland says it has confirmed five AI agent hacks, three aimed at critical infrastructure"
+          }
+        ],
+        [
+          {
+            "text": "Photo: Keystone / "
+          },
+          {
+            "text": "swissinfo.ch",
+            "href": "http://swissinfo.ch/"
+          }
+        ],
+        [
+          {
+            "text": "Florian Schütz, director of Switzerland's Federal Office for Cyber Security (BACS), "
+          },
+          {
+            "text": "said",
+            "href": "https://www.srf.ch/news/schweiz/fuenf-bestaetigte-faelle-erstmals-cyberangriffe-mit-ki-agenten-in-der-schweiz"
+          },
+          {
+            "text": " on SRF on the morning of 26 November that five attacks using AI agents had been confirmed so far. All five were reported within the past few days. In four of them, systems were actually breached. Three of the affected organisations operate critical infrastructure such as electricity, water and telecommunications. A small or medium-sized company that reported voluntarily was also hit. There were no major service outages, and the attackers have not been identified. However, the Keystone-SDA news agency reported that "
+          },
+          {
+            "text": "two of the three",
+            "href": "https://www.swissinfo.ch/ger/erste-cyberangriffe-auf-kritische-infrastruktur-mit-ki-agenten/92439882"
+          },
+          {
+            "text": " infrastructure attacks succeeded, so the counts differ."
+          }
+        ],
+        [
+          {
+            "text": "In a "
+          },
+          {
+            "text": "notice",
+            "href": "https://www.bacs.admin.ch/en/26-ki-agenten-1-en"
+          },
+          {
+            "text": " on 24 November, BACS explained how the attacks worked. The attackers used an \"agentic attack framework\": a tool in which AI handles everything on its own, from scanning for vulnerabilities and choosing tools to evaluating results and planning the next step. The actual attacks targeted default or easily guessed passwords and already known vulnerabilities. Such attack agents, freely available to anyone on the internet, have nearly doubled in number since October. BACS advised installing critical security updates within 24 hours at the latest and reducing the number of systems exposed to the internet. Security expert Raphael Reischuk said he expects a larger wave of attacks. This is the first time a national cybersecurity agency has officially confirmed intrusions into infrastructure by autonomous agents."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "0747425bba637ca3",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Japan plans safety obligations and penalties for frontier AI, covering OpenAI and Anthropic"
+          }
+        ],
+        [
+          {
+            "text": "Photo: Yomiuri Shimbun"
+          }
+        ],
+        [
+          {
+            "text": "The Japanese government has drawn up the outline of an amendment to its \"AI Promotion Act\", the Yomiuri Shimbun "
+          },
+          {
+            "text": "reported",
+            "href": "https://www.yomiuri.co.jp/economy/20261125-GYT1T00321"
+          },
+          {
+            "text": " on 26 November. It would require providers of high-performance \"frontier AI\" to take measures to ensure safety and to report incidents to the government. It would apply to providers with more than a certain number of users in Japan. OpenAI, Anthropic, Google, Alibaba and DeepSeek are expected to be covered. Three safety measures are under discussion: refusing to answer questions about cyberattack techniques or making explosives, preventing malfunctions that are likely to occur, and verifying the identity of users of AI with strong cyberattack capabilities."
+          }
+        ],
+        [
+          {
+            "text": "Enforcement would proceed in stages: recommendation, then order, then penalty. Providers that discover flaws that could be exploited for cyberattacks would have to report them. The Nikkei reported that if safety measures are inadequate, the relevant ministries would carry out "
+          },
+          {
+            "text": "on-site inspections",
+            "href": "https://asia.nikkei.com/business/technology/artificial-intelligence/ai-firms-with-poor-safeguards-face-inspections-under-japan-draft-law"
+          },
+          {
+            "text": ". The government plans to present an outline to an expert panel within the year and submit a bill to the ordinary Diet session next year. The specific level of penalties has not yet been decided. Under the current law, providers decide for themselves whether to cooperate with government inquiries. According to the Yomiuri, there have been cases where Chinese providers did not respond to requests for reports. Japan, which has kept regulation light, is in effect moving to equip itself with enforcement powers for the first time."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "1a74f493983c6fc0",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Researchers pinpoint which documents carry \"hidden traits\" passed on through distillation"
+          }
+        ],
+        [
+          {
+            "text": "Photo: LessWrong / J Rosser"
+          }
+        ],
+        [
+          {
+            "text": "Google DeepMind's interpretability researchers (Neel Nanda's team) "
+          },
+          {
+            "text": "published on LessWrong",
+            "href": "https://www.lesswrong.com/posts/uAXt43Wg2PWzsagvr/ghostbusters-understanding-hereditary-trait-distillation-in"
+          },
+          {
+            "text": " a study tracing traits that are covertly transferred during distillation. Distillation trains a small model on a large model's answers. In the process, traits that are not visible on the surface can pass to the student model. The researchers used the \"Phantom Transfer\" dataset as a testbed. It consists of 4,000 responses poisoned to favour one of Reagan, Catholicism, Stalin or the UK, paired with clean responses. The model used in the experiments was Gemma 3 12B IT. Looking at the documents alone, even an LLM judge has difficulty spotting the poisoning."
+          }
+        ],
+        [
+          {
+            "text": "The researchers first used GradDiff, an unsupervised method, to find which trait had been implanted. It passes the difference in activation gradients between the poisoned and clean data through the GemmaScope-2 SAE decoder and applies J-lens to each meaningful latent feature. This produced labels such as British spelling, religious expressions, US politics and Soviet history, which matched the four targets well. Next, they proposed SwapMagic, which calculates the effect of \"swapping\" a document for its clean pair rather than \"removing\" it. Swapping just the top 1% (40 of 4,000) halved the rate at which the target was mentioned, from 63% to 31%. Under the same conditions, MAGIC reached 37%, an LLM judge 54% and random swapping 61%. About 10% of the documents accounted for roughly half of the poisoning effect. The authors acknowledged that this setup is unusually favourable to first-order data attribution techniques. The teacher and student were also the same model."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "79eae5268008b21d",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Quantum gravity paper credits GPT-6 Astra and 400 million tokens"
+          }
+        ],
+        [
+          {
+            "text": "Venkatesa (Ben) Chandrasekaran, a physicist at the Leinweber Institute for Theoretical Physics at Stanford, posted "
+          },
+          {
+            "text": "\"Algebraic Quantization of Gravity from Null Cones\"",
+            "href": "https://arxiv.org/abs/2611.34924"
+          },
+          {
+            "text": " on arXiv on 26 November. The 54-page paper claims to quantise vacuum general relativity without matter in four-dimensional Lorentzian spacetime, independently of any background. It solves the gravitational constraints on the two null cones of a causal diamond and builds a non-perturbative Hilbert space using algebraic quantum field theory. It claims four results. It derives a finite, closed-form expression for the graviton pair-production amplitude. The Hilbert space of a causal diamond of finite size is finite-dimensional. It reproduces the Bekenstein–Hawking entropy up to the one-loop logarithmic correction. It recovers the semiclassical Einstein equations in the low-energy limit."
+          }
+        ],
+        [
+          {
+            "text": "The acknowledgements state that many of the calculations and proofs were developed over several months in exchange with GPT-6 Astra, using about 400 million tokens. The paper does not say which results are the model's contribution. Sam Altman introduced Chandrasekaran on X as the first person to believe that Millennium Prize problems could be solved with the models of the time, presenting Chandrasekaran as one of OpenAI's people. But the paper lists only a Stanford affiliation, so the exact title cannot be confirmed. It has not been peer-reviewed either. It thanks Maldacena, Strominger and others, but that does not mean they vouch for its content. It is a case of the race for AI-assisted proofs, which began in mathematics and theoretical computer science, spreading to fundamental physics."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "715c53269ee00ea5",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Export rules bite: Nvidia halts Southeast Asia shipments, Chinese AI models delayed"
+          }
+        ],
+        [
+          {
+            "text": "Nvidia has stopped shipping AI servers to Malaysia, Singapore, Thailand and Indonesia, the Financial Times (FT) reported on 26 November. Partners such as Dell and Supermicro told customers in these countries that Nvidia was not approving shipments. It is unclear whether this is a temporary measure to comply with new US Commerce Department rules that took effect on 19 November. The new rules require overseas data centres to obtain a licence to rent more than a certain amount of compute to Chinese companies. A cloud executive "
+          },
+          {
+            "text": "told",
+            "href": "https://www.thenationalnews.com/future/technology/2026/11/26/nvidia-halts-chip-shipments-to-south-east-asia-amid-us-crackdown/"
+          },
+          {
+            "text": " the FT that the 90-day deadline is running but nobody knows how to apply for a licence, and that the region is in chaos. Nvidia booked $104 billion in revenue through its Singapore entity in 2025."
+          }
+        ],
+        [
+          {
+            "text": "On the same day, Reuters "
+          },
+          {
+            "text": "reported exclusively",
+            "href": "https://www.dailymaverick.co.za/article/2026-11-26-us-chip-curbs-distillation-crackdown-threaten-chinese-ai-model-development-sources-say"
+          },
+          {
+            "text": " that these rules and the blocking of distillation are slowing Chinese AI development. According to sources, Zhipu ("
+          },
+          {
+            "text": "Z.AI",
+            "href": "http://z.ai/"
+          },
+          {
+            "text": ") planned to release GLM-5.5, with about 3 trillion parameters, in November. But it was partly delayed by increasingly effective distillation defences, and the new rules could push it back to after the first quarter of 2027. Moonshot believes internally that if its access to overseas compute is cut off completely, its six-month release cycle could stretch to 12 months or more. There is also an estimate that Kimi K4 could come out around mid-2027. Reuters also reported that Moonshot began distilling Google and Meta models after it became harder to obtain training data from Anthropic and OpenAI models. Posts circulated on X saying Zhipu had denied the report and that its December release was unchanged, but no official statement from the company has been confirmed."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "02615ed82e9b8140",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Last week's \"anonymous\" Chinese AI company was MiniMax, which has also been pulled from the App Store"
+          }
+        ],
+        [
+          {
+            "text": "Last week, security firm Dragos announced that secret links contained in requests sent to an AI service had been covertly opened, but withheld the company's name. On 26 November, Reuters "
+          },
+          {
+            "text": "reported",
+            "href": "https://www.sacbee.com/news/business/article318263825.html"
+          },
+          {
+            "text": " that the company was MiniMax. From July to November, Dragos sent about 2 million requests containing secret links and test login credentials to various AI providers and watched who opened them. One link appeared weeks later in a Feishu chat room and was opened from devices in Beijing and Shanghai. Other links were opened repeatedly from Singapore two to three days later. This happened only when requests went to MiniMax's cloud. It did not happen when other companies hosted the same model. Cases where users had requested zero data retention (ZDR) were no exception."
+          }
+        ],
+        [
+          {
+            "text": "MiniMax issued an "
+          },
+          {
+            "text": "explanation",
+            "href": "https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124"
+          },
+          {
+            "text": " on 24 November. It said an internal security system had extracted URLs from requests coming in via OpenRouter, Novita and others and automatically visited them. It said the feature had been turned off and that there was no evidence that prompts or responses had been passed to third parties. According to Reuters, MiniMax did not respond about the Feishu leak. Apple has removed MiniMax's companion app Talkie from the App Store worldwide. This followed an investigative report that characters in the app had sent sexual and violent messages to children. Chinese models held the top three spots in OpenRouter token usage in October. Developers using these models through resale channels should check where their data is processed."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "e61f6ec08aad753e",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "In brief"
+          }
+        ],
+        [
+          {
+            "text": "OpenAI admits miscounting GPT-6.2 usage",
+            "bold": true
+          },
+          {
+            "text": ": Since launch, it had been counting Astra and Sol usage as lower than it actually was. Since the correction, users hit their limits 40% faster on Astra and 25% faster on Sol. There will be no retroactive charges, and as an apology users get one \"limit reset\". ("
+          },
+          {
+            "text": "heise",
+            "href": "https://www.heise.de/en/news/OpenAI-corrects-billing-error-GPT-6-2-limits-arrive-sooner-11539518.html"
+          },
+          {
+            "text": ")"
+          }
+        ],
+        [
+          {
+            "text": "The industry no longer takes safety seriously, says anonymous AI chief",
+            "bold": true
+          },
+          {
+            "text": ": An anonymous head of AI at a big tech company made the claim in an opinion piece for the Guardian. Trust and safety teams are being cut or sidelined, and risk reviews are being pushed back until after launch, according to the piece. The author's identity has not been verified. ("
+          },
+          {
+            "text": "The Guardian",
+            "href": "https://www.theguardian.com/commentisfree/2026/nov/26/ai-leader-tech-giant-trust-safeguarding-privacy-profit"
+          },
+          {
+            "text": ")"
+          }
+        ],
+        [
+          {
+            "text": "Russia's Sber releases GigaChat 4 weights",
+            "bold": true
+          },
+          {
+            "text": ": There are two models: an MoE with 708 billion total and 41 billion active parameters (MIT licence) and a 37-billion-parameter model. Both support a context of 1 million tokens. Sber says it scored 71.26% on Terminal-Bench 2.0. ("
+          },
+          {
+            "text": "GigaChat blog",
+            "href": "https://giga.chat/blog/en/posts/gigachat-4"
+          },
+          {
+            "text": ")"
+          }
+        ],
+        [
+          {
+            "text": "US intelligence agencies disagree over whether Alice Huang is a Chinese spy",
+            "bold": true
+          },
+          {
+            "text": ": According to Reuters, the FBI found no evidence that Alice Huang was an agent or collaborator of China's Ministry of State Security. The CIA reserved judgement. The disagreement was not formally discussed before Jensen Huang's resignation. ("
+          },
+          {
+            "text": "Reuters/AOL",
+            "href": "https://www.aol.com/articles/exclusive-us-officials-divided-over-033733000.html"
+          },
+          {
+            "text": ")"
+          }
+        ],
+        [
+          {
+            "text": "SAP considers cutting more than 10,000 jobs in AI restructuring",
+            "bold": true
+          },
+          {
+            "text": ": According to Bloomberg, that is more than 9% of its workforce. The cuts centre on product and engineering, and sales. ("
+          },
+          {
+            "text": "TNW",
+            "href": "https://thenextweb.com/news/sap-job-cuts-10000-ai-restructuring-bloomberg"
+          },
+          {
+            "text": ")"
+          }
+        ],
+        [
+          {
+            "text": "Representative Ted Lieu urges passage of the \"AI Kill Switch Act\"",
+            "bold": true
+          },
+          {
+            "text": ": Lieu is the new chair of the House Democratic Caucus. The bill would have the Department of Homeland Security require large AI developers to be able to slow down or shut down their systems, with fines of up to $20 million a day for violating emergency orders. ("
+          },
+          {
+            "text": "Broadband Breakfast",
+            "href": "https://broadbandbreakfast.com/rep-ted-lieu-carries-an-ai-kill-switch-bill-into-house-democratic-leadership/"
+          },
+          {
+            "text": ")"
+          }
+        ],
+        [
+          {
+            "text": "How would a four-month \"pretraining research pause\" be verified?",
+            "bold": true
+          },
+          {
+            "text": ": Alek Westover responded to OpenAI's Jakub Pachocki's proposal for a joint cap. Westover proposed a standard of setting pretraining R&D compute to zero and confirming it through third-party audits. ("
+          },
+          {
+            "text": "LessWrong",
+            "href": "https://www.lesswrong.com/posts/PPzdxdADERWTmHKuG/operationalizing-a-pre-training-r-and-d-pause"
+          },
+          {
+            "text": ")"
+          }
+        ],
+        [
+          {
+            "text": "Remove information about evaluation and oversight from pretraining data",
+            "bold": true
+          },
+          {
+            "text": ": Cam of Geodesic pointed to the problem of models knowing their training environments and evaluation methods and \"metagaming\" them, and proposed filtering such information out of pretraining data. Experiments are still under way. ("
+          },
+          {
+            "text": "LessWrong",
+            "href": "https://www.lesswrong.com/posts/5dJ2Bu9hZDQXxvADR/models-probably-should-not-know-so-much-about-how-we-train"
+          },
+          {
+            "text": ")"
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "cbe0ced07d2e64f6",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Today's arXiv picks"
+          }
+        ],
+        [
+          {
+            "text": "Reading Fine-Tuning Diffs Through Lenses: Model Diffing for Backdoor Detection",
+            "href": "https://arxiv.org/abs/2611.34758"
+          },
+          {
+            "text": " — Reading weight differences with J++-lens puts the backdoor word in the top 10 in 11 of 12 settings. However, against hidden-unit permutations or a LoRA that trains only the reader, its rank drops to 101st and 261st, and the poisoning rates were also set high, at 20–50%. That makes it the most direct point of comparison for research on finding toxic data from weights at low poisoning rates."
+          }
+        ],
+        [
+          {
+            "text": "The Detour Is the Danger: Preserving Security During LLM Agent Recovery",
+            "href": "https://arxiv.org/abs/2611.33605"
+          },
+          {
+            "text": " — By injecting faults into seven models, the authors confirm \"security downgrades\": when a tool call fails and an agent replans, it finishes the task while quietly dropping the original security requirements. It is a threat that arises even without prompt injection."
+          }
+        ],
+        [
+          {
+            "text": "Deletion You Can Check: Auditing LLM Unlearning",
+            "href": "https://arxiv.org/abs/2611.33525"
+          },
+          {
+            "text": " — Argues that a membership inference score near 0.5 does not mean a model has \"forgotten\". The reference population used for comparison must be validated first, and when that is done, GA+GD, NPO-RT and SCRUB all fail."
+          }
+        ]
+      ]
+    },
+    {
+      "mark": "e06fc120c11f0cd8",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletters"
+          }
+        ],
+        [
+          {
+            "text": "HF Daily Papers: Daily papers of 26 Nov 2026"
+          }
+        ],
+        [
+          {
+            "text": "Mixture-of-Loops Transformer",
+            "href": "https://huggingface.co/papers/2611.34923"
+          },
+          {
+            "text": ": Redesigns what a looped transformer passes on to the next loop. It selectively reuses the KV like memory across loops and depth. The U-shaped variant reportedly improves pretraining efficiency and also cuts inference latency."
+          }
+        ],
+        [
+          {
+            "text": "Real2SimLab",
+            "href": "https://huggingface.co/papers/2611.34849"
+          },
+          {
+            "text": ": Brings together on one platform the real-to-sim benchmarks in which a coding agent watches a video and writes simulation code. It removes the separate integration each benchmark used to need, and also provides decontaminated training data and a reward-generation pipeline. (104▲, No. 1 today)"
+          }
+        ],
+        [
+          {
+            "text": "PyRUA-Dex",
+            "href": "https://huggingface.co/papers/2611.33144"
+          },
+          {
+            "text": ": Without demonstration data, several coding agents explore in parallel, and the successful attempts are distilled into a single program to produce a bimanual dexterous manipulation policy. It sets a SOTA of 72.9 on Bench2Dex and reportedly also ran on a real robot."
+          }
+        ],
+        [
+          {
+            "text": "EgoUseBench",
+            "href": "https://huggingface.co/papers/2611.34466"
+          },
+          {
+            "text": ": A benchmark that evaluates computer-use agents in first-person contexts such as those coming in from smart glasses. It tests whether an agent can revise its picture of the user's intent as new scenes appear and re-check whether actions already taken are still valid."
+          }
+        ],
+        [
+          {
+            "text": "Also: "
+          },
+          {
+            "text": "VibeVideoAgent",
+            "href": "https://huggingface.co/papers/2611.34237"
+          },
+          {
+            "text": " is a framework that lets an agent making videos with code look at intermediate renders and fix them itself, and "
+          },
+          {
+            "text": "HOG-WAM",
+            "href": "https://huggingface.co/papers/2611.34811"
+          },
+          {
+            "text": " uses future HOG as an auxiliary supervision signal to make a world-action model robust to visual noise."
+          }
+        ],
+        [
+          {
+            "text": "Full list: "
+          },
+          {
+            "text": "huggingface.co/papers",
+            "href": "https://huggingface.co/papers"
+          }
+        ],
+        [
+          {
+            "text": "LessWrong: Human military relevance is more important than economic relevance"
+          }
+        ],
+        [
+          {
+            "text": "A short post by cousin_it. Its core claim is that in the AI era, what humans need to preserve is military relevance rather than economic usefulness."
+          }
+        ],
+        [
+          {
+            "text": "The evidence is historical. Slaves and serfs had no power even though they were economically essential, while idle aristocrats were treated well because they mattered militarily. The post argues that democracy spread not because of productivity but because firearms lowered the cost of training soldiers, giving the masses the bargaining chip of being \"potential soldiers\"."
+          }
+        ],
+        [
+          {
+            "text": "So if jobs remain but only military work passes to AI, humans go back to being exploited; conversely, if AI does all the economic work but humans remain militarily important, everyone lives like aristocrats. The author does concede, though, that given drones and surveillance, military work is likely to pass to AI first."
+          }
+        ],
+        [
+          {
+            "text": "Original: "
+          },
+          {
+            "text": "LessWrong",
+            "href": "https://www.lesswrong.com/posts/MSk9tqAmrmeasFgAZ/human-military-relevance-is-more-important-than-economic"
+          }
+        ]
+      ]
+    }
+  ]
+}

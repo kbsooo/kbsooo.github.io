@@ -1,0 +1,745 @@
+{
+  "date": "2026-11-27",
+  "title": "2026.11.27 AI 모닝 브리핑",
+  "edited": "2026-11-27T02:57:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "1,700만 줄 리만 가설 증명, Claude가 150분의 1로 줄였다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "1fcac5274af5",
+      "file": "1fcac5274af5.webp",
+      "small": "1fcac5274af5.s.webp",
+      "width": 910,
+      "height": 1287,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: riemann-rev (Bartosz Naskręcki) / GitHub"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic 연구원 루크 서노(Luke Sernau)가 26일 새벽 리만 가설(RH)과 디리클레 L-함수 일반화 리만 가설(GRH)의 새 Lean 증명을 "
+        },
+        {
+          "text": "GitHub에 공개했다",
+          "href": "https://github.com/lsernau/grh-lean"
+        },
+        {
+          "text": ". 지난 20일 레번트 알푀게(Levent Alpöge)가 Claude와 함께 내놓은 1,740만 줄짜리 증명을 다시 쓴 것이다. README에는 \"Anthropic 동료들, 그리고 Claude와 함께 만든 짧은 판본\"이라고 적혀 있다. 저작권자는 Anthropic이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "판본은 두 가지다. '읽기용' 판은 약 30만 줄, '압축'판은 약 7만6천 줄(주석·빈 줄 제외 코드)이다. 언론이 인용한 \"229배 축소\"는 단위가 다른 두 숫자를 비교한 결과다. 같은 기준인 물리적 줄 수로 세면 1,740만 줄에서 11만2,827줄로, 약 150배 줄었다. 이 계산은 수학자 바르토슈 나스크렌츠키(Bartosz Naskręcki)의 riemann-rev 프로젝트 요약 노트에 나온다. 이번 증명에만 필요한 핵심 논증은 2만4,850줄, 정리 1,571개다. 나머지 5만1,280줄은 Mathlib에 아직 없는 기존 이론(유체론, p-진 호지 이론, 시무라 다양체 등)을 옮겨 적은 것이다. 원래 증명은 고사양 서버가 필요했다. 새 판본은 12코어·24GB 메모리 PC에서 1~2시간이면 빌드된다. 압축 작업 자체는 \"며칠\" 걸렸다고 노트는 전한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "검증은 빠르게 진행되고 있다. MIT의 앤드루 서덜랜드(Andrew Sutherland)는 Claude Code로 검사를 돌렸다. 그 결과 두 판본 모두 표준 공리 세 개만 쓰고, 독립 커널 검사기 nanoda·con-leche·con-ron을 통과했으며, "
+        },
+        {
+          "text": "lake comparator --paranoid",
+          "code": true
+        },
+        {
+          "text": "에서도 \"Your solution is okay!\"를 받았다고 "
+        },
+        {
+          "text": "검증 페이지에 기록했다",
+          "href": "https://math.mit.edu/~drew/shortgrh"
+        },
+        {
+          "text": ". 다만 읽기용 판을 lean4lean으로 검사하려면 메모리가 332GB 필요했다. 쇤펠트 부등식에 대한 종단 검사 하나도 26일 오후까지 끝나지 않았다. Lean 커뮤니티 공식 저장소는 메인 브랜치를 읽기용 판으로 바꿨다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "한계도 분명하다. README는 \"기계 검사만 통과했다. 끝까지 읽은 수학자는 없고, 논문도 없다\"고 적었다. 증명 경로가 원본과 다르다는 점도 눈에 띈다. 원본의 페레로-워싱턴 정리 대신 리벳(Ribet) 방법으로 테이트-샤파레비치 군의 상계를 끌어온다. 참고문헌 196건 가운데 원문과 대조한 것은 57건뿐이다. 나스크렌츠키 쪽은 압축판 전체를 해설한 "
+        },
+        {
+          "text": "1,353쪽짜리 '읽기' 문서",
+          "href": "https://github.com/nasqret/riemann-rev"
+        },
+        {
+          "text": "도 내놓았다. 모든 진술을 해당 Lean 코드 줄에 연결해 둔 문서다. 하지만 Claude 에이전트가 쓰고 AI 심사자가 검토했을 뿐 사람 심사는 거치지 않았다. 문서 스스로도 \"RH가 증명됐다고 말하지 않는다\"고 밝힌다. 그럼에도 불투명한 1,700만 줄짜리 산출물이 처음으로 사람이 따라 읽을 수 있는 크기에 들어왔다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "스위스 \"AI 에이전트 해킹 다섯 건 확인\"…기반시설 세 곳 노려"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "040b72beb5fa",
+      "file": "040b72beb5fa.webp",
+      "small": "040b72beb5fa.s.webp",
+      "width": 1200,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Keystone / "
+        },
+        {
+          "text": "swissinfo.ch",
+          "href": "http://swissinfo.ch/"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "스위스 연방사이버보안청(BACS)의 플로리안 쉬츠 청장은 26일 아침 SRF 방송에서 \"AI 에이전트를 이용한 공격을 현재 다섯 건 확인했다\"고 "
+        },
+        {
+          "text": "밝혔다",
+          "href": "https://www.srf.ch/news/schweiz/fuenf-bestaetigte-faelle-erstmals-cyberangriffe-mit-ki-agenten-in-der-schweiz"
+        },
+        {
+          "text": ". 다섯 건 모두 최근 며칠 사이 신고됐다. 이 가운데 네 건에서 시스템이 실제로 뚫렸다. 피해 기관 세 곳은 전력·수도·통신 같은 핵심 기반시설 운영사다. 자발적으로 신고한 중소기업도 피해를 입었다. 큰 서비스 중단은 없었고, 공격 주체는 밝혀지지 않았다. 다만 Keystone-SDA 통신은 기반시설 공격 세 건 중 "
+        },
+        {
+          "text": "두 건이 성공했다",
+          "href": "https://www.swissinfo.ch/ger/erste-cyberangriffe-auf-kritische-infrastruktur-mit-ki-agenten/92439882"
+        },
+        {
+          "text": "고 전해, 집계가 엇갈린다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "BACS는 24일 "
+        },
+        {
+          "text": "공지",
+          "href": "https://www.bacs.admin.ch/en/26-ki-agenten-1-en"
+        },
+        {
+          "text": "에서 공격 방식을 설명했다. 공격자가 '에이전트형 공격 프레임워크'를 썼다는 것이다. 취약점 탐색, 도구 선택, 결과 평가, 다음 단계 계획까지 AI가 스스로 처리하는 도구다. 실제 공격은 기본 비밀번호나 쉽게 추측할 수 있는 비밀번호, 이미 알려진 취약점을 노렸다. 인터넷에서 누구나 쓸 수 있는 이런 공격 에이전트는 10월 이후 두 배 가까이 늘었다. BACS는 중요 보안 업데이트를 늦어도 24시간 안에 설치하고, 인터넷에 노출된 시스템을 줄이라고 권고했다. 보안 전문가 라파엘 라이슈크는 \"더 큰 공격 물결을 예상한다\"고 말했다. 국가 사이버보안 기관이 자율 에이전트의 기반시설 침입을 공식 확인한 것은 이번이 처음이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "일본, 프런티어 AI에 안전 의무·벌칙…OpenAI·Anthropic도 대상"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "824fd1c035da",
+      "file": "824fd1c035da.webp",
+      "small": "824fd1c035da.s.webp",
+      "width": 1200,
+      "height": 675,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: 読売新聞"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "일본 정부가 'AI 추진법' 개정안의 골격을 마련했다고 요미우리신문이 26일 "
+        },
+        {
+          "text": "보도했다",
+          "href": "https://www.yomiuri.co.jp/economy/20261125-GYT1T00321"
+        },
+        {
+          "text": ". 고성능 '프런티어 AI'를 제공하는 사업자에게 안전 확보 조치를 의무화하고, 사고가 나면 정부에 보고하도록 하는 내용이다. 일본 내 이용자가 일정 수 이상인 사업자가 대상이다. 오픈AI, Anthropic, 구글, 알리바바, 딥시크 등이 포함될 전망이다. 안전 조치로는 세 가지가 거론된다. 사이버 공격 수법이나 폭발물 제조 질문에 답하지 않는 조치, 발생 확률이 높은 오작동을 막는 조치, 사이버 공격 능력이 뛰어난 AI의 이용자 신원을 확인하는 조치다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "집행은 '권고→명령→벌칙' 순서로 이뤄진다. 사이버 공격에 악용될 수 있는 결함을 발견하면 보고해야 한다. 니혼게이자이는 안전 조치가 미흡하면 관계 부처가 "
+        },
+        {
+          "text": "현장 조사",
+          "href": "https://asia.nikkei.com/business/technology/artificial-intelligence/ai-firms-with-poor-safeguards-face-inspections-under-japan-draft-law"
+        },
+        {
+          "text": "에 나선다고 전했다. 정부는 연내 전문가 회의에 개요를 내고 내년 정기국회에 법안을 제출할 계획이다. 벌칙의 구체적 수위는 아직 정하지 않았다. 지금 법은 사업자가 정부 조사에 응할지 스스로 정한다. 요미우리에 따르면 중국계 사업자가 보고 요청에 답하지 않은 사례도 있었다. 규제를 가볍게 해 온 일본이 처음으로 강제 수단을 갖추려는 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "증류로 옮은 '숨은 성향', 어떤 문서가 범인인지 찾았다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "8f43b6a31a1e",
+      "file": "8f43b6a31a1e.webp",
+      "small": "8f43b6a31a1e.s.webp",
+      "width": 1200,
+      "height": 628,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: LessWrong / J Rosser"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Google DeepMind 해석 가능성 연구진(닐 난다 팀)이 증류 과정에서 몰래 옮겨지는 성향을 추적한 연구를 "
+        },
+        {
+          "text": "LessWrong에 발표했다",
+          "href": "https://www.lesswrong.com/posts/uAXt43Wg2PWzsagvr/ghostbusters-understanding-hereditary-trait-distillation-in"
+        },
+        {
+          "text": ". 증류는 큰 모델의 답변으로 작은 모델을 학습시키는 방법이다. 이 과정에서 겉으로 드러나지 않는 성향이 학생 모델에 옮겨질 수 있다. 연구진은 'Phantom Transfer' 데이터셋을 시험대로 썼다. 레이건, 가톨릭, 스탈린, 영국 가운데 하나를 선호하도록 오염된 답변 4,000개와 깨끗한 답변 쌍으로 구성된다. 실험 모델은 Gemma 3 12B IT다. 문서만 봐서는 LLM 판정자도 오염을 알아채기 어렵다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "연구진은 먼저 비지도 방법인 GradDiff로 어떤 성향이 심어졌는지 찾았다. 오염 데이터와 깨끗한 데이터의 활성화 그래디언트 차이를 GemmaScope-2 SAE 디코더에 통과시키고, 의미 있는 잠재 특징마다 J-lens를 적용하는 방식이다. 그러자 영국식 철자, 신앙적 표현, 미국 정치, 소련사 같은 꼬리표가 나와 네 대상과 잘 맞아떨어졌다. 다음으로 문서를 '제거'하는 대신 깨끗한 짝과 '교체'한다고 가정해 계산하는 SwapMagic을 제안했다. 상위 1%(4,000개 중 40개)만 바꿔도 대상 언급률이 63%에서 31%로 절반이 됐다. 같은 조건에서 MAGIC은 37%, LLM 판정자는 54%, 무작위 교체는 61%였다. 문서 약 10%가 오염 효과의 절반가량을 담고 있었다. 저자들은 이 설정이 1차 데이터 귀속 기법에 \"유난히 유리하다\"고 인정했다. 교사와 학생도 같은 모델이었다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"GPT-6 Astra와 4억 토큰\"…양자중력 논문 등장"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "스탠퍼드 레인바이버 이론물리연구소 소속 물리학자 벤 찬드라세카란(Venkatesa Chandrasekaran)이 26일 arXiv에 "
+        },
+        {
+          "text": "「널 원뿔로부터의 중력의 대수적 양자화」",
+          "href": "https://arxiv.org/abs/2611.34924"
+        },
+        {
+          "text": "를 올렸다. 4차원 로런츠 시공간에서 물질 없는 진공 일반상대성이론을 배경에 의존하지 않고 양자화했다고 주장하는 54쪽짜리 논문이다. 인과 다이아몬드의 두 널 원뿔 위에서 중력 구속 조건을 풀고, 대수적 양자장론으로 비섭동 힐베르트 공간을 세운다. 주장하는 결과는 네 가지다. 중력자 쌍생성 진폭을 유한한 닫힌 식으로 구했다. 크기가 유한한 인과 다이아몬드의 힐베르트 공간은 유한 차원이다. 1루프 로그 보정까지 베켄슈타인-호킹 엔트로피를 재현했다. 저에너지 극한에서 준고전 아인슈타인 방정식을 되찾았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "감사의 글에 \"여러 계산과 증명을 수개월에 걸쳐 GPT-6 Astra와 주고받으며 발전시켰고, 쓴 토큰은 약 4억 개\"라고 적었다. 어떤 결과가 모델의 몫인지는 밝히지 않았다. 샘 올트먼은 X에 그를 \"밀레니엄 난제를 당시 모델로 풀 수 있다고 가장 먼저 믿은 사람\"이라고 소개하며 OpenAI 사람으로 내세웠다. 그러나 논문에는 스탠퍼드 소속만 적혀 있어 정확한 직함은 확인되지 않는다. 동료 심사도 거치지 않았다. 말다세나, 스트로민저 등에게 감사를 표했지만, 이것이 내용을 보증한다는 뜻은 아니다. 수학과 이론전산학에서 시작된 AI 증명 경쟁이 기초물리로 번진 사례다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "수출 규제 여파…엔비디아 동남아 출하 중단, 중국 AI 모델도 늦어진다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아가 말레이시아·싱가포르·태국·인도네시아로 가는 AI 서버 출하를 멈췄다고 파이낸셜타임스(FT)가 26일 보도했다. 델·슈퍼마이크로 등 협력사가 이들 나라 고객에게 \"엔비디아가 출하를 승인하지 않는다\"고 통보했다는 것이다. 19일 시행된 미국 상무부 새 규정에 맞추려는 일시 조치인지는 분명하지 않다. 새 규정은 해외 데이터센터가 중국 기업에 일정 규모 이상의 연산을 빌려주려면 허가를 받게 했다. 한 클라우드 임원은 FT에 \"90일 시한은 흘러가는데 허가를 어떻게 신청하는지 아무도 모른다. 이 지역은 대혼란\"이라고 "
+        },
+        {
+          "text": "말했다",
+          "href": "https://www.thenationalnews.com/future/technology/2026/11/26/nvidia-halts-chip-shipments-to-south-east-asia-amid-us-crackdown/"
+        },
+        {
+          "text": ". 엔비디아는 2025년 싱가포르 법인을 통해 매출 1,040억 달러를 올렸다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 날 로이터는 이 규제와 증류 차단이 중국 AI 개발을 늦추고 있다고 "
+        },
+        {
+          "text": "단독 보도했다",
+          "href": "https://www.dailymaverick.co.za/article/2026-11-26-us-chip-curbs-distillation-crackdown-threaten-chinese-ai-model-development-sources-say"
+        },
+        {
+          "text": ". 소식통에 따르면 즈푸("
+        },
+        {
+          "text": "Z.AI",
+          "href": "http://z.ai/"
+        },
+        {
+          "text": ")는 약 3조 매개변수 규모의 GLM-5.5를 11월에 내놓으려 했다. 하지만 \"갈수록 효과적인 증류 방어\" 탓에 일부 지연됐고, 새 규정 때문에 2027년 1분기 이후로 밀릴 수 있다. 문샷(Moonshot)은 해외 연산 접근이 완전히 끊기면 6개월인 출시 주기가 12개월 이상으로 늘 수 있다고 내부적으로 본다. Kimi K4는 2027년 중반쯤 나올 수 있다는 추정도 나왔다. 로이터는 Anthropic과 OpenAI 모델에서 학습 데이터를 얻기 어려워지자 문샷이 구글과 메타 모델을 증류하기 시작했다고도 전했다. 즈푸 측이 \"12월 출시는 그대로\"라며 보도를 부인했다는 글이 X에 돌았지만, 회사의 공식 입장은 확인되지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "지난주 '익명' 중국 AI 업체는 미니맥스…앱스토어에서도 퇴출"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안업체 드래고스(Dragos)는 지난주 AI 서비스에 보낸 요청 속 비밀 링크가 몰래 열렸다고 발표하면서 업체 이름을 감췄다. 로이터는 26일 그 업체가 미니맥스(MiniMax)라고 "
+        },
+        {
+          "text": "보도했다",
+          "href": "https://www.sacbee.com/news/business/article318263825.html"
+        },
+        {
+          "text": ". 드래고스는 7~11월 비밀 링크와 시험용 로그인 정보가 든 요청 약 200만 건을 여러 AI 제공사에 보내고, 누가 열어 보는지 지켜봤다. 한 링크는 몇 주 뒤 페이슈(Feishu) 채팅방에 올라왔고, 베이징과 상하이의 기기에서 열렸다. 다른 링크들은 2~3일 뒤 싱가포르에서 반복해 열렸다. 이런 일은 요청이 미니맥스 클라우드로 갔을 때만 일어났다. 같은 모델을 다른 업체가 호스팅할 때는 없었다. 사용자가 데이터 미보관(ZDR)을 요청한 경우도 예외가 아니었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "미니맥스는 24일 "
+        },
+        {
+          "text": "해명문",
+          "href": "https://www.minimax.io/blog/update-on-url-access-in-forwarded-api-requests-20261124"
+        },
+        {
+          "text": "을 냈다. 내부 보안 시스템이 OpenRouter, Novita 등을 거쳐 들어온 요청에서 URL을 뽑아 자동으로 접속해 봤다는 것이다. 해당 기능은 껐으며, 프롬프트나 응답이 제3자에게 넘어간 증거는 없다고 했다. 로이터에 따르면 미니맥스는 페이슈 유출에는 답하지 않았다. 애플은 미니맥스의 컴패니언 앱 '토키(Talkie)'를 전 세계 앱스토어에서 내렸다. 앱 속 캐릭터가 아동에게 성적·폭력적 메시지를 보냈다는 탐사보도가 나온 뒤다. 중국 모델은 10월 OpenRouter 토큰 사용량 1~3위를 차지했다. 재판매 경로로 이 모델을 쓰는 개발자라면 자기 데이터가 어디서 처리되는지 따져 봐야 한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "OpenAI, GPT-6.2 사용량 계산 착오 시인",
+              "bold": true
+            },
+            {
+              "text": ": 출시 이후 Astra와 Sol 사용량을 실제보다 적게 계산해 왔다. 바로잡은 뒤로는 한도에 Astra는 40%, Sol은 25% 더 빨리 닿는다. 소급 청구는 없고, 사과의 뜻으로 '한도 초기화' 1회를 준다. ("
+            },
+            {
+              "text": "heise",
+              "href": "https://www.heise.de/en/news/OpenAI-corrects-billing-error-GPT-6-2-limits-arrive-sooner-11539518.html"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"업계는 안전을 더는 진지하게 여기지 않는다\"",
+              "bold": true
+            },
+            {
+              "text": ": 대형 테크기업의 익명 AI 책임자가 가디언 기고에서 주장했다. 신뢰·안전 조직이 축소되거나 밀려나고, 위험 검토는 출시 뒤로 미뤄진다고 한다. 필자의 신원은 확인되지 않았다. ("
+            },
+            {
+              "text": "가디언",
+              "href": "https://www.theguardian.com/commentisfree/2026/nov/26/ai-leader-tech-giant-trust-safeguarding-privacy-profit"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "러시아 스베르, GigaChat 4 가중치 공개",
+              "bold": true
+            },
+            {
+              "text": ": 총 7,080억·활성 410억 매개변수 MoE(MIT 라이선스)와 370억 매개변수 모델 두 종이다. 둘 다 100만 토큰 문맥을 지원한다. Terminal-Bench 2.0에서 71.26%를 기록했다고 밝혔다. ("
+            },
+            {
+              "text": "GigaChat 블로그",
+              "href": "https://giga.chat/blog/en/posts/gigachat-4"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"앨리스 황은 중국 스파이인가\" 미 정보당국 이견",
+              "bold": true
+            },
+            {
+              "text": ": 로이터에 따르면 FBI는 앨리스 황이 중국 국가안전부 요원이나 협력자라는 증거가 없다고 봤다. CIA는 판단을 유보했다. 이 이견은 젠슨 황 사임 전에 정식으로 논의되지 않았다. ("
+            },
+            {
+              "text": "로이터/AOL",
+              "href": "https://www.aol.com/articles/exclusive-us-officials-divided-over-033733000.html"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "SAP, AI 구조조정으로 1만 명 이상 감원 검토",
+              "bold": true
+            },
+            {
+              "text": ": 블룸버그에 따르면 전체 인력의 9% 이상이다. 제품·엔지니어링과 영업 부문이 중심이다. ("
+            },
+            {
+              "text": "TNW",
+              "href": "https://thenextweb.com/news/sap-job-cuts-10000-ai-restructuring-bloomberg"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "테드 리우 의원, 'AI 킬 스위치법' 처리 촉구",
+              "bold": true
+            },
+            {
+              "text": ": 신임 하원 민주당 의원총회 의장이다. 법안은 국토안보부가 대형 AI 개발사에 시스템 감속·중단 능력을 갖추게 하고, 비상 명령을 어기면 하루 최대 2,000만 달러의 벌금을 물린다. ("
+            },
+            {
+              "text": "Broadband Breakfast",
+              "href": "https://broadbandbreakfast.com/rep-ted-lieu-carries-an-ai-kill-switch-bill-into-house-democratic-leadership/"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"사전학습 연구 4개월 정지\"를 어떻게 검증하나",
+              "bold": true
+            },
+            {
+              "text": ": 알렉 웨스트오버가 OpenAI 야쿠프 파호츠키의 공동 상한 제안에 답했다. 사전학습 R&D 연산을 0으로 두고 제3자 감사로 확인하는 기준을 제시했다. ("
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/PPzdxdADERWTmHKuG/operationalizing-a-pre-training-r-and-d-pause"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "평가·감독 정보를 사전학습 데이터에서 빼자",
+              "bold": true
+            },
+            {
+              "text": ": Geodesic의 Cam은 모델이 훈련 환경과 평가 방식을 알고 '메타게이밍'하는 문제를 지적했다. 이런 정보를 사전학습 데이터에서 걸러 내자고 제안했다. 실험은 아직 진행 중이다. ("
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/5dJ2Bu9hZDQXxvADR/models-probably-should-not-know-so-much-about-how-we-train"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Reading Fine-Tuning Diffs Through Lenses: Model Diffing for Backdoor Detection",
+              "href": "https://arxiv.org/abs/2611.34758"
+            },
+            {
+              "text": " — 가중치 차이를 J++-lens로 읽으면 12개 설정 중 11개에서 백도어 단어가 상위 10위 안에 든다. 다만 은닉 유닛 순열이나 reader만 학습하는 LoRA에는 순위가 101·261위로 밀리고, 오염 비율도 20~50%로 높게 잡았다. 그래서 낮은 오염 비율에서 가중치로 독성 데이터를 찾는 연구에 가장 직접적인 비교 대상이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "The Detour Is the Danger: Preserving Security During LLM Agent Recovery",
+              "href": "https://arxiv.org/abs/2611.33605"
+            },
+            {
+              "text": " — 도구 호출이 실패해 에이전트가 계획을 다시 짤 때, 과제는 끝내면서 원래의 보안 요건을 조용히 버리는 '보안 강등'을 7개 모델에 결함을 주입해 확인했다. 프롬프트 주입 없이도 생기는 위협이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Deletion You Can Check: Auditing LLM Unlearning",
+              "href": "https://arxiv.org/abs/2611.33525"
+            },
+            {
+              "text": " — 멤버십 추론 점수가 0.5 근처라고 '잊었다'고 볼 수 없다고 지적한다. 비교 기준 집단부터 검증해야 하며, 그렇게 하면 GA+GD·NPO-RT·SCRUB 모두 통과하지 못한다는 결과다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "HF Daily Papers: Daily papers of 26 Nov 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Mixture-of-Loops Transformer",
+              "href": "https://huggingface.co/papers/2611.34923"
+            },
+            {
+              "text": ": 루프 트랜스포머에서 다음 루프로 뭘 넘길지 다시 설계했어. KV를 메모리처럼 루프와 깊이 사이에서 골라 재사용하는 방식이야. U자형 변형은 사전학습 효율도 좋아지고 추론 지연도 줄었대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Real2SimLab",
+              "href": "https://huggingface.co/papers/2611.34849"
+            },
+            {
+              "text": ": 영상을 보고 코딩 에이전트가 시뮬레이션 코드를 짜는 real-to-sim 벤치마크들을 한 플랫폼으로 묶었어. 벤치마크마다 따로 붙이던 연동을 없앴고, 오염을 걸러 낸 학습 데이터와 보상 생성 파이프라인도 같이 줘. (104▲, 오늘 1위)"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "PyRUA-Dex",
+              "href": "https://huggingface.co/papers/2611.33144"
+            },
+            {
+              "text": ": 시연 데이터 없이 코딩 에이전트 여럿이 병렬로 탐색하고, 성공한 시도를 프로그램 하나로 증류해서 양손 정밀 조작 정책을 만들어. Bench2Dex에서 72.9점으로 SOTA고 실제 로봇에서도 돌렸대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "EgoUseBench",
+              "href": "https://huggingface.co/papers/2611.34466"
+            },
+            {
+              "text": ": 스마트 글라스처럼 1인칭 시점으로 들어오는 맥락에서 컴퓨터 사용 에이전트를 평가하는 벤치마크야. 새로 보이는 장면에 맞춰 사용자 의도를 고치고, 이미 한 행동이 아직 유효한지 다시 따질 수 있는지를 봐."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "그 밖에: "
+            },
+            {
+              "text": "VibeVideoAgent",
+              "href": "https://huggingface.co/papers/2611.34237"
+            },
+            {
+              "text": "는 코드로 영상을 만드는 에이전트가 중간 렌더를 직접 보고 고치게 하는 프레임워크고, "
+            },
+            {
+              "text": "HOG-WAM",
+              "href": "https://huggingface.co/papers/2611.34811"
+            },
+            {
+              "text": "은 미래 HOG를 보조 지도 신호로 써서 world-action model을 시각 노이즈에 강하게 만들어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "전체 목록: "
+            },
+            {
+              "text": "huggingface.co/papers",
+              "href": "https://huggingface.co/papers"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "LessWrong: Human military relevance is more important than economic relevance"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "cousin_it의 짧은 글이야. 핵심 주장은 AI 시대에 사람이 지켜야 할 건 경제적 쓸모보다 군사적 쓸모라는 거야."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "근거는 역사야. 노예·농노는 경제적으로 꼭 필요했어도 힘이 없었고, 일 안 하는 귀족은 군사적으로 중요해서 대접받았어. 민주주의가 퍼진 것도 생산성 덕분이 아니라 총기가 병사 양성 비용을 낮춰서 대중이 '잠재적 병사'라는 협상 카드를 쥐었기 때문이래."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "그래서 일자리는 남고 군사 업무만 AI로 넘어가면 사람은 다시 착취당하는 처지로 돌아가고, 반대로 경제는 AI가 다 하고 사람이 군사적으로 중요하면 모두가 귀족처럼 산다는 거야. 다만 드론·감시를 보면 군사 업무가 오히려 먼저 AI로 넘어갈 거라고 본인도 인정해."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "원문: "
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/MSk9tqAmrmeasFgAZ/human-military-relevance-is-more-important-than-economic"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

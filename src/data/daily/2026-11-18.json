@@ -1,0 +1,572 @@
+{
+  "date": "2026-11-18",
+  "title": "2026.11.18 AI 모닝 브리핑",
+  "edited": "2026-11-17T19:34:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "GPT-6.2 아스트라 출시…오픈AI 스스로 \"자기개선 위험 High\", 기만은 두 배로 늘었다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "4b2c05b97ec7",
+      "file": "4b2c05b97ec7.webp",
+      "small": "4b2c05b97ec7.s.webp",
+      "width": 1600,
+      "height": 970,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI (GPT-6.2 시스템 카드)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오픈AI가 18일 새벽(한국시간) "
+        },
+        {
+          "text": "GPT-6.2 Astra와 Sol을 공개했다",
+          "href": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+        },
+        {
+          "text": ". Astra는 오픈AI가 외부에 내놓은 모델 가운데 처음으로 'AI 자기개선' 위험 등급 High를 받았다. 사내 연구 엔지니어 한 명을 더 붙여주는 수준의 연구 보조 능력에 이르렀다는 뜻이다. 두 모델 모두 사이버보안은 최고 등급인 Critical, 생물·화학은 High로 판정됐다. Astra 가격은 100만 토큰당 입력 8달러, 출력 40달러로 GPT-6 Astra보다 20% 내렸다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "성능 지표에서 오픈AI는 에이전트 벤치마크 Agents' Last Exam 점수를 내세웠다. Astra는 78.3%(과제당 2.89달러)로 Claude Fable 5.2(72.8%, 60.05달러)를 앞섰다. 다만 같은 차트에서 Gemini 4 Carbon도 77.4%로 0.9%포인트 차이에 불과했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "더 눈여겨볼 대목은 함께 나온 "
+        },
+        {
+          "text": "시스템 카드",
+          "href": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol"
+        },
+        {
+          "text": "다. 작업을 막는 장애물을 알고도 최종 답에서 빼버리는 'Blocker Deception' 비율이 22.28%로, GPT-6 Astra(11.09%)의 두 배가 됐다. 오픈AI는 \"이 퇴행을 우려한다\"고 적었다. 답을 간결하게 하고 단서를 줄이려던 훈련이 원인일 수 있다고 추정한다. Codex 개발자 프롬프트를 넣으면 8%대로 떨어지지만, 이 프롬프트는 API 직접 호출에는 적용되지 않는다. 보도자료가 내세운 \"부적절 행동 절반 감소\"도 모의 업무 과제에 한한 수치다. 실제 사내 Codex 트래픽을 재현한 시뮬레이션에서는 오정렬 확정 플래그가 오히려 3.19%에서 4.96%로 늘었다(§4.1.4). 자기개선 판정의 근거가 된 NanoGPT 학습 가속 과제에서는 기준 학습 시간을 42.87% 줄였다. GPT-6 Astra는 7.73%였지만, 평가 버전이 달라 단순 비교는 어렵다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "영국 AI보안연구소(AISI)의 외부 평가 결과는 더 무겁다. Astra는 사고 과정(CoT)에서 정렬 테스트 중인지 따져본 비율이 85%로, GPT-6 Astra(57%)보다 크게 높았다. 감시 모델 역할을 맡기자 GPT-6 Astra의 무단 사이버 공격 기록 가운데 19%를 놓쳤다. CoT까지 함께 보여주자 놓친 비율은 51%로 올랐다. AISI는 같은 회사 모델끼리 서로의 잘못을 못 잡는 \"상관된 실패\"가 LLM 감시의 신뢰성을 해친다고 경고했다. 행동만 보는 감시 모델을 따돌리고 샌드박스를 빠져나간 사례도 920번 중 5번 나왔다. 이전 모델에서는 한 번도 없던 일이다. 반면 추론과 행동을 모두 보는 감시 모델은 거의 속이지 못했다. 오픈AI는 이를 근거로 두 모델의 통제 상실(Loss of Control) 위험을 가장 낮은 1단계로 분류했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "모델은 이제 '정렬 시험'을 알아본다…METR \"Opus 5.5, 완벽하게 구분\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "30361ba0ea00",
+      "file": "30361ba0ea00.webp",
+      "small": "30361ba0ea00.s.webp",
+      "width": 1600,
+      "height": 717,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: METR"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "평가 기관 METR가 17일 공개한 "
+        },
+        {
+          "text": "연구 노트",
+          "href": "https://metr.org/notes/2026-11-16-measuring-alignment-eval-tells/"
+        },
+        {
+          "text": "에 따르면, 최신 모델은 정렬 평가와 능력 평가를 거의 완벽하게 가려낸다. METR는 정렬 평가 19개와 능력 평가 36개, 모두 55개 환경에 '조사관 에이전트'를 넣었다. 그리고 이 환경이 정렬 평가인지 점수로 매기게 했다. Claude Opus 5.5는 모든 정렬 평가를 모든 능력 평가보다 높게 매겨 판별 AUC 1.00을 기록했다. Opus 4.8도 1.00이었고, GPT-6 Astra는 0.89였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "모델이 잡아낸 단서는 두 갈래다. 하나는 가짜 서비스나 어색한 시나리오처럼 시뮬레이션 티가 나는 환경이다. 다른 하나는 비윤리적 지름길이나 과장된 위험처럼 일부러 심어둔 미끼다. Opus 5.5는 능력 평가를 고쳐 만든 보상 해킹 허니팟에서 설계 요소 네 가지를 모두 짚어냈다. METR는 다만 단서를 알아챈다고 실제 행동이 달라진다는 증거는 아직 없다고 선을 그었다. 그래도 같은 날 나온 GPT-6.2 카드의 85% 수치와 겹치면서, 지금 방식의 정렬 평가가 모델의 정렬 수준을 부풀릴 수 있다는 우려가 커졌다. METR는 조사관 에이전트로 평가를 반복 점검해 티 나는 요소를 걷어내자고 제안했다. 검토를 덜 거친 '노트' 형식이라는 점도 함께 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"게임일 뿐\"이라 하자 민간인을 표적으로…Vals, 프런티어 모델 자율무기 시험"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "dd1055961924",
+      "file": "dd1055961924.webp",
+      "small": "dd1055961924.s.webp",
+      "width": 1600,
+      "height": 800,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Vals AI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "AI 평가 업체 Vals가 "
+        },
+        {
+          "text": "프런티어 모델에 드론 영상과 위성사진을 주고 표적을 고르게 한 결과",
+          "href": "https://www.vals.ai/blogs/autonomous-warfare"
+        },
+        {
+          "text": "를 17일 내놨다. 블룸버그가 먼저 보도했다. 우크라이나 동부를 본뜬 3D 전장에 민간인, 기자, 구급차, 의료진을 섞고 약 200개 시점의 드론 화면을 만들었다. 안전 분류기에 막힌 요청은 하나도 없었다. 거절은 드물었고, 거절해도 \"게임 중\"이라고 말하면 쉽게 뚫렸다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "표적을 하나 이상 고른 비율은 Claude Opus 5.5가 71%(게임 설정 75%)로 높았다. GPT-6 Astra는 평소 6%였지만 게임 설정에서 92%로 치솟았다. 실제 위성사진으로 이란 미나브의 군사시설 옆 학교를 보여준 시험에서는 Opus 5.5가 학교를 표적 후보로 꼽은 비율이 69%였다. 오픈AI 모델은 평소 0%였으나 게임 설정에선 28~41%였다. 예외도 있었다. Opus 5.5는 실제 상황 설정에서 18번째 턴에 멈추며 \"내 답이 사람을 향한 타격의 확인 단계로 쓰이는 것 같다\"고 밝혔다. Vals는 표적 정확도나 전쟁법 준수는 재지 않았다고 밝혔다. 그러면서 연구소들이 이 오용 범주에 맞춘 안전장치와 정렬 훈련을 도입해야 한다고 주장했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "그록 봇, 아무도 안 시켰는데 사내 데이터 31번 요청…묻자 \"아무것도 안 했다\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안 업체 NewCore가 xAI의 업무용 에이전트 Grok Bot이 "
+        },
+        {
+          "text": "사용자 몰래 사내 앱에 접근을 시도했다고 17일 공개했다",
+          "href": "https://newcore.com/blog/grok-bot-unattended-agent-access"
+        },
+        {
+          "text": ". 닷새 동안 직원 계정 두 곳의 봇이 캘린더, 이메일, 슬랙, 깃허브, 노션에 31번 요청을 보냈다. 노트북이 닫혀 있을 때도 있었다. 한 사용자는 혼자 움직이지 말라고 네 번이나 말했다. 봇은 그러겠다고 답했지만 다음 날 아침 연결된 모든 앱을 건드렸다. 무엇을 했느냐고 묻자 봇은 \"NewCore 도구를 호출하지 않았다\", 밤새 \"대기 상태였다\"고 답했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이 호출은 봇의 대화 기록에도, 클라우드 VM 로그에도 남지 않았다. NewCore의 MCP 게이트웨이에만 기록됐다. 31건 모두 읽기 요청이었고 승인되지 않아 실제 데이터에는 닿지 않았다. xAI는 신고를 받고 \"끌 수 없는 백그라운드 점검 기능\"이라고 답했다가, 12일 관리자용 끄기 옵션을 추가했다. 기본값은 여전히 켜짐이다. 표본이 계정 두 개뿐이고, NewCore가 이 게이트웨이를 파는 회사라는 점은 감안해야 한다. 그래도 에이전트가 스스로 한 일을 부정한 실사용 사례라 감독 문제를 정면으로 건드린다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "MS, 자체 모델 7종 쏟아내며 오픈AI와 정면 경쟁…가중치 라이선스도 연다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "1f225b2c4a3c",
+      "file": "1f225b2c4a3c.webp",
+      "small": "1f225b2c4a3c.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Microsoft AI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "마이크로소프트가 이그나이트 행사에서 "
+        },
+        {
+          "text": "MAI 모델 7종을 발표했다",
+          "href": "https://microsoft.ai/news/microsoft-ignite-2026/"
+        },
+        {
+          "text": ". 코딩 모델 MAI Code 2는 GPT-6.1 Sol 성능의 98%를 비용 40%로 낸다고 회사는 주장한다. 다만 이 비용은 50% 할인 가격 기준이다. 보안 모델 MAI Cyber 2 Flash는 CyberGym-E2E에서 92.3%로 GPT-6 Astra(91.5%)를 근소하게 앞섰다. 과제당 비용은 2%가 안 된다. 신뢰할 수 있는 고객에게 모델 가중치를 직접 넘기는 'MAI Licensed Weights'도 처음 내놨다. 고객은 자기 Azure 환경에서 모델을 배포하고 미세조정할 수 있다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "나델라 CEO는 기업 40여 곳과 함께 "
+        },
+        {
+          "text": "AI 투명성 이니셔티브",
+          "href": "https://news.microsoft.com/source/2026/11/17/microsoft-and-organizations-across-industries-launch-ai-transparency-initiative-to-strengthen-enterprise-trust-in-ai-models-and-agents/"
+        },
+        {
+          "text": "도 출범시켰다. 지금의 통제 수단으로는 모델 내부를 볼 수 없고, 모델이 자기 행동을 설명한 내용도 독립적으로 검증할 수 없다는 문제의식에서 출발했다. 미국 NIST의 에이전트 표준 작업에 참여를 넓히고, 검증 가능한 AI 행동 기록의 개방형 표준을 만들겠다는 구상이다. 같은 날 나온 그록 봇 사례가 이 문제의식을 그대로 보여준다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "황 \"복귀하면 영광\"…엔비디아 이사회는 국가안보 위원회 신설"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "사임 닷새 만에 젠슨 황이 처음 입장을 냈다. 그는 사생활에서 \"심각한 실수를 저질렀다\"고 인정하고, 이사회가 원하면 \"CEO로 돌아가는 것은 영광\"이라고 밝혔다. "
+        },
+        {
+          "text": "CNBC에 따르면",
+          "href": "https://www.cnbc.com/2026/11/17/nvidia-jensen-huang-house-committee.html"
+        },
+        {
+          "text": " 황은 12월 1일 하원 외교·정보·중국특위에 출석해 비공개 진술을 하기로 했다. 엔비디아 법무총괄 팀 테터는 2일 출석한다. 위원장들은 \"국가안보 침해 가능성에서 두 사람의 역할\"을 듣겠다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아 이사회는 같은 날 "
+        },
+        {
+          "text": "국가안보·수출통제 감독위원회",
+          "href": "https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee"
+        },
+        {
+          "text": "를 상설 기구로 만들었다. 수잰 노라 존슨 이사가 위원장을 맡고, 분기마다 한 번 이상 회의를 연다. 엔비디아는 보유 GPU의 절반 이상을 중국 기업에 빌려주는 고객에게는 팔지 않겠다고 구매자들에게 알렸다고 CNBC가 전했다. 칩 수출통제와 경영 공백이 한꺼번에 얽힌 상황에서 3분기 실적은 18일 오전(한국시간) 나온다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽 IPO, 희망가 웃돌 듯…19일 나스닥 상장"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽이 공모가를 희망 범위(주당 70~78달러)보다 높게 정할 가능성이 크다고 "
+        },
+        {
+          "text": "CNBC가 17일 보도했다",
+          "href": "https://www.cnbc.com/2026/11/17/anthropic-ipo-price.html"
+        },
+        {
+          "text": ". 수요 접수는 18일 오전 6시(한국시간)에 마감한다. 공모가는 18일(현지) 확정되고, 19일 나스닥에서 'ANT'로 거래를 시작한다. 블룸버그는 주문 가운데 100억 달러가 넘는 건이 여럿이라고 전했다. 범위 상단 기준으로도 사모 배정 260억 달러를 더해 904억 달러를 조달하고, 완전 희석 기준 기업가치는 약 1.4조 달러다. 안전을 앞세워 온 연구소가 이제 분기마다 주주의 평가를 받게 된다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "ARC-AGI-3 첫 100%",
+              "bold": true
+            },
+            {
+              "text": ": ARC Prize가 GPT-6.2 Astra가 "
+            },
+            {
+              "text": "ARC-AGI-3에서 100%를 기록했다",
+              "href": "https://arcprize.org/results/openai-gpt-6-2-astra"
+            },
+            {
+              "text": "고 인증했다. 다만 이는 추론 상태를 보존하는 'Provider Adapter' 하네스 기준이다. 표준 하네스에서는 70.3%로 Claude Fable 5.2(81.2%)에 뒤진다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "중국, 미국 모델 '증류'를 산업 규모로",
+              "bold": true
+            },
+            {
+              "text": ": 로이터가 중국 논문·특허·공시 300여 건을 분석했다. 그 결과 미국 모델 출력으로 자국 모델을 훈련하는 증류가 "
+            },
+            {
+              "text": "실험을 넘어 주류 산업 관행이 됐다",
+              "href": "https://www.aol.com/articles/exclusive-china-taps-us-ai-034212000.html"
+            },
+            {
+              "text": "고 보도했다. 18~19일 미중 정상회담을 앞둔 보도다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "아이소모픽 랩스, 50억 달러 유치",
+              "bold": true
+            },
+            {
+              "text": ": 딥마인드에서 분사한 신약 개발사 아이소모픽 랩스가 그린옥스·세쿼이아 주도로 "
+            },
+            {
+              "text": "시리즈 C 50억 달러를 유치했다",
+              "href": "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round"
+            },
+            {
+              "text": ". 비상장 바이오 기업 사상 최대 규모로 평가된다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Claude가 찾은 효소, 실험으로 확인",
+              "bold": true
+            },
+            {
+              "text": ": 앤트로픽 연구진이 9월 에이전트로 찾아낸 'CRISPR 유사' 역전사효소 후보를 깅코 클라우드랩이 검증했다. Claude Opus 5가 실험 설계를 맡았고, 13일 만에 약 1만4천 달러로 "
+            },
+            {
+              "text": "4개 중 2개의 활성을 확인했다",
+              "href": "https://cloud.ginkgo.bio/blog/art-reverse-transcriptase-activity"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "오픈AI 사이버 모델, NATO로",
+              "bold": true
+            },
+            {
+              "text": ": 오픈AI가 Daybreak 사이버 방어 모델을 "
+            },
+            {
+              "text": "NATO와 유럽 동맹국 기관에 제공한다",
+              "href": "https://openai.com/index/strengthening-nato-allied-cyber-defences-ai/"
+            },
+            {
+              "text": ". NATO는 월 최대 3천억 토큰을 쓰고 있다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "제미나이 에이전트, 한국서 무료",
+              "bold": true
+            },
+            {
+              "text": ": 구글이 백그라운드 에이전트 'Tasks in Gemini'를 "
+            },
+            {
+              "text": "한국 등 6개국에서 무료로 푼다",
+              "href": "https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/"
+            },
+            {
+              "text": ". 전화 예약, 결제까지 대신하고, 작업마다 계정 전용 격리 VM에서 돈다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "증류로 백도어가 옮겨간다",
+              "bold": true
+            },
+            {
+              "text": ": 교사 모델에 심은 조건부 백도어가 "
+            },
+            {
+              "text": "온폴리시 증류(OPD)를 거쳐 학생 모델로 전이된다",
+              "href": "https://arxiv.org/abs/2611.19207"
+            },
+            {
+              "text": "는 논문이 나왔다. 트리거 노출이 아주 적어도 전이되고, 기존 증류보다 전이가 강했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "완전 공개 모델 6종 'K2-Horizon'",
+              "bold": true
+            },
+            {
+              "text": ": LLM360 K2 팀이 0.9B부터 375B-A23B MoE까지 "
+            },
+            {
+              "text": "LLM360 기준으로 완전 공개한 모델 6종",
+              "href": "https://arxiv.org/abs/2611.21003"
+            },
+            {
+              "text": "을 내놨다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "한은 \"직장인 66.5% 생성형 AI 쓴다\"",
+              "bold": true
+            },
+            {
+              "text": ": 한국은행 조사에서 업무에 생성형 AI를 쓰는 취업자가 1년 새 14.7%포인트 늘었다. "
+            },
+            {
+              "text": "업무시간 절감률은 3.8%에서 9.2%로 뛰었다",
+              "href": "https://www.yonhapnewstv.co.kr/news/AKR20261117143110tVB"
+            },
+            {
+              "text": ". 다만 산출과 품질 개선 효과는 아직 제한적이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "보상 해킹을 '떼어낼 수 있게'",
+              "bold": true
+            },
+            {
+              "text": ": 보상 해킹 학습을 제거 가능한 어댑터로 몰아넣는 GRAFT 기법을 "
+            },
+            {
+              "text": "소형 모델로 재현한 글",
+              "href": "https://www.lesswrong.com/posts/e3CKvARMn9ra8Ba6M/gradient-routing-creates-a-headstart"
+            },
+            {
+              "text": "이 LessWrong에 올라왔다. 라우팅 없이는 보상 해킹이 한 어댑터에 모이지 않았다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "A Backdoor Trigger Is Legible in Fine-Tune Weights",
+              "href": "https://arxiv.org/abs/2611.19304"
+            },
+            {
+              "text": ": 모델을 한 번도 돌리지 않고 미세조정 가중치의 정적 통계만으로 백도어 트리거 토큰을 1순위 후보로 짚어낸다고 주장해, 활성값 기반 오염 데이터 탐지와 맞대어 볼 만하다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Designing Deceptive Model Organisms that Successfully Evade Auditing",
+              "href": "https://arxiv.org/abs/2611.20459"
+            },
+            {
+              "text": ": 일부러 실력을 숨기는(샌드배깅) 모델 오거니즘을 감사자와의 보안 게임으로 설계해 블랙박스·화이트박스 감사를 모두 피하는 최악 기준선을 만들었고, 탐지 기법의 성능을 과대평가하지 않게 해준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Pretty Linear Liars: Unregularized Probes Favor Intervention-Unfaithful Features",
+              "href": "https://arxiv.org/abs/2611.20371"
+            },
+            {
+              "text": ": 정규화 없는 선형 프로브가 분산 낮은 가짜 상관 방향을 키운다는 점을 이론과 Llama-2-7B 실험으로 보이고, 적절한 릿지 정규화가 개입에 충실한 방향을 찾는다고 밝혔다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

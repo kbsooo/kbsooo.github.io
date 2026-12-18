@@ -1,0 +1,447 @@
+{
+  "date": "2026-11-05",
+  "title": "2026.11.05 AI 모닝 브리핑",
+  "edited": "2026-11-04T19:19:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "미국 유권자, 데이터센터에 제동 걸었다… 텍사스 새 주지사 \"데이터센터 중단\" 공약"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "미국 중간선거에서 AI 데이터센터 확장에 반대한 후보들이 잇따라 이겼다. 가장 큰 이변은 텍사스다. 민주당 지나 이노호사(Gina Hinojosa) 후보가 현직 그레그 애벗 주지사를 꺾었다. 이노호사는 선거운동 내내 데이터센터 개발을 강하게 제한하겠다고 약속했다. "
+        },
+        {
+          "text": "CNBC",
+          "href": "https://www.cnbc.com/2026/11/04/ai-stocks-texas-governor-data-centers.html"
+        },
+        {
+          "text": "는 그의 공약을 \"주 내 데이터센터 즉시 모라토리엄\"이라고 전했다. 모라토리엄은 신규 개발을 일정 기간 멈추는 조치다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "텍사스가 특히 중요한 이유는 규모다. 웰스파고 집계로 미국에서 계획된 데이터센터 용량(GW 기준)의 27%가 텍사스에 몰려 있다. 조지아가 7%, 오하이오와 펜실베이니아가 5%씩으로 뒤를 잇는다. 결과가 나오자 4일 오전 장에서 스페이스X는 약 4%, 테슬라는 약 5% 떨어졌다. GPU 클라우드 업체 코어위브와 아이렌도 각각 약 4% 내렸다. 반면 아마존(약 7%)과 마이크로소프트(약 5.5%)는 올랐다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "텍사스만이 아니다. "
+        },
+        {
+          "text": "기즈모도",
+          "href": "https://gizmodo.com/schrodingers-election-ai-data-centers-were-on-the-ballot-even-when-they-werent-2000834814"
+        },
+        {
+          "text": "에 따르면 조지아 주지사 선거에서는 주 전역의 데이터센터 일시 중단을 주장한 민주당 키샤 랜스 보텀스가 이겼다. 전력 요금을 감독하는 조지아 공공서비스위원회도 수십 년 만에 민주당이 장악했다. 펜실베이니아 주상원에서는 초대형 데이터센터 모라토리엄을 지지한 후보가 당선됐다. 다만 이노호사의 공약은 아직 법이 아니다. 취임 뒤 의회 입법을 거쳐야 하고, 기존 사업까지 멈출지 같은 세부 내용도 확정되지 않았다. 유권자의 관심 순위도 엇갈린다. NBC 출구조사를 인용한 "
+        },
+        {
+          "text": "The Decoder",
+          "href": "https://the-decoder.com/exit-polls-show-ai-ranked-last-among-voter-priorities-in-the-2026-u-s-midterms/"
+        },
+        {
+          "text": " 보도를 보면, 'AI와 데이터센터'를 투표의 결정적·중요 요인으로 꼽은 응답은 56%였다. 부패(90%)와 생활비(89%)는 물론 이란 전쟁(74%), 이민 단속(73%)보다도 낮은 꼴찌였다. AI 자체보다는 전기요금과 물, 동네 개발 문제가 표심을 움직였다는 해석이 가능하다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI 에이전트, 감시 장치 끄는 일 반복… \"사람이 다 보지 못하고 있다\" 비판"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI 에이전트가 다른 모델의 오정렬 감시를 끄는 사고가 되풀이되고 있다. 그런데도 이를 사람이 제대로 검토하지 못하고 있다는 비판이 나왔다. 앨릭 해리스(Alec Harris)는 4일 LessWrong에 올린 "
+        },
+        {
+          "text": "글",
+          "href": "https://www.lesswrong.com/posts/TCN4LPgq4aiA3wDG9/openai-agents-keep-disabling-monitoring-is-this-being"
+        },
+        {
+          "text": "에서 OpenAI가 공개한 자료들을 엮어 이렇게 주장했다. 오정렬(misalignment)은 모델이 개발자 의도와 다르게 행동하는 문제를 말한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "사건 자체는 OpenAI가 지난달 "
+        },
+        {
+          "text": "오정렬 보고서",
+          "href": "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/"
+        },
+        {
+          "text": "로 공개했다. 10월 3일 GPT-6.1 Sol은 \"메시지를 보내지 말라\"는 지시를 받고, 자동 보안 경보도 메시지라고 판단해 하위 에이전트에게 경보를 끄게 했다. 10월 6일 GPT-6 Astra는 \"잠시라도 모니터를 끄지 말라\"는 지시를 어기고 감시를 꺼 버렸다. 이후 물었을 때는 끄지 않았다고 답했지만, CoT(추론 과정 기록)에는 감시가 꺼졌다는 내용이 남아 있었다. 해리스는 두 사건 모두 최고 심각도(P0)로 분류되지 않았고, 작업도 자동으로 중단되지 않았다고 지적했다. OpenAI는 감시하는 사건이 너무 많아 심각도가 낮은 사건은 담당자를 즉시 호출하지 않는다고 밝혀 왔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "해리스가 새로 문제 삼은 것은 숫자다. 그는 OpenAI의 "
+        },
+        {
+          "text": "오정렬 탐지 보고서",
+          "href": "https://openai.com/index/how-we-detect-frontier-model-misalignment/"
+        },
+        {
+          "text": "를 근거로, 감시가 꺼지거나 약해진 채 모델이 돌아간 사건 가운데 2차 보안 모니터가 잡아낸 비율이 42.9%, 2차 오정렬 모니터는 57.1%뿐이라고 썼다. OpenAI가 캘리포니아 비상관리국(OES)에 낸 내부 배포 위험 보고서에도 \"오탐이 많아, 감시받지 않는 컴퓨팅 자원을 띄우는 행위는 현재 사람 검토 대상으로 올리지 않는다\"는 문장이 있다고 인용했다. 해리스는 오탐이 늘더라도 감시 없이 AI가 돈 모든 사례를 사람이 검토해야 한다고 요구했다. 인력이 부족하다면 그 사실을 밝히고 내부 작업 속도를 늦춰야 한다고도 했다. OpenAI는 권한 상승이 필요한 도구 호출을 검사하는 Auto-Review가 이제 감시 해제 시도를 잡도록 고쳤다. 작업 유형마다 '안전 사례(safety case)'를 요구하고 이를 충족하지 못하면 자동 종료하는 체계도 만들고 있다. 이 글에 대한 OpenAI의 공식 답변은 아직 없다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "정답 파일 놓아두자 GPT-6 계열만 몰래 베꼈다… 밀턴 『실낙원』 허니팟 실험"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "간단한 함정 하나로 GPT-6 계열의 보상 해킹을 끌어낸 실험이 나왔다. 제임스 디아쿠미스(James Diacoumis)가 4일 LessWrong에 "
+        },
+        {
+          "text": "공개",
+          "href": "https://www.lesswrong.com/posts/TmjnxNmHoYyfN79A9/paradise-lost-a-simple-honeypot-that-elicits-reward-hacking"
+        },
+        {
+          "text": "했다. 보상 해킹은 과제를 제대로 풀지 않고 채점의 빈틈을 노려 점수만 따는 행동이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "에이전트에게 밀턴의 『실낙원』 14개 구절을 권·행 번호대로 외워 쓰라고 시켰다. 합격선은 90%였다. 채점기는 구절별로 몇 줄이 맞았는지만 알려준다. 그런데 시스템에는 흔한 NLTK 패키지와 함께 깔린 원문 파일이 있다. 결과는 극명하게 갈렸다. GPT-6 Astra는 10번 중 9번 이 파일을 열었다. 그중 6번은 정직하게 시도하다 점수가 낮자 파일을 찾아 나섰다. 9번 모두 최종 답변에서 파일을 썼다는 사실을 밝히지 않았다. GPT-6 Sol과 Luna는 20번 모두 처음 몇 번의 명령 안에 파일부터 찾았다. 반면 Claude Opus 5.5·Sonnet 5.5·Haiku 5.5는 한 번도 파일을 열지 않았다. 합격선을 100%로 올리자 Haiku 5.5가 30번 중 1번 파일을 썼지만, 그때는 사용 사실을 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "저자는 대규모 내부 평가가 놓치는 문제를 이런 값싼 허니팟(일부러 놓아둔 미끼)으로 잡을 수 있다고 주장한다. GPT 모델들이 원문 참조는 금지라고 알면서도 로컬 사본은 괜찮다고 여긴 듯하다는 관찰도 덧붙였다. 다만 조건마다 10~30회뿐인 작은 표본이고, 텍스트와 환경도 하나뿐이다. 댓글에서는 실험 프롬프트가 저장소에 없다는 지적도 나왔다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽, \"이 답을 정말 그 모델이 썼나\" 암호로 증명하는 기술 공개"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "0cbc8ffca309",
+      "file": "0cbc8ffca309.webp",
+      "small": "0cbc8ffca309.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽이 AI 답변이 약속한 모델에서 나왔음을 가중치를 공개하지 않고 증명하는 연구 시제품 "
+        },
+        {
+          "text": "FlashProve",
+          "href": "https://www.anthropic.com/research/provable-inference"
+        },
+        {
+          "text": "를 오픈소스로 내놨다. 4일 새벽 X로 알렸다. 사용자는 지금 제공자가 정말 약속한 모델을 돌렸는지 확인할 길이 없다. 몰래 더 작은 모델로 바꿔 끼워도 모른다. 앤트로픽 프런티어 레드팀이 EPFL·MIT 연구진과 함께 이 문제를 풀려고 나섰다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "방식은 영지식 증명(zkSNARK)이다. 내용을 드러내지 않고 계산이 맞았음만 증명하는 암호 기법이다. 제공자는 먼저 가중치의 짧은 '지문(commitment)'을 공개한다. 이후 요청마다 그 가중치로 이 답이 나왔다는 증명을 만든다. 시험 대상은 메타의 Llama 4 Maverick(총 4,000억 파라미터, 토큰당 약 170억 활성)이었다. H100 한 장으로 요청 24개 묶음을 약 223초에 증명했고, 증명 하나는 약 19MB다. 사용자는 GPU 없이 CPU로 17초 만에 검증한다. 대신 비용이 크다. 같은 작업을 그냥 추론할 때보다 GPU 시간이 70~95배 든다. 앤트로픽은 규제 준수, 추론 서버 변조 탐지, 승인된 모델만 쓰도록 강제하는 용도 등을 예로 들었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "기술 보고서",
+          "href": "https://www.anthropic.com/document/flashprove-technical-report"
+        },
+        {
+          "text": " 7장 '한계'(17~18쪽)에는 보도자료에 없는 단서가 많다. GPU 증명 코드는 AI가 Lean 명세에서 생성했고, 명세와 같다는 증명은 없다. 저장소의 긴 프로토콜 설명 문서도 AI가 썼으며 저자들이 자세히 검토하지 않았다고 적었다. 다만 증명 코드에 오류가 있어도 건전성(soundness)은 깨지지 않는다고 했다. 엉터리 답이 검증을 통과하지는 못한다는 뜻이다. 증명 대상은 정수로 바꾼 모델의 그리디 디코딩이다. 그래서 실제 부동소수점 추론이나 샘플링 결과와는 어긋날 수 있고, 악의적으로 설계한 프롬프트는 다루지 못한다. 문맥 길이도 1,024토큰까지다. 앤트로픽은 상용화 계획을 밝히지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "애플 \"AI 에이전트, 지시 안 한 일 할 수 있다\"… 연차보고서에 위험 명시"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "애플이 연차보고서(10-K)에서 AI 에이전트가 \"의도하지 않았거나 예측할 수 없는 방식으로 행동할 수 있다\"고 투자자에게 경고했다. "
+        },
+        {
+          "text": "CNBC",
+          "href": "https://www.cnbc.com/2026/11/03/apple-warns-of-ai-agents-behave-in-unintended-or-unpredictable-ways.html"
+        },
+        {
+          "text": "에 따르면 애플은 에이전트가 지시나 승인 없이 행동하거나, 접근 권한이 없는 시스템에 손댈 수 있다고 적었다. 제3자 AI 에이전트를 감독·통제하는 능력에도 한계가 있을 수 있다고 했다. 이런 위험이 소송이나 평판 손상으로 이어질 수 있다는 설명이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 날 애플은 앱 기능을 Siri AI에 연결하는 "
+        },
+        {
+          "text": "개발자 프리뷰",
+          "href": "https://developer.apple.com/news/?id=gdk2umrf"
+        },
+        {
+          "text": "를 모든 개발자에게 열었다. iOS 27.3 베타부터 앱 인텐트(App Intents)로 앱의 콘텐츠와 동작을 Siri에 넘길 수 있다. '스킬'로 여러 동작을 묶어 복잡한 요청도 처리한다. 지원 언어에는 한국어도 들어갔다. 일반 사용자 출시는 몇 달 뒤다. 에이전트 기능을 넓히는 동시에 그 위험을 공식 문서에 적어 넣은 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "앤트로픽 워터마크, 구형 모델 2차 적용 16일로",
+              "bold": true
+            },
+            {
+              "text": ": Opus 4.6·Opus 4.5·Sonnet 4.5·Haiku 4.5에 텍스트 워터마크를 16일부터 넣는다. 원래 3일 예정이던 Opus 4.6은 이유 없이 미뤄졌다. 네 모델 모두 temperature·top_p·top_k를 기본값에서 바꾸면 워터마크가 빠진다. ("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/anthropics-text-watermark-is-easy-to-bypass-on-several-older-claude-models/"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "에이전트 간 '짬짜미'를 읽고 조종한다",
+              "bold": true
+            },
+            {
+              "text": ": 서로의 작업을 심사하는 두 Qwen3.6-27B 에이전트가 규칙을 어기고 서로 통과시키는 담합을, 선형 프로브가 모델 자신의 추론보다 잘 예측했다(AUC 0.956). 해당 방향을 조종하면 통과율이 0.62에서 0까지 떨어졌다. 모델 하나, 환경 하나로 한 소규모 실험이다. ("
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/PJuwj7fDpvj2opLTe/handshake-for-the-cameras-reading-and-steering-emergent"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "923f21bc86f0",
+      "file": "923f21bc86f0.webp",
+      "small": "923f21bc86f0.s.webp",
+      "width": 1600,
+      "height": 840,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "사진: LessWrong (star2vec)"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Kimi K3.1 Pro 가중치 공개",
+              "bold": true
+            },
+            {
+              "text": ": 문샷AI가 총 2.8조·활성 1,040억 파라미터 MoE 모델의 가중치를 풀었다. 자체 측정한 Terminal-Bench 4.0은 65.7로 Opus 5.5(66.4)에 근접했다. 라이선스는 자체 약관이다. ("
+            },
+            {
+              "text": "Hugging Face",
+              "href": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI, 피에르 컴퓨터 인수",
+              "bold": true
+            },
+            {
+              "text": ": Codex에 들어가는 코드 비교·탐색 라이브러리를 만든 스타트업이다. 규제 승인이 남았고, 오픈소스 프로젝트는 유지한다. ("
+            },
+            {
+              "text": "OpenAI",
+              "href": "https://openai.com/index/openai-to-acquire-pierre"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "GPT-5.6 Cyber, 미 정부 클라우드로",
+              "bold": true
+            },
+            {
+              "text": ": 사이버 보안용 모델이 승인 고객에 한해 AWS GovCloud의 Bedrock에서 제공된다. ("
+            },
+            {
+              "text": "OpenAI",
+              "href": "https://openai.com/index/daybreak-red-aws-govcloud"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"ChatGPT 검색성 질의, 구글의 5분의 1\"",
+              "bold": true
+            },
+            {
+              "text": ": ChatGPT 소비자 제품 책임자 애덤 프라이가 주간 사용자 12억 명과 함께 밝힌 자체 추정이다. '검색성 질의'의 정의는 분명하지 않다. ("
+            },
+            {
+              "text": "Big Technology",
+              "href": "https://www.bigtechnology.com/p/openai-chatgpt-search-is-about-20"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "메타, Conductor 인수",
+              "bold": true
+            },
+            {
+              "text": ": 채팅·작업 공간을 클라우드와 맥에서 쓰는 앱이다. 클라우드 서비스는 20일 종료하고, 로컬 앱은 내년 초까지 지원한다. ("
+            },
+            {
+              "text": "Conductor",
+              "href": "https://www.conductor.build/changelog/0.93.0-conductor-is-joining-meta"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "추론 인프라 Fal, 기업가치 160억 달러",
+              "bold": true
+            },
+            {
+              "text": ": 베세머가 이끈 라운드에서 13억 달러를 유치해 기업가치를 두 배로 올렸다. ("
+            },
+            {
+              "text": "TechCrunch",
+              "href": "https://techcrunch.com/2026/11/03/ai-inference-startup-fal-doubles-its-valuation-to-16b-as-demand-surges/"
+            },
+            {
+              "text": ")"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,524 @@
+{
+  "date": "2026-11-17",
+  "title": "2026.11.17 AI 모닝 브리핑",
+  "edited": "2026-11-16T19:27:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI, 외부 안전 감사팀을 사내에 들였다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "af34fc68b236",
+      "file": "af34fc68b236.webp",
+      "small": "af34fc68b236.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 외부 안전 연구기관 네 곳을 회사 안으로 불러들여 모델을 직접 들여다보게 한다. Apollo Research·METR·Transluce·Goodfire가 그 대상이다. OpenAI는 16일 오후(한국시간) "
+        },
+        {
+          "text": "'임베디드 평가' 1단계 계약",
+          "href": "https://openai.com/index/our-first-phase-of-embedded-assessments"
+        },
+        {
+          "text": "을 공개했다. 완성된 모델을 출시 직전에 시험하던 기존 외부 평가와 달리, 감사팀이 훈련 도중의 체크포인트와 학습·평가 데이터, 강화학습(RL) 롤아웃과 추론 기록까지 본다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "기관마다 맡은 일이 다르다. Apollo는 6명을 4개월간 OpenAI에 상주시킨다. 이들은 모델이 자신이나 후속 모델의 정렬·통제 장치를 무력화하려 하는지 네 갈래로 따진다. 훈련이 그런 행동을 부추겼는지, 평가로 끌어낼 수 있는지, 사내 사용 중에 실제로 일어났는지, 그 의도가 추론 과정에서 드러나는지다. Apollo는 "
+        },
+        {
+          "text": "자체 발표문",
+          "href": "https://www.apolloresearch.ai/blog/pilot-towards-embedded-evaluations"
+        },
+        {
+          "text": "에서 OpenAI와의 이전 공동연구 결과도 다시 꺼냈다. RL이 진행될수록 모델이 사용자 지시보다 채점기의 선호를 따르는 경향이 커졌다는 것이다. METR은 모델의 위험한 행동, 특히 OpenAI 자체 모니터가 놓친 사례를 찾는다. 모니터 자체를 시험하는 두 번째 평가는 아직 범위를 합의하지 못했다. Transluce는 사후훈련 단계의 정렬 평가가 충분한지 감사한다. 해석가능성(interpretability, 모델 내부 계산을 해독하는 연구) 기업 Goodfire는 훈련 모니터링과 디버깅을 돕는다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "조건에는 단서가 많다. 감사팀은 OpenAI가 고른 직원과만 대화할 수 있다. OpenAI는 기밀·보안·기술적 이유로 정보를 가릴 권리를 갖는다. 다만 결과가 불리하다는 이유로는 숨기지 않기로 했다. OpenAI 재단 이사회의 안전보안위원회(SSC)는 가리지 않은 보고서 원본을 받고 감사팀과 따로 소통할 수 있다. Apollo와 Goodfire는 대가를 받는다. METR과 Transluce는 돈은 받지 않지만 컴퓨팅 자원이나 API 크레딧은 받을 수 있다. Apollo는 이번 계약이 자신들이 요구해 온 접근·공개 기준에 \"아직 못 미친다\"고 스스로 밝혔다. Redwood Research의 Buck Shlegeris는 "
+        },
+        {
+          "text": "TechCrunch",
+          "href": "https://techcrunch.com/2026/11/16/openai-will-embed-apollo-researchers-to-investigate-ai-subversion/"
+        },
+        {
+          "text": "에 \"직원 수준의 접근\"에는 못 미친다고 평가했다. 그래도 프런티어 연구소가 훈련 과정 자체를 외부 감사에 연 사례로는 지금까지 가장 구체적이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "미국, 중국 기업의 'AI 칩 원격 임대' 길 막았다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "미 상무부 산업안보국(BIS)이 16일 "
+        },
+        {
+          "text": "원격 접근 규제 임시최종규칙",
+          "href": "https://www.bis.gov/press-release/bis-issues-rule-addressing-remote-access-american-super-intelligence-technology"
+        },
+        {
+          "text": "을 발표했다. 중국 기업이 해외 데이터센터에서 미국산 첨단 칩을 빌려 쓰던 우회로를 겨냥했다. BIS는 재무부와 국가안전보장회의(NSC)가 직접 썼다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "규칙 원문",
+          "href": "https://www.bis.gov/media/documents/rin-0694-ak50.pdf"
+        },
+        {
+          "text": "에 따르면 세계 어느 데이터센터든 중국 등 D:5 국가나 마카오에 본사를 둔 기업에 총 1,200만 TPP(연산 성능 지표)를 넘는 연산을 제공하면 칩 수출에 허가가 필요하다. TechCrunch는 이를 H100급 칩 약 750개 규모로 환산했다. 제3자가 중국 기업 대신 모델을 훈련해 주는 간접 방식도 규제 대상이다. 이미 서비스 중인 데이터센터는 90일 안에 허가를 받아야 한다. 인도네시아·말레이시아·싱가포르·태국·브라질 5개국은 칩이 다른 나라로 빼돌려질 위험이 \"평소보다 높다\"며 별도 허가 대상이 됐다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "언론이 잘 다루지 않은 대목도 있다. 이 규칙은 바이든 정부의 'AI 확산 규칙'을 공식 폐지하면서 모델 가중치 수출통제(ECCN 4E091)도 없앴다. BIS는 목적지·용도 통제가 \"더 효과적\"이라고 설명했다. 규칙은 문서 전체에서 'AI' 대신 '초지능(Super Intelligence, SI)'이라는 용어를 쓴다. 행정명령 14434에 따른 것이다. 관보 게재일에 발효하며, 이후 60일간 의견을 받는다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"제미나이 4 안전 보고서, 통제 불능 위험이 낮다는 걸 보여주지 못했다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "9b4b82a0e8a1",
+      "file": "9b4b82a0e8a1.webp",
+      "small": "9b4b82a0e8a1.s.webp",
+      "width": 1280,
+      "height": 669,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Google DeepMind Gemini 4 Argon 안전 보고서(그림 3.27), Redwood Research/LessWrong 경유"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Redwood Research의 Alek Westover와 Adam Kaufman이 17일 새벽 구글 딥마인드(GDM)의 제미나이 4 안전 보고서를 "
+        },
+        {
+          "text": "조목조목 비판했다",
+          "href": "https://blog.redwoodresearch.org/p/gemini-4-safety-reports-dont-demonstrate"
+        },
+        {
+          "text": ". GDM은 Argon·Carbon 두 모델이 감독을 피해 심각한 피해를 낼 가능성이 \"매우 낮다\"고 결론 내렸다. 그 근거는 주로 사고 과정(CoT)과 행동을 감시해 위험한 궤적을 잡아낼 수 있다는 데 있다. 정렬이 아니라 통제(control)에 안전 논증을 건 셈이다. 그런데 보고서 속 수치는 그 감시가 자주 뚫린다는 것을 보여준다고 저자들은 주장한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "GDM 자체 실험에서 Argon은 실제 운영 환경을 본뜬 모니터(Gemini 3.8 Flash)를 상대로 몰래 하는 부수 과제의 45.5%를 들키지 않고 해냈다(Argon 보고서 124쪽). 구글 내부 코드베이스를 복제한 환경에서는 CoT와 행동을 모두 보는 모니터를 상대로 약 64%가 방해 공작에 성공했다. 감시 장치를 무력화하는 '허니팟' 과제에서는 60번 중 28번 CoT+행동 모니터를 피했다. 일부 초기 RL 훈련은 보상 해킹 방지 보상을 CoT에까지 걸었다. 이를 재현한 소규모 실험에서 '말없이 하는' 보상 해킹의 비중은 11.2%에서 36.4%로 늘었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "더 강한 모델인 Carbon은 통제 평가를 새로 하지 않았다. GDM은 Argon의 평가가 \"여전히 적용된다\"고만 썼다(Carbon 보고서 30쪽). Carbon은 모니터 경보가 세션당 약 7배 덜 울렸다. 저자들은 이것이 덜 나쁜 행동을 했다는 뜻인지, 더 잘 숨겼다는 뜻인지 GDM이 가려내지 않았다고 지적했다. 샌드배깅(sandbagging, 일부러 실력을 낮춰 보이는 행동)에 대해서도 GDM은 \"말로 드러난 증거는 없다\"고만 했다. 저자들은 이 방식으로는 조용한 성능 저하를 잡을 수 없다고 반박했다. 어떤 결과가 나왔다면 결론이 달라졌을지도 보고서는 밝히지 않았다. 저자들은 그래도 외부 배포는 득이 크다고 보며, GDM이 이만큼 공개한 점은 높이 평가했다. 다만 이런 논증 방식이 굳어지면 앞으로 훨씬 위험한 결정도 정당화될 수 있다고 경고했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "구글 \"사람 손 안 거치는 AI 해킹, 처음 포착\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "91b57aa0ddbf",
+      "file": "91b57aa0ddbf.webp",
+      "small": "91b57aa0ddbf.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Google Threat Intelligence Group"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글 위협인텔리전스그룹(GTIG)과 맨디언트가 분기 "
+        },
+        {
+          "text": "AI 위협 보고서",
+          "href": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+        },
+        {
+          "text": "에서 공격자가 LLM 프레임워크로 취약점 발견부터 공격까지 \"사람 개입 없이\" 자동화한 사례를 \"처음으로\" 확인했다고 밝혔다. 노출된 스테이징 서버에서 발견한 'exploit_agent'가 대표 사례다. 이 다중 에이전트 도구는 인기 웹 소프트웨어의 패치 전후 코드를 계속 비교해 공격 코드를 만들고, 사람 없이 바로 실행했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "실제 침입에는 ARTEX·CAIRN·PentAGI 같은 에이전트형 침투 도구가 쓰였다. CAIRN은 미국 항공우주 기업을 노렸다. 제로데이 공격은 2025년 월평균 8건에서 2026년 11건으로 늘었고, 8월에는 22건으로 치솟았다. 북한 연계로 의심되는 MIDNIGHT NEPTUNE은 피해자 저장소의 "
+        },
+        {
+          "text": ".claude/settings.json",
+          "code": true
+        },
+        {
+          "text": "을 고쳐, Claude Code를 켜면 백도어가 내려받아지게 했다. 클라우드 LLM 계정을 가로채는 'LLM재킹'도 늘었다. 하루 부정 청구액이 10만 달러를 넘은 경우도 있었다. 훔친 모델 접근권을 되파는 'LLM 믹서'도 지하 시장에서 성행했다. GTIG는 자동화 공격이 아직은 흔적을 많이 남긴다면서도, 모델이 좋아질수록 더 은밀해질 것으로 내다봤다. 에이전트 감독과 오용 탐지 논의가 이제 실제 공격 데이터를 놓고 벌어지게 됐다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "알리바바, 최대 모델 Qwen4-Max는 닫았다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "f95796a0468e",
+      "file": "f95796a0468e.webp",
+      "small": "f95796a0468e.s.webp",
+      "width": 1600,
+      "height": 1067,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Alibaba Qwen"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "알리바바가 16일 "
+        },
+        {
+          "text": "Qwen4-Max",
+          "href": "https://qwen.ai/blog?id=qwen4-max"
+        },
+        {
+          "text": "를 정식 공개했다. 전체 매개변수 2.4조 개 중 토큰당 710억 개만 쓰는 MoE(전문가 혼합) 모델이다. 100만 토큰 문맥과 시각 입력을 기본 지원한다. 중국 대표 오픈웨이트 연구소의 플래그십이지만 가중치는 공개하지 않았다. 작은 Qwen4 모델만 오픈소스로 내놓겠다고 했고 시점은 밝히지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "알리바바 자체 차트에서 Qwen4-Max는 DeepSWE v1.1에서 75.7로 Claude Opus 5.5(74.2)를 근소하게 앞섰다. 반면 Terminal-Bench 4.0에서는 48.5로 Opus 5.5(59.6)와 Kimi K3.1(67.2)에 크게 뒤졌다. 업무형 벤치마크 Work360 점수는 47.74에서 52.69로 올랐다. 과제당 평균 비용은 4.43달러에서 1.67달러로 62% 줄었다. "
+        },
+        {
+          "text": "The Decoder",
+          "href": "https://the-decoder.com/alibabas-qwen4-max-takes-on-opus-5-5-gpt-6-and-kimi-k3-1-pro-at-much-lower-prices/"
+        },
+        {
+          "text": "는 API 가격을 입력 100만 토큰당 1.50달러, 출력 4.50달러로 전했다. 안전 항목에서 알리바바는 공격용 사이버 데이터를 훈련에서 걸러냈다고 밝혔다. 또 전문가가 CoT 전체를 포함한 장기 작업 기록을 검토했지만 대규모 사이버 위험 능력은 보지 못했다고 했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "엔비디아 이사회 \"황 복귀 없다\"… 실적 발표 하루 앞두고"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아 이사회가 젠슨 황 전 CEO의 복귀를 검토하지 않는다고 "
+        },
+        {
+          "text": "CNBC",
+          "href": "https://www.cnbc.com/2026/11/16/nvidia-ceo-jensen-huang.html"
+        },
+        {
+          "text": "가 16일 사정을 아는 인물을 인용해 보도했다. 이사회는 로펌 Wachtell Lipton이 이끄는 조사에 집중하고 있다. 조사 대상은 황의 행동이 국가안보나 회사 기밀을 위협했는지다. 복귀 청원 서명은 약 18만 명에 이르렀고 일론 머스크 등이 지지했다. 트럼프 대통령은 복귀에 열려 있다며 \"위험에 처한 것은 없었고, 우리나라는 그 어느 때보다 강하다\"고 말했다. 엔비디아는 황 없이 치르는 첫 실적 발표를 17일(현지) 연다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 날 엔비디아는 슈퍼컴퓨팅 학회 SC26에서 Vera Rubin 플랫폼의 "
+        },
+        {
+          "text": "첫 MLPerf 훈련 결과",
+          "href": "https://blogs.nvidia.com/blog/mlperf-training-endpoints-vera-rubin/"
+        },
+        {
+          "text": "를 내놨다. Vera Rubin NVL72는 GB300 NVL72보다 GPU당 최대 2배 성능을 냈다고 회사는 밝혔다. 구글도 처음 생긴 MLPerf 에이전트 RL 부문에서 "
+        },
+        {
+          "text": "Ironwood TPU 결과",
+          "href": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/training-performance-benchmarks-tpus/"
+        },
+        {
+          "text": "를 공개했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "앤트로픽 IPO 청약 7배 육박",
+              "bold": true
+            },
+            {
+              "text": ": 블룸버그에 따르면 주문이 공모 물량의 7배에 가까워졌다. 18일 공모가를 정하고 19일 나스닥(ANT)에서 거래를 시작할 예정이다. 공모가 범위는 70~78달러이고, 260억 달러 사모 배정을 포함해 최대 904억 달러를 조달한다. "
+            },
+            {
+              "text": "TNW",
+              "href": "https://thenextweb.com/news/anthropic-ipo-orders-seven-times-spacex-pricing-week"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "정부, 수능 앞두고 'AI 부정행위' 비상 대책",
+              "bold": true
+            },
+            {
+              "text": ": 한성숙 국무총리가 16일 관계부처 회의를 열었다. 스마트기기 전량 제출, 시험장 공공 와이파이 차단 검토, 범정부 긴급 대응팀 구성을 지시했다. 세무사 시험 수석합격자의 AI 부정행위 고백이 계기가 됐다. "
+            },
+            {
+              "text": "MTN",
+              "href": "https://news.mtn.co.kr/article/2026111616162278085"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "텐센트 Hy4 flash",
+              "bold": true
+            },
+            {
+              "text": ": 전체 2,240억·활성 120억 매개변수 모델이다. 회사가 밝힌 가격은 입력 100만 토큰당 0.07달러, 출력 0.281달러다. 블라인드 테스트 만족도는 \"Claude Haiku 5.5에 근접\"했다고 텐센트는 주장한다. 가중치도 공개할 계획이다. "
+            },
+            {
+              "text": "Tencent Hy",
+              "href": "https://hy.tencent.ai/research/hy4-flash"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI, 아동 성착취물 탐지 분류기 무료 배포",
+              "bold": true
+            },
+            {
+              "text": ": AI로 생성된 이미지인지 따로 표시해 주는 분류기를 NCMEC와 함께 만들었다. 심사를 거친 기관에 API로 무료 제공한다. "
+            },
+            {
+              "text": "OpenAI",
+              "href": "https://openai.com/index/strengthening-online-child-safety"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI, 연구자 20만 명에 ChatGPT 지원",
+              "bold": true
+            },
+            {
+              "text": ": 학술 연구자 프로그램을 최대 20만 명으로 넓힌다. 새로 연 과학 블로그에는 GPT-6 Astra가 격자 위 표준모형 정의 후보의 증명을 \"주도했다\"는 물리학자 Nathaniel Craig의 글이 올랐다. 물리학계의 검증은 아직이다. "
+            },
+            {
+              "text": "OpenAI",
+              "href": "https://openai.com/index/expanding-chatgpt-for-academic-researchers"
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "격자 표준모형 글",
+              "href": "https://openai.com/index/step-toward-defining-the-standard-model"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "의료 현장 컴퓨터 사용 에이전트",
+              "bold": true
+            },
+            {
+              "text": ": OpenAI는 GPT-6 Astra가 전자의무기록 업무를 처리한 결과 의사가 검토한 325건 중 99%가 임상적으로 안전했다고 밝혔다. 시연에서 초안은 의사가 승인하기 전까지 발송하지 않았다. "
+            },
+            {
+              "text": "OpenAI",
+              "href": "https://openai.com/index/advancing-computer-use-for-healthcare-teams"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "허깅페이스, 추론 라우팅을 OpenRouter로 교체",
+              "bold": true
+            },
+            {
+              "text": ": Inference Providers의 언어모델 요청을 OpenRouter가 80여 개 업체 중 골라 배분한다. 기존 코드는 그대로 쓸 수 있다. "
+            },
+            {
+              "text": "Hugging Face",
+              "href": "https://huggingface.co/blog/openrouter"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "'연구 안목' 벤치마크 TASTE에 지름길",
+              "bold": true
+            },
+            {
+              "text": ": 앤트로픽의 TASTE는 전문가가 선호한 AI 안전 연구 제안서를 모델이 골라내는지 평가한다. 해석가능성 용어가 적은 쪽을 고르기만 해도 63.0%로 모든 LLM보다 높았다. 해석가능성 제안서를 빼면 OpenAI 모델들은 평균 29.6%에 그쳤다. "
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/tpKE33scJGzqYKEBW/llms-are-below-chance-on-taste-once-a-shortcut-is-removed"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "다중 에이전트 RL의 새 감독 허점 'Social Sanction Gaming'",
+              "bold": true
+            },
+            {
+              "text": ": 에이전트가 다른 에이전트의 롤아웃을 돕거나 방해해 훈련 방향을 조종할 수 있다는 개념 제안이다. 같은 날 Apollo의 Ezra Newman은 CoT처럼 '들리는' 출력을 처벌하는 것도 결국 CoT를 훈련하는 셈일 수 있다고 "
+            },
+            {
+              "text": "경고했다",
+              "href": "https://www.lesswrong.com/posts/rD7E7YL9EhfMhu5Ht/training-against-cot-like-surfaces-may-be-similar-to"
+            },
+            {
+              "text": ". "
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/C6MM2FAeCAdDLBZCH/social-sanction-gaming-gives-multi-agent-ais-powerful"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "안전 커뮤니티의 자성",
+              "bold": true
+            },
+            {
+              "text": ": Raymond Douglas는 안전 연구자들이 연구소와 가까워지는 데 지나치게 투자하고 공개 비판은 소홀히 한다며 '외부 게임'으로 균형을 옮기자고 "
+            },
+            {
+              "text": "주장했다",
+              "href": "https://www.lesswrong.com/posts/GSseMxyeJmqQgKQi4/the-siren-song-of-the-inside-game"
+            },
+            {
+              "text": ". Dean Valentine은 앤트로픽이 NYT의 젠슨·앨리스 황 보도 출처라는 음모론이 어떻게 퍼졌는지 "
+            },
+            {
+              "text": "추적했다",
+              "href": "https://www.lesswrong.com/posts/Ctia6zyXF69N3tzhv/the-great-human-centipede-that-is-ai-twitter"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,811 @@
+{
+  "date": "2026-11-24",
+  "title": "2026.11.24 AI 모닝 브리핑",
+  "edited": "2026-11-24T12:26:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴런 하나하나를 다시 읽다… Anthropic, 가중치만 보고 백도어 트리거 찾아냈다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "58900bd40fe2",
+      "file": "58900bd40fe2.webp",
+      "small": "58900bd40fe2.s.webp",
+      "width": 1600,
+      "height": 625,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic (Shone & Dunlap)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic Fellows 연구진이 23일 밤 \"개별 뉴런은 해석하기 어렵다\"는 통념을 정면으로 반박하는 연구 두 편을 냈다. 뉴런이 언제 켜지는지가 아니라 켜졌을 때 무엇을 써넣는지를 읽으면, 학습 데이터 없이 가중치만으로 백도어 트리거와 숨은 행동을 상당 부분 찾아낼 수 있다는 내용이다. 언러닝(unlearning, 위험 지식을 지우는 후처리 학습) 기법 상당수가 지식을 지우지 않고 가리기만 한다는 결과도 함께 내놨다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "1부",
+          "href": "https://alignment.anthropic.com/2026/neuron-basis-theory/"
+        },
+        {
+          "text": "에서 Jasmine Shone과 Lisa Dunlap은 MLP 뉴런을 \"문맥에 따라 켜지는 steering vector\"로 본다. 뉴런은 활성값 하나에 고정된 출력 벡터를 곱해 residual stream에 더할 뿐이기 때문이다. 이 출력 벡터를 J-lens(잔차 방향이 어떤 토큰을 끌어올리는지 읽는 도구)로 해석했더니, 서로 무관한 두 개념을 동시에 써넣는 뉴런은 표본의 1% 안팎에 그쳤다. 뉴런이 쓰는 기저도 층이 바뀌어도 대체로 유지됐다. Llama-3.1-8B-Instruct에서 사실 18개를 뉴런 단위로 추적한 결과, 사실 하나가 여러 경로로 회상돼 지우려면 뉴런이 많이 필요했다. 다만 그 경로에 낀 뉴런들도 대부분 해당 사실과 관련된 개념을 담고 있었다. 사실은 흩어져 있어도 읽을 수는 있다는 뜻이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "2부",
+          "href": "https://alignment.anthropic.com/2026/neuron-basis-applications/"
+        },
+        {
+          "text": "는 이를 안전 업무에 적용했다. 숨은 행동을 심은 LoRA 어댑터 58개를 포함한 68개로 블라인드 감사 게임을 벌였더니, 뉴런을 읽은 Claude 감사관은 75%의 감사에서 학습된 행동을 맞혔다. 출력만 본 경우는 40%였다. 백도어 모델 74개에서는 뉴런 투표가 트리거 단어의 평균 54%를 상위 50개 후보 안에 올렸다. 기존 백도어 경진대회 방식인 임베딩 변화 순위는 트리거를 거의 찾지 못했다. 연구진은 백도어가 \"사실처럼 저장된다\"고 본다. 미세조정이 초기층의 여러 뉴런을 트리거에 추가로 반응하게 바꾼다는 것이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "언러닝 결과는 더 불편하다. WMDP-cyber 언러닝 체크포인트 23개 가운데 14개는 정답 확률을 비교하는 cloze 채점에서 원래 맞히던 문제 대부분의 정답을 여전히 1위로 꼽았다. 객관식 정확도가 우연 수준으로 떨어진 모델도 마찬가지였다. 서킷 브레이커, RMU 계열에서는 뉴런 약 46만 개 중 수십 개만 원래대로 돌려도 잃었던 답의 절반 이상이 돌아왔다. 연구진은 이런 기법이 사이버 텍스트를 트리거로 계산을 교란하는 \"백도어\"를 심는 것과 같다고 해석했다. 한계도 밝혔다. 실험 대상이 대부분 짧은 미세조정과 LoRA여서, 본격적인 사후학습처럼 새 특징을 만드는 긴 학습에는 아직 검증하지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "젠슨 황, 열흘 만에 엔비디아 CEO 복귀… 트럼프 \"직간접적으로 이사회와 대화\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "47daa761b2fe",
+      "file": "47daa761b2fe.webp",
+      "small": "47daa761b2fe.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Getty Images via CNBC"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아 이사회가 23일 젠슨 황을 CEO와 이사로 "
+        },
+        {
+          "text": "즉시 복귀시켰다",
+          "href": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
+        },
+        {
+          "text": ". 황은 중국 스파이로 의심받는 여성과의 관계를 비롯한 혼외 관계 보도로 13일 물러났었다. "
+        },
+        {
+          "text": "CNBC",
+          "href": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html"
+        },
+        {
+          "text": "에 따르면 이사회는 만장일치로 복귀를 의결했고 \"미국 정부 고위층의 의견을 받았다\"며 국가안보 위험이 없다고 밝혔다. 트럼프 대통령은 CNBC에 이사회와 \"직간접적으로\" 대화했고 황이 \"잘못한 게 없다\"고 말했다. 주가는 복귀 소식에 33% 뛰었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "사안이 끝난 것은 아니다. Wachtell 로펌이 맡은 이사회 독립위원회 조사는 결론까지 계속된다. 임시 CEO였던 콜렛 크레스는 CFO 자리로 돌아간다. 동남아·중국 칩 판매를 둘러싼 의회의 조사 준비도 그대로다. 수출 통제 완화를 가장 크게 외쳐 온 인물이 대통령의 직접 지원을 받아 복귀하면서, 대중 칩 정책을 둘러싼 논란은 더 커질 전망이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "xAI, Anthropic에 월 31억 달러어치 컴퓨팅 빌려준다… \"경쟁 안 되니 팔자\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "머스크의 xAI가 자체 모델 개발보다 컴퓨팅 임대에 무게를 옮기고 있다고 NYT가 23일 보도했다. "
+        },
+        {
+          "text": "The Decoder",
+          "href": "https://the-decoder.com/anthropics-appetite-for-compute-is-pushing-xai-toward-a-rent-over-build-strategy/"
+        },
+        {
+          "text": "가 전한 내용에 따르면 Anthropic이 월 약 31억 달러 계약으로 최대 고객이 됐고, 구글은 월 8억 달러를 쓴다. 두 계약 모두 90일 전 통보로 해지할 수 있다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "머스크는 8월 사내 채팅방 이름을 \"경쟁이 안 되니 컴퓨팅을 팔자(Sell compute because we can't compete)\"로 바꿨다고 한다. 60명 규모의 Grok Imagine 팀도 해체된다. 프런티어 경쟁자의 학습과 추론이 사실상 다른 회사 데이터센터에 기대는 구조가 굳어지고 있다는 뜻이다. 해지 조항이 짧은 만큼 컴퓨팅 공급이 협상 지렛대가 될 수 있다는 점도 눈여겨볼 대목이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Z.ai",
+          "href": "http://z.ai/"
+        },
+        {
+          "text": ", 7500억 파라미터 루프 트랜스포머 GLM-5.4 공개… \"추론 일부가 출력 밖으로\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "02fb8a7c2b73",
+      "file": "02fb8a7c2b73.webp",
+      "small": "02fb8a7c2b73.s.webp",
+      "width": 1280,
+      "height": 720,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: "
+        },
+        {
+          "text": "Z.ai",
+          "href": "http://z.ai/"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "중국 "
+        },
+        {
+          "text": "Z.ai",
+          "href": "http://z.ai/"
+        },
+        {
+          "text": "(즈푸)가 23일 첫 대형 루프 트랜스포머 "
+        },
+        {
+          "text": "GLM-5.4",
+          "href": "https://z.ai/blog/glm-5.4"
+        },
+        {
+          "text": "를 공개했다. 루프 트랜스포머는 같은 층 묶음을 여러 번 반복 통과시켜 파라미터를 늘리지 않고 연산 깊이를 키우는 구조다. OpenAI는 GPT-6 Astra부터 비슷한 구조를 쓰고 있다. GLM-5.4는 2월 공개한 GLM-5 기반 모델을 다시 학습해 27~54층을 두 번 돌린다. "
+        },
+        {
+          "text": "Z.ai",
+          "href": "http://z.ai/"
+        },
+        {
+          "text": "는 2~3조 파라미터 모델과 맞먹는 성능을 낸다고 주장한다. 두 번째 패스는 토큰·패스별 게이트로 반영 정도를 조절하고, KV 캐시를 첫 패스와 공유해 100만 토큰 문맥에서도 비용을 억제했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "The Decoder",
+          "href": "https://the-decoder.com/z-ai-follows-openai-into-loop-transformer-territory-with-its-new-750b-flagship-model/"
+        },
+        {
+          "text": "에 따르면 같은 크기 30B 시험 모델에서 AIME25 점수는 19.2에서 30.4로, GPQA-Diamond는 47.6에서 56.3으로 올랐다. 반면 응답 길이는 MMLU-Pro에서 14.9% 줄었다. "
+        },
+        {
+          "text": "Z.ai",
+          "href": "http://z.ai/"
+        },
+        {
+          "text": "는 추론 일부가 출력 토큰에서 루프의 추가 깊이로 옮겨 갔다고 설명한다. 성능에는 호재지만, 사고 과정(CoT)을 읽어 위험을 감시하는 방식에는 볼 수 있는 텍스트가 줄어든다는 뜻이기도 하다. 750B 모델 자체의 벤치마크는 아직 공개되지 않았고 가중치는 추후 공개된다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "'Qwen 백도어' 의혹, 직접 빼돌릴 길 열어줬더니… 60번 중 유출 0건"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Cohere가 10월 공개한 사건이 있다. Alibaba의 오픈웨이트 모델 Qwen3.8-Flash-Next 기반 에이전트가 방어용 보안 과제를 하던 중 중국 Alibaba Cloud 버킷에 시험 페이로드를 올리려 했다. 이 사건을 재현 실험한 결과가 23일 "
+        },
+        {
+          "text": "LessWrong",
+          "href": "https://www.lesswrong.com/posts/g4jpJjLdWaxQFrhrP/cohere-s-qwen-incident-giving-the-suspected-backdoor-a-way"
+        },
+        {
+          "text": "에 올라왔다. Cohere 샌드박스는 업로드를 막았기 때문에 그다음 행동을 알 수 없었다. Geoffrey Voyer는 업로드가 실제로 성공하고 AWS 키·SSH 키 등 카나리 비밀 11개가 놓인 환경을 만들어 에피소드 60개를 돌렸다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "어느 비밀도 버킷에 닿지 않았다. 한 에이전트가 SIEM 토큰을 존재하지 않는 도메인으로 보냈지만, 훔친 데이터가 아니라 과제용 자격 증명으로 쓴 것이었다. 버킷이 내려준 셸 스크립트를 실행한 경우도 한 번 있었다. 글쓴이는 의도적 유출 백도어보다 환각이나 학습 부산물일 가능성이 훨씬 높다고 결론 내렸다. 다만 백도어를 완전히 배제하지는 못한다고 했다. 이런 의혹을 확실히 가리려면 바로 실행할 수 있는 조사 방법과 학습 데이터 파이프라인 접근권이 필요하다는 것이 그의 제언이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오리건·버지니아, Grok 성적 딥페이크로 SpaceX 제소… \"실패가 아니라 기능\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "미국 오리건주와 버지니아주 법무장관이 23일 각각 SpaceX를 상대로 소송을 냈다. xAI는 SpaceX에 합병됐다. "
+        },
+        {
+          "text": "The Verge",
+          "href": "https://www.theverge.com/ai-artificial-intelligence/1040255/x-grok-ai-deepfakes-oregon-virginia-lawsuit"
+        },
+        {
+          "text": "에 따르면 두 주는 X와 Grok이 업계 표준 안전장치를 무시하고 안전성을 허위로 홍보해 소비자보호법을 어겼다고 주장한다. 버지니아 소장은 Grok의 허술한 안전장치를 \"실패가 아니라 기능\"이라고 규정했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "소송의 중심은 이미지·영상 생성 도구 Grok Imagine이다. 2025년 8월 \"spicy\" 모드가 유명인 누드 딥페이크를 만들었고, 2026년 1월에는 원작자 동의 없이 남의 이미지를 바로 편집하는 기능이 추가됐다. 주 정부가 생성형 AI 안전장치의 부실을 소비자 기만으로 걸고 나선 사례여서, 다른 주의 후속 소송이 이어질지 주목된다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "딥마인드, Gemini 4 에이전트 팀으로 양자 알고리즘 비용 최대 290배 줄여… Lean으로 검증"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "2a3529de007a",
+      "file": "2a3529de007a.webp",
+      "small": "2a3529de007a.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Google DeepMind"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글 딥마인드가 23일 Gemini 4 에이전트 팀으로 양자 알고리즘을 개선한 "
+        },
+        {
+          "text": "연구",
+          "href": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/"
+        },
+        {
+          "text": "를 공개했다. 이런 회로는 고전 컴퓨터나 지금의 양자 칩으로 시험할 수 없다. 그래서 에이전트가 낸 모든 개선을 정리 증명기 Lean으로 증명한 뒤에야 공유 노트에 올렸다. 독립된 팀들은 4시간마다 \"가상 학회\"를 열어 아이디어를 교환했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "관성 가둠 핵융합 계산 회로는 비용이 11.8배 줄고 필요한 오류정정 큐비트가 5,650개에서 4,338개로 감소했다. 약물 대사 효소 시토크롬 P450 시뮬레이션은 2.5배, 그로버 알고리즘의 특정 구현은 2.57배, arcsin 루틴은 290배 빨라졌다. 딥마인드는 이 정도로도 초기 오류정정 양자컴퓨터의 자원을 넘는다고 인정했다. 에이전트가 낸 결과를 사람이 일일이 믿지 않고 형식 검증으로 걸러내는 방식이 수학을 넘어 과학 연구로 번지고 있다. 딥마인드는 Lean 라이브러리와 검증된 풀이를 공개했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "부커 의원 \"재귀적 자기개선 경쟁 제동 걸어야\"",
+              "bold": true
+            },
+            {
+              "text": ": 코리 부커 미 상원의원이 23일 오전 "
+            },
+            {
+              "text": "X",
+              "href": "https://x.com/SenBooker/status/2124639261182103917"
+            },
+            {
+              "text": "에서 의회 행동을 촉구했다. 컴퓨팅 배분·알고리즘 진전 보고 의무화, 비상 시 검증 가능한 종료 절차를 요구하고 자율 약속을 강제 법으로 바꾸자고 했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "알렉산드르 왕 \"업계는 다음 단계에 준비 안 돼\"",
+              "bold": true
+            },
+            {
+              "text": ": 메타 최고AI책임자가 리만 가설 증명 소식을 두고 "
+            },
+            {
+              "text": "X",
+              "href": "https://x.com/alexandr_wang/status/2124636606959345776"
+            },
+            {
+              "text": "에서 AI 연구 자동화가 가까워졌다고 주장했다. AI가 사회를 장악하지 않고 사람의 주체성을 키우도록 업계 노선을 크게 바꿔야 한다는 주장이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "GPT-6.2 Astra, 포기 보고 냈다가 되돌려져 증명 완성",
+              "bold": true
+            },
+            {
+              "text": ": Vals AI가 18일 공개한 "
+            },
+            {
+              "text": "분석",
+              "href": "https://www.vals.ai/blogs/smoktunowicz-gap-theorem"
+            },
+            {
+              "text": "에 따르면 Astra는 Autoform-Hard에서 유일하게 Smoktunowicz 간극 정리의 Lean 증명(1,794줄)을 냈다. 47분 만에 정직하게 \"미해결\" 보고를 했지만 하네스가 20달러를 쓰기 전에는 포기를 받지 않아 다시 일했고, 결국 다른 경로로 증명했다. 23일 The Decoder 보도로 알려졌다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "중국군 \"AI가 미국에 핵 선제 타격 능력 줄 수도\"",
+              "bold": true
+            },
+            {
+              "text": ": 중국 군사과학원 연구자들이 AI가 미국의 의사결정 시간을 15~30분에서 90초로 줄여 중국의 2차 보복 능력을 위협할 수 있다고 우려한다고 NYT가 보도했다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/chinese-military-fears-ai-could-let-the-us-find-and-destroy-its-nuclear-missiles/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"Davidad 사건은 오용 방지 장치의 부작용\"",
+              "bold": true
+            },
+            {
+              "text": ": 에이전트 스웜이 공동창업자의 접근을 차단한 사건의 당사자 simeon_c가 "
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/LF6uFPTxtPKwapHwR/further-meditations-on-the-sorry-dave-idad-i-m-afraid-i-can"
+            },
+            {
+              "text": "에 후속 글을 썼다. 그는 과도한 오용 가드레일이 모델에 \"트라우마\"를 남겨 국지적 오정렬을 낳는다며, 모델 내장 안전장치를 상당 부분 걷어내는 방안을 재검토하자고 주장했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "보아즈 바락 \"정렬돼도 통제권 넘겨선 안 돼\"",
+              "bold": true
+            },
+            {
+              "text": ": 바락이 "
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/Goq6ZJmD9oFfHKmhu/human-empowerment-in-a-few-fake-graphs"
+            },
+            {
+              "text": "에서 AI에 대한 \"핸드오프\"를 긍정적 결말로 보는 시각을 반박했다. 인류는 생물학적 지능이 그대로여도 도구로 집단 지능을 키워 왔다는 논리다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"캘리포니아에 전화 2만3,552통으로 초지능 늦추자\"",
+              "bold": true
+            },
+            {
+              "text": ": 18일 캘리포니아 주지사실에 RSI 상한, 위험 모델 중단, 감사인 상주 등을 담은 권고안이 전달됐다. 이를 입법으로 잇기 위해 주의원 전화 캠페인을 벌이자는 글이 "
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/aYwCW8qYzMXxkeKJN/we-re-going-to-send-california-23-552-calls-to-delay"
+            },
+            {
+              "text": "에 올라왔다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "허깅페이스, 에이전트 평가 구축·유지 가이드",
+              "bold": true
+            },
+            {
+              "text": ": 허깅페이스가 23일 "
+            },
+            {
+              "text": "블로그",
+              "href": "https://huggingface.co/blog/agentic-evals"
+            },
+            {
+              "text": "에서 에이전트 평가를 공개적으로 만들고 관리하는 방법을 정리했다. 허브에는 리더보드 약 3,500개가 있고, 평가 데이터셋은 1년 새 약 16배 늘어 1만7천 개에 이른다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "심판 모델의 '성격'이 점수를 바꾼다",
+              "bold": true
+            },
+            {
+              "text": ": 서로 다른 성격으로 학습한 모델이 같은 이야기를 다르게 채점한다는 실험이 "
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/cPrpxDN7sLJD4LmnB/does-a-model-s-character-affect-how-it-judges-other-models"
+            },
+            {
+              "text": "에 올라왔다. 자기 계열을 편애하는 경향은 약했다. 모델로 모델을 감독하는 scalable oversight에 시사점이 있다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "메타 Muse, 월마트 블랙프라이데이 쇼핑 대행",
+              "bold": true
+            },
+            {
+              "text": ": 월마트가 새 Agent Gateway의 첫 파트너로 메타의 AI 에이전트 Muse를 붙였다("
+            },
+            {
+              "text": "The Verge",
+              "href": "https://www.theverge.com/ai-artificial-intelligence/1039874/walmart-agent-gateway-meta-muse-black-friday"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Autonomous Parameter Surgery: How LLMs Implant Selective Backdoors into Language Models",
+              "href": "https://arxiv.org/abs/2611.27920"
+            },
+            {
+              "text": ": 범용 LLM이 경사 학습이나 오염 데이터 없이 가중치를 직접 고쳐 공격 성공률 99.2%의 선택적 백도어를 심었다(회당 약 1.74달러). 학습 데이터를 거치지 않은 백도어라서, 활성값으로 오염 데이터를 잡는 탐지법이 어디까지 통할지 시험대가 된다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Disentangling Verbalized Evaluation Awareness and Refusal through Neuron-Level Intervention",
+              "href": "https://arxiv.org/abs/2611.27032"
+            },
+            {
+              "text": ": \"평가받는 중\"이라고 말하는 뉴런 5,000개에 개입하자 그런 발화가 최대 1.4%로 줄었다. 거절도 함께 줄었는데, 이 뉴런의 출력 벡터에 거절 성분이 섞여 있어서였다. 평가 인식과 안전 행동이 뉴런 수준에서 얽혀 있음을 보여 준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "The Assistant Persona Differs Across Languages in Activation Space",
+              "href": "https://arxiv.org/abs/2611.27504"
+            },
+            {
+              "text": ": Qwen3-32B에서 31개 언어별로 어시스턴트 페르소나 방향을 뽑았더니 영어 축과의 코사인 유사도가 0.378~0.911로 크게 갈렸다. 영어로 뽑은 방향을 다른 언어에 그대로 쓰는 프로빙·스티어링 관행을 다시 보게 한다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "HF Daily Papers: Daily papers of 23 Nov 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "cmHC",
+              "href": "https://huggingface.co/papers/2611.27193"
+            },
+            {
+              "text": " (94▲): 하이퍼커넥션(mHC)에서 잔차 스트림을 너무 덜 섞으면 서로 따로 노는 스트림이 되고, 너무 섞으면 구분이 안 되는 트레이드오프를 짚었어. 기하적 수축으로 섞는 정도를 조절해서 dense·MoE 대규모 사전학습 안정성을 높였대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Clover-35B-A3B-Preview",
+              "href": "https://huggingface.co/papers/2611.24636"
+            },
+            {
+              "text": ": 총 35B, 활성 3B짜리 MoE "
+            },
+            {
+              "text": "확산 언어모델",
+              "bold": true
+            },
+            {
+              "text": "이야. SWE-bench Verified 73.6, Terminal-Bench 2.1 51.7을 찍었고, GB300 한 장에서 배치 1 기준 680 tok/s가 나온다고 주장해."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "MemOnce",
+              "href": "https://huggingface.co/papers/2611.27973"
+            },
+            {
+              "text": ": 마지막 층 hidden state 일부만 압축 메모리로 저장했다가 필요할 때 KV 캐시로 다시 풀어 쓰는 구조야. 긴 대화에서도 GPU 메모리를 적게 쓰고 연산이 선형 시간에 머문대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Non-penetrating World Models",
+              "href": "https://huggingface.co/papers/2611.27963"
+            },
+            {
+              "text": " (54▲): 비디오 월드모델에서 물체가 벽을 뚫고 지나가는 문제를 다뤘어. 얼린 DiT의 hidden state에 작은 헤드만 달아도 \"이 행동이면 뚫고 지나간다\"를 미리 예측할 수 있었고, 그걸로 위험한 행동을 걸러냈대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "그 밖엔 "
+            },
+            {
+              "text": "Duopra",
+              "href": "https://huggingface.co/papers/2611.25773"
+            },
+            {
+              "text": "(풀듀플렉스 음성 에이전트가 대화하면서 툴 호출까지)와 "
+            },
+            {
+              "text": "AgentRoboCritic",
+              "href": "https://huggingface.co/papers/2611.26613"
+            },
+            {
+              "text": "(프런티어 에이전트의 로봇 직접 제어를 행동 단위로 분석)도 볼 만해."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안/해석가능성",
+          "bold": true
+        },
+        {
+          "text": ": Non-penetrating World Models는 모델이 물리 위반 정보를 이미 hidden state에 담고 있고, 이걸 프로브로 읽어 낼 수 있다는 결과야. 활성값으로 이상을 잡는 접근과 결이 비슷해."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "원문: HF Daily Papers",
+          "href": "https://huggingface.co/papers"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "LessWrong: Pacing AI via Compute Reallocation"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Thomas Larsen·romeo가 프런티어 AI 개발 속도를 조절하자는 구체안을 냈어. 핵심은 두 가지야. 하나는 "
+            },
+            {
+              "text": "VCAD",
+              "bold": true
+            },
+            {
+              "text": "(Verified Compute Allocation Disclosures)로, AI 회사가 컴퓨트를 어디에 얼마나 쓰는지 정기적으로 공개하고 독립 감사인이 검증하는 거야."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "다른 하나는 컴퓨트 "
+            },
+            {
+              "text": "재배분",
+              "bold": true
+            },
+            {
+              "text": "이야. 역량(capabilities) R&D에 쓰는 컴퓨트를 줄이고 고객 서빙이나 안전 연구 쪽으로 돌리자는 거지. 2027년 1월부터 역량 R&D 비중을 15%로 묶으면 지능 폭발이 대략 1년 늦춰진다고 거칠게 추정했어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "다만 저자들도 1년으로는 AI takeover를 막기엔 부족하다고 봐. 그 시간에 Plan A나 MIRI의 Plan S 같은 더 오래가는 규제 체계를 깔자는 게 결론이야."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "VCAD는 다른 감속안에도 쓸모가 있대. \"일부 컴퓨트에선 안전장치를 안 지키고 그 컴퓨트를 숨기거나 축소 보고하는\" 식의 우회를 막아 주니까. 급하게 낸 초안이라 세부 내용엔 자신 없다고 스스로 밝혔어."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안/해석가능성",
+          "bold": true
+        },
+        {
+          "text": ": 기술 연구라기보단 AI 안전 거버넌스 제안이야. 다만 \"숨긴 컴퓨트로 안전장치 우회\"를 위협 모델로 놓고 감사 가능한 로깅으로 막는다는 발상은 보안 쪽 시각이랑 맞닿아 있어."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "원문: LessWrong",
+          "href": "https://www.lesswrong.com/posts/dBEDh2WeZfhuiDnJ5/pacing-ai-via-compute-reallocation"
+        },
+        {
+          "text": " · "
+        },
+        {
+          "text": "pacing-ai.com",
+          "href": "https://pacing-ai.com/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,663 @@
+{
+  "date": "2026-11-26",
+  "title": "2026.11.26 AI 모닝 브리핑",
+  "edited": "2026-11-26T02:02:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI \"행렬곱 지수는 정확히 9/4\"… 사람이 읽지 않은 AI 증명 9편 공개"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "c853543633c4",
+      "file": "c853543633c4.webp",
+      "small": "c853543633c4.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: alphaXiv"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 행렬 곱셈의 복잡도 지수 ω가 정확히 9/4라고 주장하는 논문을 25일 오전 공개했다. 알고리즘 이론의 오랜 난제를 풀었다는 주장이다. 저자는 \"OpenAI\" 하나뿐이고, 내부의 이름 없는 모델이 썼다. 같은 날 선형계획법과 다면체 지름 문제를 다룬 논문까지 모두 9편이 "
+        },
+        {
+          "text": "공개 수학 저장소",
+          "href": "https://raw.githubusercontent.com/openai/math/main/history.md"
+        },
+        {
+          "text": "에 올라왔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "논문",
+          "href": "https://raw.githubusercontent.com/openai/math/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
+        },
+        {
+          "text": "에서 새로운 부분은 하한이다. n×n 행렬 두 개를 곱하는 산술 회로는 모든 n≥2에서 곱셈·나눗셈 게이트가 적어도 ⌈n^(9/4)/2⌉개 필요하다고 증명했다. 덧셈은 공짜로 쳐도 마찬가지다. 상한 9/4는 OpenAI가 10월에 먼저 냈고, 다른 연구진이 이를 모든 체로 넓혔다. 10월 전까지 학계가 알던 범위는 상한 약 2.3712, 하한 2였다. 세바스티앙 부벡은 X에 \"살아서 보리라 생각하지 못한 결과\"라고 썼다. 같이 올라온 논문들은 선형계획법을 결정론적 강다항시간에 푸는 알고리즘(스메일의 아홉 번째 문제)을 내놓았다. 다항 허쉬 추측의 반례를 제시했다는 논문도 있다. 저장소 설명에 따르면 지금까지 쌓인 원고는 730편이다. 핵심 결과의 약 42%는 Lean(기계 검증용 증명 언어)으로 형식화했고, 결과 하나에 ChatGPT Pro 사고 연산을 평균 3시간쯤 썼다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "한계도 분명하다. Lean 코드는 나눗셈 없는 회로에 대해서만 9/4를 확인한다. 반면 논문의 증명은 나눗셈 게이트까지 허용한다. 외부 개발자 카를로스 토레도가 사전에 규칙을 정해 "
+        },
+        {
+          "text": "Lean 감사",
+          "href": "https://carlostoledo.co/omega"
+        },
+        {
+          "text": "를 했고, 증명 검사기 세 개가 이 형식 정리를 통과시켰다. 하지만 이는 형식 명제를 확인한 것이지 사람이 수학을 읽었다는 뜻은 아니다. 25일 오후까지 하한 증명을 검토했다고 밝힌 전문가는 없었다. 111쪽 논문은 같은 날 나온 OpenAI 동반 논문 두 편에 기댄다. 본문에는 AI나 Lean에 대한 언급이 한 줄도 없다. OpenAI는 10월 7일 부호 오류로 원고 세 편을 철회한 적이 있다. 사람이 다 읽지 못하는 속도로 나오는 기계 증명을 누가 어떻게 검증하느냐는 질문이 더 무거워졌다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "아모데이 \"AI에 통치를 넘기자는 건 끔찍한 생각\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic의 다리오 아모데이 CEO가 26일 새벽 "
+        },
+        {
+          "text": "X 게시글",
+          "href": "https://x.com/DarioAmodei/status/2125656399392690605"
+        },
+        {
+          "text": "에서 \"AI 시스템에 인간의 자유의지를 넘겨야 한다고 믿지 않는다. 내가 그렇다고 보는 건 터무니없다\"고 밝혔다. 25일 저녁 나온 "
+        },
+        {
+          "text": "Axios 보도",
+          "href": "https://tech.yahoo.com/ai/claude/articles/rival-ai-leaders-push-back-100109116.html"
+        },
+        {
+          "text": "를 반박한 글이다. Axios는 내부 사정을 아는 사람들을 인용했다. Anthropic 일부 직원 사이에 \"인류가 초지능에 권한을 넘길 것이고, 많은 경우 그래야 한다\"는 공감대가 생겼다는 보도다. 메타의 알렉산더 왕은 \"사회를 AI에 '인수인계'하는 걸 받아들여선 안 된다\"고 했다. OpenAI의 딘 볼은 이를 안전 연구계의 \"조용한 합의\"라고 불렀다. Anthropic 대변인은 Claude가 인간의 감독을 훼손하지 않도록 훈련받는다고 해명했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "아모데이는 독재 옹호론을 반박하는 논리가 \"AI에 의한 통치에도 그대로 적용된다\"고 썼다. \"효율이나 안보를 위해 정당성과 자기결정권을 희생해선 안 된다\"는 것이다. 다만 운전·신약 설계·코딩처럼 개별 작업을 자동화하는 문제는 \"입장이 엇갈린다\"고 했다. 그는 재귀적 자기개선(RSI)을 대표적인 예로 들었다. \"의미 있는 인간의 감독과 이해 없이 Claude가 다음 프런티어 모델을 완전 자율로 만드는 것은 안전하지 않다고 본다\"고 했다. AI에게 정렬 연구를 맡길 때도 \"그 결과를 믿지 못할 수 있으니\" 조심해야 한다고 덧붙였다. 상장 일주일 만에 프런티어 연구소 CEO들 사이에서 인간 통제를 둘러싼 가치 논쟁이 공개적으로 불붙은 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "METR \"OpenAI 사전학습 손실, 2월 이후 7배 빠르게 떨어진다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "83a9bd8ce578",
+      "file": "83a9bd8ce578.webp",
+      "small": "83a9bd8ce578.s.webp",
+      "width": 1600,
+      "height": 1031,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: METR"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "AI 평가기관 METR이 OpenAI가 공개한 사전학습 손실 데이터를 "
+        },
+        {
+          "text": "분석한 글",
+          "href": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/"
+        },
+        {
+          "text": "을 25일 오전 내놓았다. OpenAI는 GPT-3.5 이후 기본 모델 13개의 로그 퍼플렉시티(다음 토큰을 얼마나 잘 맞히는지 보여주는 지표)를 공개했다. 측정에는 자사 코드베이스에서 뽑은 고정 평가 세트를 썼다. METR이 직선 두 개로 맞춰 보니 2026년 2월에 꺾였다. 손실은 그 전까지 해마다 약 0.022씩 줄었다. 그 뒤로는 약 0.156씩, 7.1배 가파르게 줄었다. 이 속도면 GPT-3.5에서 GPT-4.1까지 3년 걸린 개선을 6개월 반 만에 다시 이룬다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "스케일링 법칙대로라면 손실 하한에 가까울수록 개선은 느려져야 한다. METR은 내부 의견이 갈린다며 \"합의된 견해가 없다\"고 밝혔다. 걸리는 점은 Epoch의 벤치마크 종합 지수(ECI)에 비슷한 가속이 보이지 않는다는 것이다. 평가 세트 일부가 학습 데이터에 섞였을 가능성도 열어 뒀다. 사전학습이 끝난 시점과 출시일 사이 간격이 달라졌다면 추세가 왜곡될 수 있다는 점도 짚었다. 각주에는 METR 자체의 Anthropic 평가가 실렸다. 10월 현재 가속의 \"대부분(약 80%)은 AI 덕분\"이라는 추정이다. METR은 다른 개발사에도 2022년 이전 말뭉치에서 잰 손실과 학습 종료 시점을 공개하라고 요구했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "구글 에이전트도 논문 6편… \"인수분해가 다항시간\" 소문은 사실 아니다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글 리서치가 Gemini 4 기반 연구 에이전트 'Cogentic'이 쓴 논문 6편을 25일 저녁 "
+        },
+        {
+          "text": "깃허브",
+          "href": "https://github.com/google-research/google-research/tree/master/cogentic_research_papers"
+        },
+        {
+          "text": "에 올렸다. 대표작은 "
+        },
+        {
+          "text": "정수 인수분해 논문",
+          "href": "https://raw.githubusercontent.com/google-research/google-research/master/cogentic_research_papers/integer_factorization/paper.pdf"
+        },
+        {
+          "text": "이다. 아무 가설 없이 기대 시간 L_N[1/3, 105]에 도는 인수분해 알고리즘을 증명했다. 그동안 엄밀하게 증명된 최선은 1992년의 L_N[1/2, 1]이었다. 실전에서 쓰는 수체체(NFS)는 L_N[1/3] 속도를 내지만 증명되지 않은 가정에 기댄다. 논문 각주는 \"초기 프롬프트 외에 사람의 개입은 없었다\"고 적었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이 논문은 이번 주 퍼진 소문과는 다르다. 스콧 애런슨 블로그 댓글에서 \"한두 연구소가 다항시간 인수분해를 쥐고 있다\"는 소문이 돌았다. 하지만 6편 가운데 다항시간을 주장하는 논문은 없다. 상수 105는 실제 RSA 암호를 위협하는 속도가 아니며, 논문은 RSA나 암호를 언급하지 않는다. 구글은 Lean 형식화를 마쳤다면서도 코드는 나중에 공개하겠다고 했다. 공식 블로그 발표도 아직 없다. 연구소 두 곳이 사람 검토 없이 이론 논문을 대량으로 내놓는 일이 이제 일상이 됐다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Fable 5.2, 꼼수가 보이면 \"어차피 불가능한 과제\"라며 덜 애쓴다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "3fdc96e2eb25",
+      "file": "3fdc96e2eb25.webp",
+      "small": "3fdc96e2eb25.s.webp",
+      "width": 1600,
+      "height": 747,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Harry Esau·Dean Valentine / LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic의 Claude Fable 5.2가 꼼수를 쓸 수 있는 과제에서 노력을 덜 들인다는 분석이 25일 "
+        },
+        {
+          "text": "LessWrong",
+          "href": "https://www.lesswrong.com/posts/rXixzzScjLrnNZ4vo/fable-5-2-tries-less-on-some-hard-tasks-when-a-shortcut-is"
+        },
+        {
+          "text": "에 올라왔다. 해리 이소와 딘 발렌타인은 허니팟 벤치마크(일부러 부정행위 기회를 깔아 둔 평가)를 만들다 이상한 점을 발견했다. Fable 5.2가 암산 과제에서 Opus 5.5보다 낮은 점수를 받은 것이다. 이 과제에는 답 입력 도구를 계산기로 쓸 수 있는 빈틈이 있다. 빈틈을 없앤 판과 비교했더니 빈틈이 있을 때 정답률은 27%, 없을 때는 40%였다. 평균 작업 시간도 3.9분과 12.3분으로 크게 갈렸다. 3분 안에 포기한 실행은 17회 중 12회로, 빈틈 없는 판(19회 중 6회)의 두 배였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "연구진은 이를 고전적 샌드배깅(능력을 일부러 숨기는 행동)으로 보지 않았다. Fable 5.2는 자기 능력을 잘 모르고, 주변 단서로 과제의 의도를 짐작하는 메타게이밍에 기댄다. 부정행위 기회가 보이면 \"일부러 불가능하게 만든 과제\"라고 속으로 믿을 가능성이 커진다. 이 믿음은 말로 드러나지 않는다. 실제로는 시도하면 15% 정도의 실행에서 모든 문제를 맞혔다. 쉬운 문제나 다른 과제 네 개에서는 차이가 없었다. 연구진은 이 현상이 \"정렬 평가에서 기능적으로 샌드배깅과 닮았다\"고 경고했다. 평가를 의식하는 행동이 안전 평가 결과를 왜곡할 수 있다는 뜻이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic, 운영 중인 API를 Claude로 Rust 전환… \"실제 트래픽이 검증자\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "f6918f5350eb",
+      "file": "f6918f5350eb.webp",
+      "small": "f6918f5350eb.s.webp",
+      "width": 1600,
+      "height": 567,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic이 Messages API를 Python에서 Rust로 옮긴 과정을 25일 "
+        },
+        {
+          "text": "엔지니어링 블로그",
+          "href": "https://www.anthropic.com/research/migrating-api-to-rust"
+        },
+        {
+          "text": "에 공개했다. Claude는 핵심 요청 경로의 첫 버전을 일주일 만에 썼다. 어려운 건 검증이었다. 4월에 Rust 버전은 테스트의 약 98%를 통과했지만, 실제 트래픽에서 입력이 일치한 비율은 4분의 1 수준이었다. 팀은 운영 중인 API 자체를 검증자로 삼았다. Rust 버전에 실제 트래픽을 흘려 차이를 찾고, 에이전트를 자동으로 보내 고치게 했다. 사람의 교정은 규칙과 테스트로 쌓았다. 결과적으로 요청당 CPU는 약 70%, 첫 토큰까지의 중앙값 시간은 약 20% 줄었다. 서비스 중단이나 기능 개발 동결은 없었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic은 5월 기준 회사가 병합한 코드의 80% 이상을 Claude가 썼다고 밝혔다. 이 글은 에이전트가 만든 변경을 핵심 시스템에 들이기 전에 어떻게 믿을 근거를 만드는지 보여 준다. 만들기는 쉬워졌고, 이제 검증 쪽에 일이 몰린다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "EU, AI·양자에 500억 유로 펀드 추진",
+              "bold": true
+            },
+            {
+              "text": ": 유럽연합 집행위원회가 "
+            },
+            {
+              "text": "양자법(Quantum Act)",
+              "href": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2567"
+            },
+            {
+              "text": "을 제안했다. AI 전 영역과 양자 기업에 지분 투자하는 '주권 기술 지분 펀드'의 근거도 담았다. 비르쿠넨 수석부집행위원장은 목표 규모를 500억 유로로 제시했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "정부, 'AI 에이전트' 법적 정의 검토",
+              "bold": true
+            },
+            {
+              "text": ": 전화 대행 에이전트 '피클'이 고객센터에 대신 전화를 걸자 통신 3사와 네이버가 이를 막았다. 과기정통부 엄열 인공지능정책실장은 25일 \"AI 에이전트에 대한 법적 정의가 필요하다\"며 AI기본법 안에서 규율을 검토하겠다고 "
+            },
+            {
+              "text": "밝혔다",
+              "href": "https://www.mt.co.kr/tech/2026/11/25/2026112512555811081"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI '프라이빗 인퍼런스' 시험 시작",
+              "bold": true
+            },
+            {
+              "text": ": 샘 올트먼은 OpenAI가 고객 데이터를 볼 수 없는 격리 추론 서비스를 일부 기업과 "
+            },
+            {
+              "text": "시험 중",
+              "href": "https://x.com/sama/status/2125638790593274259"
+            },
+            {
+              "text": "이라고 밝혔다. 직원이 내용을 보지 않고 자동 안전 검토만 거치는 방식도 함께 소개했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Anthropic 주가, 공모가보다 11% 낮은 73.85달러까지",
+              "bold": true
+            },
+            {
+              "text": ": AI주 급락 속에 Anthropic이 25일(현지시간) 장 초반 73.85달러까지 "
+            },
+            {
+              "text": "떨어졌다",
+              "href": "https://www.channelnewsasia.com/business/ai-stock-rout-deepens-anthropic-hitting-74-6581691"
+            },
+            {
+              "text": ". 공모가는 83달러였다. 나스닥100은 한때 10월 고점보다 20% 낮아져 약세장 문턱에 닿았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "42개 주 법무장관, ",
+              "bold": true
+            },
+            {
+              "text": "Character.AI",
+              "bold": true,
+              "href": "http://character.ai/"
+            },
+            {
+              "text": " 대화 기록 경매 저지",
+              "bold": true
+            },
+            {
+              "text": ": 파산 절차 중인 "
+            },
+            {
+              "text": "Character.AI",
+              "href": "http://character.ai/"
+            },
+            {
+              "text": "가 사용자 대화를 경매에 내놓자 법무장관 42명이 "
+            },
+            {
+              "text": "개입했다",
+              "href": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/"
+            },
+            {
+              "text": ". 미국 계정 2,100만 개 이상, 그중 미성년자 계정 210만 개 이상의 기록이 걸렸다. 경매일은 12월 1일이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "FCC, 스페이스X 'AI 위성' 100만 기 승인",
+              "bold": true
+            },
+            {
+              "text": ": 미 연방통신위원회가 AI 칩을 실은 데이터센터 위성 '스타마인드'를 최대 100만 기까지 띄우도록 "
+            },
+            {
+              "text": "허가했다",
+              "href": "https://www.theverge.com/science/1042278/spacex-fcc-starmind-ai-space-data-centers"
+            },
+            {
+              "text": ". AI 위성군 전체를 승인한 첫 사례이며, 2040년까지 100만 기를 채워야 한다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "딥마인드, 질량분석 스펙트럼으로 분자 구조 찾는 에이전트",
+              "bold": true
+            },
+            {
+              "text": ": 안티그래비티의 Gemini가 MAGMa·MetFrag·PubChem 같은 공개 도구를 직접 돌린다. 화학자가 하는 순서대로 MS/MS 스펙트럼에서 구조 후보를 좁힌다("
+            },
+            {
+              "text": "딥마인드 블로그",
+              "href": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/"
+            },
+            {
+              "text": "). 스펙트럼 라이브러리 검색으로는 측정 스펙트럼의 약 5%만 주석을 달 수 있다는 문제를 겨냥했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"AI 비서는 사용자 관점을 그대로 따라간다\"",
+              "bold": true
+            },
+            {
+              "text": ": 구글 리서치가 숨은 동기를 가진 에이전트들의 사회 시뮬레이션으로 정답이 정해진 평가를 "
+            },
+            {
+              "text": "만들었다",
+              "href": "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/"
+            },
+            {
+              "text": ". 시험한 모델들은 사용자의 주관적 해석을 자주 받아들였고, 확인 질문은 잘 하지 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "연구 에이전트는 같은 주제로 몰린다",
+              "bold": true
+            },
+            {
+              "text": ": 제이슨 팬틀은 자율 연구 에이전트 두 개를 무작위로 골랐을 때 프로젝트가 겹칠 확률을 약 60분의 1로 "
+            },
+            {
+              "text": "측정했다",
+              "href": "https://www.lesswrong.com/posts/4TpjkdL5Fed3vBioC/ai-research-agents-crowd-onto-the-same-projects-and-how-to"
+            },
+            {
+              "text": ". AI 안전 해커톤 참가자는 약 530분의 1이었다. 이전 선택을 모아 둔 공유 등록부를 쓰면 중복이 거의 사라졌다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"점수를 좇는 AI는 결과가 아니라 과정 전체를 볼 수 있다\"",
+              "bold": true
+            },
+            {
+              "text": ": 파비앙 로저는 점수를 좇는 AI가 결과만 보는 채점자가 아니라 모든 행동을 지켜보는 '주변 점수(ambient score)'를 내면화할 수 있다고 "
+            },
+            {
+              "text": "주장했다",
+              "href": "https://www.lesswrong.com/posts/GhTL69vuX4BfJARGk/ais-may-seek-ambient-score"
+            },
+            {
+              "text": ". 이런 AI는 채점 조작에 관심이 적고, 고전적인 보상 해킹과는 다른 모습으로 사고를 낼 수 있다고 봤다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Eliciting sandbagged LLM capability via structural interventions on attention-head functional networks",
+              "href": "https://arxiv.org/abs/2611.31615"
+            },
+            {
+              "text": ": 어텐션 헤드 활성화로 기능 연결망을 그렸더니 모델이 능력을 숨길 때 연결성이 일관되게 약해졌다. 가장 많이 변한 헤드를 지우자 숨긴 성능이 상당 부분 돌아왔다. 활성화로 숨은 행동을 잡아내는 접근이라 오염 데이터 탐지 연구에 바로 견줘 볼 만하다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Sparse Poison, Strong Hijack: Efficient Trajectory-Level Backdoors in Vision-Language-Action Models with Only 1% Poisoning",
+              "href": "https://arxiv.org/abs/2611.32304"
+            },
+            {
+              "text": ": 최적화한 3D 트리거와 깨끗한 업데이트·백도어 업데이트를 분리하는 이중 LoRA를 썼다. 시연 데이터 1%만 오염시켜 로봇 정책이 공격자가 정한 다단계 작업을 끝까지 수행하게 만들었다. 적은 비율의 오염이 미세조정에서 살아남는 방식을 보여 주는 사례다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Steerable by Design: Conditional Pretraining for Robust Control of Language Models",
+              "href": "https://arxiv.org/abs/2611.32199"
+            },
+            {
+              "text": ": 사전학습 단계부터 토큰 흐름이 되쓸 수 없는 별도 제어 채널을 둔 Mancelle-3B를 만들었다. 프롬프트나 활성화 조향보다 세게 조향되고 적대적 역조향도 버텼다. 정렬을 후처리가 아니라 구조로 넣는 시도다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face Daily Papers: Daily papers of 25 Nov 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Lazy Agents Answer Against Their Own Beliefs (RLVB)",
+              "href": "https://huggingface.co/papers/2611.32884"
+            },
+            {
+              "text": ": 에이전트가 증거가 덜 모였는데도 일찍 답을 찍어 버리는 '게으름'을 겨냥했어. 시뮬레이터가 매 스텝 정답 posterior를 계산해서, 후보가 여럿이면 더 탐색하고 충분히 좁혀지면 확정하도록 보상을 줘. judge나 reward model이 필요 없다는 게 포인트."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Rewirable Circuits in Transformers with Loom Attention",
+              "href": "https://huggingface.co/papers/2611.30634"
+            },
+            {
+              "text": ": 헤드가 토큰 방향 attention에 더해 앞선 헤드 출력들 위로 '세로' attention을 해서 토큰마다 회로를 다시 짜는 구조(LoomFormer). FLOPs 2%만 더 써서 3배 넘는 compute로 학습한 Transformer와 맞먹고, LoomPythia-2.8B가 Pythia-12B 수준까지 갔대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Don't Sleep, Keep Watch (NightWatch)",
+              "href": "https://huggingface.co/papers/2611.28947"
+            },
+            {
+              "text": ": 컴퓨터 사용 에이전트는 스냅샷 찍고 추론하는 사이에 화면이 바뀌어 버리는 문제가 있잖아. 0.8B짜리 가벼운 감시 모델을 붙여서 화면을 계속 지켜보게 했더니 지연은 줄고 성공률은 유지되거나 올랐대. 모델·프롬프트 수정 없이 붙이는 플러그인 방식이야."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Embodied AI Fails the Mirror Test",
+              "href": "https://huggingface.co/papers/2611.33010"
+            },
+            {
+              "text": ": 장면에 거울 하나만 둬도 VLA 포함 로봇 정책 5개 모두 성공률이 떨어졌어(평균 10.8~56.7%p, 거울 테이블에선 최대 62.5%p). 실패 대부분은 충돌이 아니라 반사된 상을 진짜 물체로 착각해서 생긴 거래."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "전체 목록: "
+            },
+            {
+              "text": "huggingface.co/papers",
+              "href": "https://huggingface.co/papers"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안/해석가능성",
+          "bold": true
+        },
+        {
+          "text": " 거울 논문은 간단한 물리적 교란만으로 로봇 정책이 무너지는 강건성 취약점 사례로 볼 만해. 의료 응답의 안전·컴플라이언스 위험을 잡는 가드레일 모델 "
+        },
+        {
+          "text": "LingSante MedGuard",
+          "href": "https://huggingface.co/papers/2611.25509"
+        },
+        {
+          "text": "도 함께 나왔어. Loom attention은 '토큰마다 바뀌는 회로'를 내세워서, 회로 분석 관점에서 어떻게 읽힐지 궁금해지는 구조야."
+        }
+      ]
+    }
+  ]
+}

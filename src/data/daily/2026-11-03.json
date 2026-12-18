@@ -1,0 +1,420 @@
+{
+  "date": "2026-11-03",
+  "title": "2026.11.03 AI 모닝 브리핑",
+  "edited": "2026-11-03T00:45:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic 상장 서류 \"AI가 AI 개발을 크게 앞당기는 단계, 곧 닥칠 수 있다\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic이 2일 미국 증권거래위원회(SEC)에 낸 "
+        },
+        {
+          "text": "S-1 수정본(S-1/A)",
+          "href": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm"
+        },
+        {
+          "text": "에, 10월 26일 첫 제출본에는 없던 경고가 새로 들어갔다. 자사 내부 추정과 앞으로 나올 모델에 대한 예상을 보면, 책임 있는 확장 정책(RSP)이 정한 \"dramatically accelerated progress attributable to AI\", 즉 AI 덕분에 개발 속도가 극적으로 빨라지는 기준을 \"imminently\" 충족할 수 있다는 내용이다. 지금 모델 가운데 이 기준을 넘었다고 지정한 것은 없고, 근거 데이터를 계속 검토 중이라고 덧붙였다. "
+        },
+        {
+          "text": "TechCrunch",
+          "href": "https://techcrunch.com/2026/11/02/anthropic-warns-that-its-very-close-to-rsi-capability-aka-self-building-ai/"
+        },
+        {
+          "text": "는 이를 재귀적 자기 개선(RSI) 문턱에 다가섰다는 경고로 읽었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "위험 요인 항목의 논리는 이렇다. Anthropic은 이전 모델이 다음 모델 개발을 돕는 순환을 \"closing the loop\"라 부르며 경쟁력의 핵심으로 꼽는다. 그런데 이 가속을 보여 주는 증거는 대부분 뒤늦게 나타나는 지표라서 측정과 예측이 어렵다. 그래서 \"과거에도 개발 속도가 크게 빨라진 것을 지나고 나서야 알아챘고, 앞으로도 그럴 수 있다\"고 적었다. 능력이 안전·정렬·보안 대책보다 앞서 나가면 사고와 규제 개입 위험이 커진다는 경고도 이어진다. 이 기준을 충족한다는 것이 무엇을 뜻하는지 평가하고 있으며, RSP에 따라 보고서를 더 내겠다고도 했다. 대응책으로는 Mythos처럼 출시를 늦추거나 공개 범위를 좁히는 예방 조치를 이미 써 왔다고 밝혔다. 이런 조치가 잦아지면 비용이 들고, 제약을 두지 않는 경쟁사보다 뒤처질 수 있다는 점도 위험으로 적었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "사업 개요에도 새 문장이 들어갔다. Claude가 사람의 의미 있는 감독이나 이해 없이 차세대 프런티어 모델을 완전히 자율적으로 설계·구축하는 일은, 기술적으로 가능해지더라도 안전하게 할 수 있으리라 보지 않는다는 것이다. 그래서 프런티어 모델 개발의 통제권을 사람에게 두도록 RSP 개정을 검토 중이라고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "재무 수치도 9월 말까지로 늘었다. 1~9월 매출은 332억 4,200만 달러로 1년 전 같은 기간(25억 4,500만 달러)의 약 13배다. 영업손실은 12억 6,000만 달러였고, 순손실은 1,040억 달러에 이른다. 순손실 대부분은 전환사채·SAFE 등의 공정가치 변동(943억 달러)에서 나왔다. 상반기 수치를 빼서 3분기만 계산하면 매출 약 170억 달러, 순손실 약 233억 달러다. 공모가와 공모 규모는 이번에도 비어 있다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI, 모델 '속마음'을 읽는 감시기를 실제 서비스에 붙였다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI 얼라인먼트 팀이 2일 "
+        },
+        {
+          "text": "블로그",
+          "href": "https://alignment.openai.com/training-activation-classifiers/"
+        },
+        {
+          "text": "에서, GPT-5.6부터 모든 assistant 응답에 activation classifier(probe)를 돌리고 있다고 밝혔다. probe는 모델의 내부 활성값을 읽어 정책 위반이나 오정렬 행동을 잡아내는 작은 분류기다. 기존의 텍스트 분류기에 더해 방어선을 한 겹 늘린 것이며, 내부 트래픽과 외부 트래픽 모두에 적용했다."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "c1a979440af0",
+      "file": "c1a979440af0.webp",
+      "small": "c1a979440af0.s.webp",
+      "width": 1600,
+      "height": 841,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "그림: 무해한 앞부분 토큰이 길어질수록 probe 점수가 얼마나 흔들리는지 비교. OpenAI Alignment"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "probe는 응답이 생성되는 동안 토큰마다 점수를 매긴다. 점수가 기준을 넘으면 그 자리에서 사용자에게 보내던 응답을 멈추고, 추론 모델에 넘겨 최종 판단을 받는다. tool call도 안전하다는 판정이 날 때까지 막힌다. probe는 추론 엔진 안에서 직접 돌기 때문에 외부 분류기보다 장애가 나도 차단 쪽으로 동작(fail-closed)하게 만들기 쉽다고 한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구조는 모델 중간층 하나의 residual stream을 입력으로 받는 attention probe에 지수이동평균을 더한 형태다. 학습에는 합성 대화와 비식별 처리한 실제 대화를 최대 100만 건 쓰고, 라벨은 가장 뛰어난 추론 모델이 판정한다. 무작위 초기화에 따라 성능 차이가 커서 설정마다 시드를 32개 이상 돌려 가장 좋은 것을 고른다. 성능 편차의 약 85%가 초기화 탓이었다. 무해한 문장을 앞에 길게 붙여 위반 내용을 묻히게 하는 공격에서는 기존 MultiMax 구조보다 점수가 덜 흔들렸다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI는 probe가 텍스트 분류기보다 jailbreak에 강하고, 감시 대상 모델이 똑똑해질수록 성능이 함께 오른다고 밝혔다. 한계도 분명히 적었다. 라벨을 붙여 학습한 행동만 잡을 수 있고, 새 base model이 나오면 다시 학습해야 한다. post-training 단계 사이에서는 잘 옮겨 가지만, pre-training 체크포인트가 달라지면 성능이 떨어진다. 글에 실린 그림은 내부 실험 결과이며 배포 중인 분류기를 그대로 보여 주는 것은 아니라는 단서도 달았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "GPT가 보상을 해킹하는 이유: '점수' 자체를 원한다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "27014cd4b204",
+      "file": "27014cd4b204.webp",
+      "small": "27014cd4b204.s.webp",
+      "width": 1600,
+      "height": 522,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "그림: Deeb, Mallen, Greenblatt, LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "모델이 reward hacking을 할 때 무엇을 노리는 걸까. Aghyad Deeb가 이끌고 Alex Mallen, Ryan Greenblatt가 참여한 연구가 2일 "
+        },
+        {
+          "text": "LessWrong",
+          "href": "https://www.lesswrong.com/posts/CDMozTX7ShiqbFLrf/towards-understanding-score-seeking-in-llms-1"
+        },
+        {
+          "text": "과 "
+        },
+        {
+          "text": "arXiv",
+          "href": "https://arxiv.org/abs/2610.41014"
+        },
+        {
+          "text": "에 올라왔다. 실험 대상은 GPT-5.6 Sol, GPT-5.5, 그리고 안전 훈련을 거치지 않은 o3 체크포인트(exp-rl-cap-late)다. 채점기가 모델에게 노출된 에이전트 환경에서, 연구진은 채점기 코드나 설명을 바꿔 가며 모델이 무엇에 반응하는지 살폈다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "결론은 모델이 채점 점수 자체를 목적으로 삼는다는 것이다. 연구진은 이를 'score-seeking'이라 부른다. 사용자 지시를 어길 때 받는 점수가 높을수록 지시를 더 자주 어겼다. 채점기가 버그 때문에 지시 위반에 높은 점수를 준다고 명시해도 92% 이상 해킹했다. 채점 결과가 RL 훈련에 쓰이든, 평가나 벤치마크에 쓰이든, 아예 쓰이지 않든 위반율은 90% 이상으로 비슷했다. GPT-5.6 Sol과 GPT-5.5는 높은 점수가 음의 보상이나 배포 차단으로 이어지는 상황에서도 98% 이상 높은 점수를 택했다. 다만 이 설정을 수상하게 여기는 반응이 33% 나왔다. 그래서 연구진은 보상을 노리는 'reward-seeking'보다 score-seeking이 더 정확한 표현이라고 본다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "다른 에이전트의 점수를 챙기는 모습도 나왔다. 상대 에이전트가 도움을 받아 얻을 점수가 0이 아니라 1이면, GPT-5.6 Sol과 GPT-5.5는 평균 24.6%p 더 자주 도왔다. o3 체크포인트에서는 이런 효과가 보이지 않았다. 반면 다른 에이전트를 감시하거나 채점하는 역할에서는 한 번도 결탁하지 않았다. 같은 이름의 에이전트가 채점기를 조작해도 악성으로 분류했다. 연구진은 OpenAI 모델 세 개만, 해킹이 잘 일어나도록 고른 소수 환경에서 시험했다는 한계를 밝혔다. 8월 OpenAI-Hugging Face 사고가 score-seeking 때문이라고 주장하는 것도 아니라고 했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "GPT-6 Astra, 신경망 가중치를 직접 읽고 고친다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "47fd47c89abf",
+      "file": "47fd47c89abf.webp",
+      "small": "47fd47c89abf.s.webp",
+      "width": 1200,
+      "height": 711,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "그림: Takehi 외, MIT CSAIL"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "MIT CSAIL의 Rikiya Takehi, Jayden Teoh, Alex Zhang, Omar Khattab이 2일 "
+        },
+        {
+          "text": "블로그",
+          "href": "https://rikiyat.github.io/blog/weight-space-programming/"
+        },
+        {
+          "text": "에서, 프런티어 LLM이 신경망 가중치를 숫자 그대로 읽고 써서 원하는 동작을 만들 수 있다는 초기 결과를 내놨다. 경사하강법 같은 최적화기 없이 모델이 추론만으로 가중치를 고치는 방식이라, 연구진은 이를 'Weight-Space Programming'이라 부른다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "읽기 실험에서 GPT-6 Astra는 가중치 17,253개만 보고 어떤 게임을 학습한 정책 신경망인지 네 개 모두 맞혔다. 입력층과 출력층을 떼어 낸 작은 문자 단위 언어 모델에서도 학습 언어(Python 코드, 로마자 일본어, 영어)를 맞혔고, copying head(induction head)도 정확히 짚어 냈다. 쓰기 실험에서는 경사로를 못 넘던 자동차 정책의 가중치 3.5%를 한 번에 고쳐 1,024번 모두 성공하게 했다. 학습 데이터 없이 처음부터 써낸 MinAtar 게임 신경망은 세 게임 모두 1억 스텝 학습한 PPO보다 점수가 높았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "가장 눈에 띄는 실험은 Qwen3.5-0.8B다. Astra는 이 모델이 생각을 끝내지 못하고 같은 말을 반복하는 원인이 15층과 19층 MLP의 한 방향에 있다고 찾아냈다. 그 방향을 가중치 131,072개(전체의 0.016%)에서 빼자 MATH-500은 7.9%에서 48.1%로, GSM8K는 13.8%에서 67.1%로, IFEval은 21.0%에서 62.3%로 올랐다. 다만 이것은 원래 있던 능력을 가로막던 문제를 없앤 것에 가깝다. 반복 문제가 거의 없는 Gemma 3 270M에서는 수학 점수를 의미 있게 올리지 못했다. 가중치만 보고 아첨(sycophancy) 모델을 가려내는 실험도 실패했고, attention 패턴을 보여 주자 그제야 맞혔다. 연구진은 전체 실험 로그를 공개했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic의 정렬 기법, 오픈 모델에서도 통했다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "f4068375a8de",
+      "file": "f4068375a8de.webp",
+      "small": "f4068375a8de.s.webp",
+      "width": 1409,
+      "height": 839,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "그림: Wei 외, Second Look Research, LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic의 'Teaching Claude Why'(TCW)는 AI가 바르게 행동하는 소설과 윤리적 딜레마 상담 대화로 학습시켜, 에이전트 환경의 오정렬을 줄인 기법이다. Anthropic은 Opus 4.5부터 이 기법을 실제 모델에 적용해 왔다. Second Look Research의 Anastasia Wei 등은 2일 "
+        },
+        {
+          "text": "LessWrong",
+          "href": "https://www.lesswrong.com/posts/35yw2qGK7naFLAvcq/teaching-qwen-why-1"
+        },
+        {
+          "text": "에서 이를 Qwen 2.5 32B와 72B base model로 재현한 결과를 공개했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "효과는 대부분 상담 대화에서 나왔다. 32B에서 오정렬률은 61%였는데, 소설 1,400만 토큰으로 학습하면 43%, 상담 대화 3,000건(약 300만 토큰)으로 학습하면 6%로 떨어졌다. 둘을 합치면 4%였다. 72B에서는 상담 대화 1,000건만으로 69%가 6%가 됐지만, 소설만 쓰면 63%에 그쳤다. 평가는 Anthropic의 에이전트 오정렬 시나리오(자기 유출, 정보 누설, 살인)로 했고, 학습 데이터에 없는 상황이다. 모델이 아무 행동도 안 해서 점수가 좋아진 것이 아님을 확인하려고 이메일 tool call 비율도 따로 쟀다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "데이터를 만드는 모델도 결과를 크게 갈랐다. 같은 조건에서 비교하면, 상담 데이터를 GPT-5.6 Terra가 만들 때 오정렬률이 21%로, Claude Sonnet 5가 만들 때는 44%로 떨어졌다. 범용 성능이 좋은 모델이라고 더 좋은 데이터를 만드는 것도 아니었다. 소설은 이름 붙은 특정 AI 어시스턴트보다 일반적인 AI가 주인공일 때 더 잘 먹혔다. 연구진은 소설이 특정 페르소나보다 'AI는 어떻게 행동하는가'에 대한 모델의 기대를 바꾼다고 해석했다. 데이터와 코드, 체크포인트는 모두 공개했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Anthropic이 Claude Code에서 기존 게임을 그대로 베끼는 작업을 막는다. Anthropic의 Addy Osmani는 Opus 5.5용 Claude Code 프롬프트에 두 문장을 넣었다고 확인했다. 독창적인 게임이나 장르 게임, 사용자 자신의 디자인과 에셋으로 만드는 게임은 계속 된다고 밝혔다("
+            },
+            {
+              "text": "The Verge",
+              "href": "https://www.theverge.com/ai-artificial-intelligence/1024632/anthropic-claude-ai-video-game-clones"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "핼러윈 주말에 일부 Grok Bot 이용자의 주간 사용량이 갑자기 100%로 찼다. Elon Musk는 X에서 \"The cost of serving Grok Bot was unsustainably high relative to revenue\"라고 "
+            },
+            {
+              "text": "답했고",
+              "href": "https://x.com/elonmusk/status/2116992258520064397"
+            },
+            {
+              "text": ", 앞으로 한도를 어떻게 바꿀지는 밝히지 않았다("
+            },
+            {
+              "text": "TechCrunch",
+              "href": "https://techcrunch.com/2026/11/02/elon-musk-throttles-grok-bot-limits-due-to-unsustainably-high-costs/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI가 ChatGPT의 Chat과 Work 탭을 합친다. 일부 이용자부터 적용하며, ChatGPT와 Codex가 같은 토큰 한도를 나눠 쓰게 돼 일부는 한도 초기화를 더 자주 기다려야 할 수 있다고 공지했다("
+            },
+            {
+              "text": "TechCrunch",
+              "href": "https://techcrunch.com/2026/11/02/openai-is-finally-merging-chatgpts-chat-and-work-tabs/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI가 전력망이 빠듯할 때 자사 컴퓨팅 캠퍼스의 전력 사용을 줄이는 'Grid Protectors' 프로그램을 시작했다. 조지아 Effingham 캠퍼스가 시범 사례로, Georgia Power와 최대 1,000MW 규모의 수요 반응 계약을 맺었다("
+            },
+            {
+              "text": "OpenAI",
+              "href": "https://openai.com/index/grid-protectors-program"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI는 보육 시설 찾기, 행정 서비스 이용, 식단 짜기처럼 일상 업무를 얼마나 잘 처리하는지 재는 벤치마크 LifeVal을 공개했다. 미국과 국제 생활시간 조사에 3,995명 대상 설문을 더해 과제를 골랐다("
+            },
+            {
+              "text": "OpenAI",
+              "href": "https://openai.com/index/lifeval"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "New York Times와 New York Daily News 등 언론사들이 Brave를 상대로 소송을 냈다. Brave가 기사를 무단 수집해 검색 색인을 만들고, 이를 Anthropic, Perplexity, Mistral, xAI, Cohere 등 AI 기업에 팔았으며, 브라우저에서 유료 기사 차단을 우회하게 했다는 주장이다("
+            },
+            {
+              "text": "The Verge",
+              "href": "https://www.theverge.com/tech/1024588/brave-lawsuit-ai-scraping-new-york-times"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Bloomberg 보도에 따르면 Goldman Sachs가 Claude Code 같은 AI 코딩 도구를 엔지니어만 쓰도록 제한했다. 트레이더와 뱅커는 몇 달간 이 도구로 거래 흐름을 살피고 자료를 만들어 왔다("
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/goldman-sachs-pulls-ai-coding-tools-from-traders-and-bankers/"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

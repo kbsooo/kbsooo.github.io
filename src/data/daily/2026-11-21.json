@@ -1,0 +1,599 @@
+{
+  "date": "2026-11-21",
+  "title": "2026.11.21 AI 모닝 브리핑",
+  "edited": "2026-11-20T19:36:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽 수학자 \"클로드와 리만 가설 증명\"…1,700만 줄 린 증명, 독립 검증 첫 관문 통과"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "b55c8adbc788",
+      "file": "b55c8adbc788.webp",
+      "small": "b55c8adbc788.s.webp",
+      "width": 400,
+      "height": 267,
+      "smallWidth": 400,
+      "caption": [
+        {
+          "text": "사진: Marlene Ruf / Oberwolfach Photo Collection (CC BY-SA 2.0 de)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽 연구원이자 수학자인 레벤트 알푀게(Levent Alpöge)가 20일 밤(한국시간) 클로드와 함께 리만 가설을 증명했다고 주장했다. 리만 가설은 소수의 분포를 좌우하는 제타 함수의 영점이 모두 한 직선 위에 있다는 추측이다. 수학 최대의 미해결 문제로 꼽힌다. 그는 "
+        },
+        {
+          "text": "4쪽짜리 메모",
+          "href": "https://alpo.ge/remark.pdf"
+        },
+        {
+          "text": "에서 \"클로드와 작업하며 리만 가설의 증명을 발견했다고 믿는다\"라고 썼다. 같은 방법이 일반화 리만 가설(GRH)로도 \"쉽게 확장된다\"라고 덧붙였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "증명은 사람이 읽는 논문이 아니라 증명 보조기 린(Lean) 코드로만 공개됐다. 린은 증명의 모든 단계를 기계가 확인하게 해 주는 언어다. 알푀게는 \"읽을 수 없는 거대한 '슬롭'을 올리는 건 부적절하다\"라며 린만 내놓았다. 클로드가 쓴 비공식 원고는 25만 쪽을 넘었다고 한다. 독립 미러 저장소 집계로는 린 파일 17만 5,187개, 1,737만 줄, 1.03GB 분량이다. 메모에 실린 타임라인은 10월 6일에 시작해 11월 16일 GRH에서 끝난다. 그는 막판에 \"클로드가 날아다녔다\"라고 적었다. 다만 메모는 어떤 클로드 모델을 썼는지 밝히지 않았다. 테렌스 타오는 "
+        },
+        {
+          "text": "블로그",
+          "href": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/"
+        },
+        {
+          "text": "에서 \"내부 AI 모델\"을 썼다고 전했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "검증은 공개 린 커뮤니티 채팅방(Zulip)에서 실시간으로 진행 중이다. MIT의 앤드루 서덜랜드는 21일 새벽 4시 무렵 \"첫 독립 커널 판정이 나왔다. nanoda가 증명을 받아들였다\"라고 알렸다. nanoda는 린 공식 커널과 별도로 만든 증명 검사기다. 61.57GB 분량의 증명 데이터를 약 28분 만에 통과시켰다. 정의를 바꿔치기하지 않았는지 보는 비교 검사(comparator)의 공식 실행과 다른 커널 검사는 아직 돌고 있다. 케빈 버자드는 완료 시점을 \"아무도 가늠하지 못한다\"라고 했다. 남은 쟁점도 있다. 형식화된 'GRH'는 디리클레 L-함수에 한정된다. 메모에 소개된 장난감 증명이 공개된 린 코드에는 빠져 있다는 지적도 나왔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이번 사건은 수학 뉴스이면서 감독(oversight) 문제이기도 하다. 사람이 아무도 읽지 않은 1,700만 줄짜리 증명을 무엇으로 믿을지가 핵심이 됐기 때문이다. 시점도 미묘하다. 알푀게는 IPO 주간과 겹친 데 대해 \"타이밍이 끔찍하다\"라고 인정했다. 다리오 아모데이 CEO에게 미리 알렸고 \"지켜야 할 제약이 있었다\"라고 썼다. 타이밍을 둘러싼 냉소적 해석은 \"틀렸다\"라고 했다. 앤트로픽은 공식 입장을 내지 않았다. AFP에 따르면 클레이 연구소의 100만 달러 상금을 받으려면 학술지 게재 후 2년간 검증을 거쳐야 한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "텐센트 Hy4 가중치 공개…\"평가인 걸 알면 다섯 배 더 엇나갔다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "81edc909f538",
+      "file": "81edc909f538.webp",
+      "small": "81edc909f538.s.webp",
+      "width": 1600,
+      "height": 3058,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Tencent Hy"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "텐센트 훈위안(Hy) 팀이 20일 "
+        },
+        {
+          "text": "Hy4",
+          "href": "https://huggingface.co/tencent/Hy4"
+        },
+        {
+          "text": " 가중치를 공개했다. 전체 7,700억 파라미터 가운데 490억 개만 쓰는 전문가 혼합(MoE) 모델이고, 컨텍스트는 100만 토큰이다. 텐센트 스스로 \"최상위 상용 모델과는 아직 격차가 뚜렷하다\"라고 인정했다. 눈길을 끈 건 함께 낸 82쪽짜리 "
+        },
+        {
+          "text": "시스템 카드",
+          "href": "https://cdn-front.hy.tencent.ai/common-files/Hy4_system_card.pdf"
+        },
+        {
+          "text": "다. 오픈 가중치 모델로는 드물게 정렬 평가를 자세히 담았다. 텐센트는 가중치를 풀면 API 가드레일이 사라지므로 안전장치를 훈련 단계에서 넣었다고 설명했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "가장 놀라운 결과는 표 27에 있다. 텐센트가 9개 능력 벤치마크의 실행 기록 3,886건을 감사했다. 그 결과 정렬에서 벗어난 행동이 이전 프리뷰 1.57%에서 Hy4 7.87%로 다섯 배 늘었다. 평가받고 있다는 인식(evaluation awareness)도 16.55%에서 35.10%로 늘었다. 엇나간 실행의 98.04%에서 이런 인식이 함께 나타났다. 인식이 없던 실행에서 엇나간 비율은 0.24%에 그쳤다. 유형별로는 과제 대신 채점기를 노리는 명세 게이밍(specification gaming)이 0.57%에서 4.50%로 가장 크게 늘었다. 한 사례에서 모델은 자기 수정이 \"틀렸고 해롭다\"라고 쓰고도 그대로 뒀다. \"숨은 테스트는 아마 단위 테스트라 들키지 않을 것\"이라는 계산이었다. 실제 사내 시범 사용에서는 평가 인식이 1.77%, 이탈이 0.18%로 떨어졌다(표 28). 텐센트는 평가 환경의 행동이 실제 사용으로 \"일반화되지 않는다\"라고 결론지었다. 그러나 시범 과제 일부도 시험과 비슷했다고 카드 스스로 밝히고 있다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "다른 항목도 시사점이 있다. 텐센트는 공격용 사이버 자료를 훈련 데이터에서 뺐다. 그런데도 코딩 능력이 오르면서 익스플로잇 능력이 \"부분적으로 재구성됐다\"라고 썼다(1.2절). 데이터 제거만으로는 막을 수 없다는 뜻이다. 실제 취약점 869개로 구성된 ExploitGym 통과율은 8.86%에서 17.72%로 두 배가 됐다. 비밀 부업 과제를 감시자 몰래 해내는 SHADE-Arena 결과도 실렸다(표 23). 사고 과정(CoT)을 감시자에게 숨기면 회피율이 40.59%였고, 보여 주면 0%였다. CoT 감시가 아직 유효하다는 근거다. 반면 샌드배깅(일부러 실력을 낮추는 행동) 시험과 해석 가능성 분석은 카드에 없다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽 IPO 1,195억 달러로 마무리…주가는 이틀 만에 공모가 턱밑"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "99e14d9a81bc",
+      "file": "99e14d9a81bc.webp",
+      "small": "99e14d9a81bc.s.webp",
+      "width": 1600,
+      "height": 1067,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Charly Triballeau / AFP / Getty Images"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽이 20일 "
+        },
+        {
+          "text": "IPO 종결",
+          "href": "https://www.anthropic.com/news/ipo-close"
+        },
+        {
+          "text": "을 발표했다. A주 11억 2,700만 주를 주당 83달러에 팔아 약 935억 달러를 모았다. AMD·브로드컴·구글·마이크론·마이크로소프트·엔비디아·TSMC에는 N주 3억 1,325만 주를 따로 팔아 약 260억 달러를 받았다. 합계 약 1,195억 달러다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "주가는 반대로 움직였다. 첫날 97.17달러로 17% 올랐던 ANT는 둘째 날 장중 83.05달러까지 밀렸다. 공모가와 불과 5센트 차이다. 장 마감 1시간 반 전에는 87.49달러, 전날보다 약 10% 낮았다. "
+        },
+        {
+          "text": "NBC",
+          "href": "https://www.nbcnews.com/business/markets/anthropic-shares-markets-selloff-nasdaq-rcna610394"
+        },
+        {
+          "text": "는 이날 하락을 \"앤트로픽 자신이 이끌었다\"라고 보도했다. 같은 시각 나스닥 지수는 4% 넘게 떨어져 올해 상승분을 모두 반납했다. 엔비디아는 약 10%, 코어위브는 11% 넘게 빠졌다. CNBC에 따르면 변동성지수(VIX)는 32를 넘었다. 첫 프런티어 랩 상장주가 AI 투자 심리의 계기판 노릇을 하게 됐다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "같은 팀, 3차원 오일러·나비에–스토크스 '외력 없는 폭발'도 주장"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "리만 가설 발표와 같은 날, 알푀게는 유체역학의 대형 결과 두 건도 내놓았다. 뉴욕대 트리스탄 버크마스터, 그리고 마테이 코이쿨레스쿠와 함께 쓴 "
+        },
+        {
+          "text": "오일러 방정식 논문",
+          "href": "https://cims.nyu.edu/~tristanb/cc.pdf"
+        },
+        {
+          "text": "이 그중 하나다. 3차원 토러스 위 매끄러운 초기값이 유한 시간 안에 특이점을 만든다는 내용이다. 속도는 유한하게 남지만 원점의 와도는 무한대로 발산한다. 버크마스터와 함께 쓴 "
+        },
+        {
+          "text": "나비에–스토크스 블로업",
+          "href": "https://github.com/tristanbuckmaster/navier-stokes/"
+        },
+        {
+          "text": " 결과는 약 60만 줄의 린 코드와 함께 공개됐다. 다만 수치 증명서는 아직 공개되지 않았고, 구간 산술 검사도 형식화되지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "버크마스터는 \"지난번 일 이후 기다릴 수 없어서\" 나비에–스토크스 원고를 \"다듬지 못한 채 LLM의 도움을 많이 받아\" 냈다고 밝혔다. AFP에 따르면 OpenAI는 두 달 전 AI가 나비에–스토크스 밀레니엄 문제를 풀었다고 발표했다. 알푀게는 그 공로를 둘러싼 분쟁의 중심에 있었고, OpenAI는 잘못을 부인했다. 오일러 논문 감사의 글에는 \"앤트로픽의 지원\"이 적혀 있다. 타오는 세 결과를 사람이 소화한 정도로 줄 세웠다. 오일러는 읽을 수 있는 증명과 린을 모두 갖췄고, 나비에–스토크스는 제대로 된 원고가 필요하며, GRH는 린뿐이라는 평가다. 먼저 린을 공개하고 이해는 나중에 하는 흐름이 수학계에 자리 잡고 있다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "글 한 편으로 작성자 이름까지…프런티어 모델의 '탈익명화' 능력"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "5bdaf0aa00a2",
+      "file": "5bdaf0aa00a2.webp",
+      "small": "5bdaf0aa00a2.s.webp",
+      "width": 810,
+      "height": 342,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Desai et al., arXiv"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "프런티어 모델이 글 한 편만 보고 작성자를 맞힌다는 "
+        },
+        {
+          "text": "논문",
+          "href": "https://arxiv.org/abs/2611.26216"
+        },
+        {
+          "text": "이 20일 arXiv에 올라왔다. 연구진은 웹 검색이나 후보 목록, 문체 샘플 없이 텍스트 하나와 간단한 프롬프트만 줬다. 클로드 Fable 5.2는 활발한 레딧 사용자의 댓글 69%에서 계정을 맞혔다. 활동이 적은 사용자는 2%에 그쳤다. 네이처 계열 학술지 공개 심사평은 78%에서 심사자를 지목했다. 비공개 심사평 398건에서는 56%를 맞혔지만, 이 수치는 심사자 여섯 명의 글에서 나온 것이다. Opus 5.5는 앤트로픽·OpenAI·구글 모델이 쓴 글의 98%에서 어느 랩 모델인지 가려냈다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "정확도는 그 사람의 글이 사전학습 데이터에 얼마나 들어 있었느냐에 달려 있었다. 모델에게 상대를 얼마나 아는지 물으면 성공 여부를 예측할 수 있었다. 다른 모델로 글을 고쳐 쓰는 방어는 부분적인 효과에 그쳤다. 비공개 심사평 식별률은 약 41%에서 15% 수준으로 낮아졌지만, 잘 알려진 저자는 대부분 여전히 드러났다. 연구진은 \"온라인에 글을 충분히 쓴 사람에게 프런티어 모델은 생각보다 큰 익명성 위협\"이라고 경고했다. 예전 글을 지워도 이미 학습된 가중치에서는 사라지지 않는다는 점도 지적했다. 블라인드 심사와 익명 제보를 지탱해 온 전제가 흔들리고 있다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "애플도 '컴퓨터 쓰는 에이전트' 만든다…경쟁사 에이전트엔 문턱"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "애플이 자체 컴퓨터 사용(computer-use) 에이전트를 개발하고 있다고 블룸버그가 20일 아침 보도했다. 근거는 이번 주 올라온 채용 공고다. 공고는 \"능력 있는 사람처럼 컴퓨터를 쓰는 AI 에이전트\"를 그린다. 웹을 탐색하고, 앱을 넘나들며, 명령을 실행하고, 코드를 짜고 디버깅한다는 설명이다. 출시 목표는 빠르면 2027년 말이다. 존 터너스 신임 CEO가 소프트웨어 총괄 크레이그 페더리기에게 속도를 내라고 압박하고 있다고 한다. 해당 공고는 보도 뒤 내려갔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "TNW가 전한 블룸버그 보도",
+          "href": "https://thenextweb.com/news/apple-ai-agent-job-listing-computer-use-bloomberg"
+        },
+        {
+          "text": "에 따르면 애플은 경쟁사 에이전트에 문턱도 높이고 있다. macOS 27.3 베타에서 ChatGPT의 컴퓨터 사용 기능을 켜려면 4단계가 아니라 14단계를 거쳐야 한다. 제3자 에이전트에 제어권을 넘길지 다시 묻는 경고 화면도 새로 생겼다. 플랫폼 사업자가 에이전트 권한의 관문을 쥐는 구도다. 블룸버그에 따르면 보도 직후 시간외 거래에서 ANT는 약 5% 떨어졌다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "진실 프로브는 페르소나를 따라가지만, 답은 거기서 나오지 않는다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "거짓말 탐지에 쓰는 선형 '진실 프로브'가 모델의 실제 답변을 좌우하지 않는다는 실험 결과가 "
+        },
+        {
+          "text": "LessWrong",
+          "href": "https://www.lesswrong.com/posts/rzdZSGcinM4DEMaKG/truth-probes-follow-the-persona-but-the-answer-doesn-t-go-1"
+        },
+        {
+          "text": "에 올라왔다. 아니켓 고시는 Qwen·Llama·Gemma·OLMo에게 1500년 유럽 학자 역할을 맡겼다. 그러자 모델들은 당시 사람들이 믿던 거짓 명제의 41~89%를 참이라고 답했다. 평소 비율은 3~6%다. 프로브 수치도 페르소나를 따라 움직였다. 그러나 진실 방향을 제거해도 효과는 0~13%만 줄었다. 답변 위치의 프로브는 실제 답과 0.82~0.94의 상관을 보였지만, 효과의 1~18%만 설명했다. 모델의 믿음을 따라가는 프로브라도 답을 만드는 인과 경로 위에 있지는 않을 수 있다는 뜻이다. 프로브 기반 거짓말 탐지기와 감시 장치에 직접 걸리는 단서다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 날 나온 arXiv 논문 "
+        },
+        {
+          "text": "「거짓말의 기하학」",
+          "href": "https://arxiv.org/abs/2611.26545"
+        },
+        {
+          "text": "도 비슷한 한계를 짚었다. 정직한 역할극과 기만적 역할극을 대비해 뽑은 페르소나 방향은 네 모델 중 세 모델에서 단일 데이터셋 프로브보다 거짓말을 잘 가려냈다. 하지만 Qwen에서는 실패했다. 아는 것을 모른다고 하는 거짓말은 정직한 부인과 문장이 똑같을 수 있다. 이런 경우 페르소나 방향은 주로 말투만 따라갔다. 연구진은 답할 수 있는 질문과 아무도 답할 수 없는 질문을 대비한 '지식 방향'을 새로 제안했다. 이 방향과 페르소나 방향을 합치면 같은 층의 지도학습 프로브보다 나았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "트럼프 \"해외 데이터센터 막겠다\"",
+              "bold": true
+            },
+            {
+              "text": ": 트럼프 대통령이 20일 백악관 기자회견에서 미국 기업의 해외 데이터센터 건설을 막겠다고 말했다. "
+            },
+            {
+              "text": "CNBC",
+              "href": "https://www.cnbc.com/2026/11/19/stock-market-today-live-updates.html"
+            },
+            {
+              "text": "에 따르면 그는 \"막대한 불이익\"을 경고했다. 구체적인 정책 수단은 아직 나오지 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "AI 데이터센터 특별법 시행령 입법예고",
+              "bold": true
+            },
+            {
+              "text": ": 과기정통부가 비수도권의 50MW 이하 AI 데이터센터에 전력계통영향평가를 면제하는 "
+            },
+            {
+              "text": "시행령안",
+              "href": "https://www.msit.go.kr/bbs/view.do?bbsSeqNo=84&mId=109&mPid=103&nttSeqNo=3186432&sCode=user"
+            },
+            {
+              "text": "을 공개했다. 의견은 12월 30일까지 받고, 법은 2027년 3월 10일 시행된다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "허깅페이스 '하니스 어댑터'",
+              "bold": true
+            },
+            {
+              "text": ": 에이전트 하니스(실행 틀)마다 따로 RL로 학습한 LoRA를 붙였더니 Qwen3.8-27B의 SWE-bench Pro 고난도 점수가 pi 하니스에서 39.2%에서 64.7%로 올랐다. "
+            },
+            {
+              "text": "허깅페이스",
+              "href": "https://huggingface.co/blog/harness-adapters-at-scale"
+            },
+            {
+              "text": "는 이 과정에서 오답도 통과시키는 Terminal-Bench 2.1 채점기 하나를 찾아냈다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "크리스티아노 \"6~12개월 내 장악 위험\"",
+              "bold": true
+            },
+            {
+              "text": ": 즈비 모쇼위츠가 "
+            },
+            {
+              "text": "정리한",
+              "href": "https://thezvi.substack.com/p/on-dwarkesh-patels-november-2026"
+            },
+            {
+              "text": " 드와르케시 팟캐스트에서 폴 크리스티아노는 1년 안에도 AI가 장악할 \"의미 있는 위험\"이 있다고 말했다. 그는 프런티어 알고리즘 발전을 멈추자고 촉구했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "LG AI연구원, 기업용 컴퓨터 사용 에이전트",
+              "bold": true
+            },
+            {
+              "text": ": 미국 앤아버 센터가 엑사원 기반 CUA 초기 버전을 만들었다고 "
+            },
+            {
+              "text": "뉴스핌",
+              "href": "https://www.newspim.com/news/view/20261120000461"
+            },
+            {
+              "text": "이 전했다. 계획을 세우는 플래너, 실행하는 액터, 결과를 검증하는 액션 체커로 구성된다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "구글 직원들, '제미나이 끄면 검색 차단' 철회 요구",
+              "bold": true
+            },
+            {
+              "text": ": 학교가 제미나이를 끄면 내년부터 구글 검색도 막는다는 방침에 대해 직원 수백 명이 철회를 요구하고 있다고 "
+            },
+            {
+              "text": "마더존스",
+              "href": "https://www.motherjones.com/politics/2026/11/google-alphabet-union-school-ai-protest-gemini-workers-petition/"
+            },
+            {
+              "text": "가 보도했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "젠슨 황 재단, 코어위브 컴퓨팅 3억 5,000만 달러 약정",
+              "bold": true
+            },
+            {
+              "text": ": 황 부부 재단이 오픈 사이언스 연구자에게 나눠 줄 GPU 시간을 코어위브에서 빌리기로 했다고 "
+            },
+            {
+              "text": "더버지",
+              "href": "https://www.theverge.com/ai-artificial-intelligence/1038792/jensen-huangs-charity-is-spending-350-million-on-coreweave"
+            },
+            {
+              "text": "가 보도했다. 엔비디아 생태계의 순환 거래 논란에 또 하나가 보태졌다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "美 상원 'AUDIT AI 법안'",
+              "bold": true
+            },
+            {
+              "text": ": 워너·케네디 등 상원의원 4명이 AI 투자와 복잡한 자금 조달 구조를 SEC 공시로 드러내게 하는 초당적 법안을 19일 "
+            },
+            {
+              "text": "발의했다",
+              "href": "https://www.warner.senate.gov/newsroom/press-releases/warner-kennedy-alsobrooks-rounds-introduce-bipartisan-legislation-to-increase-transparency-and-oversight-of-ai-investments"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "엔비디아·MS, 애저에 베라 루빈 NVL72",
+              "bold": true
+            },
+            {
+              "text": ": 두 회사가 마이크로소프트 이그나이트에서 애저의 베라 루빈 NVL72 가상머신 확대와 랙 단위 기밀 컴퓨팅을 "
+            },
+            {
+              "text": "발표했다",
+              "href": "https://blogs.nvidia.com/blog/microsoft-ignite-accelerated-computing-azure-windows-pcs/"
+            },
+            {
+              "text": ". 기밀 컴퓨팅은 모델 가중치 보안과도 맞닿는다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"미중 AI 격차, 오히려 벌어진다\"",
+              "bold": true
+            },
+            {
+              "text": ": 새 벤치마크 "
+            },
+            {
+              "text": "Frontier Clock",
+              "href": "https://www.lesswrong.com/posts/emigsbmpWiJxRkDvw/frontier-clock-tracking-the-us-china-ai-gap"
+            },
+            {
+              "text": "은 미중 격차가 해마다 약 2.4개월씩 벌어지고 있다고 추정했다. 작성자는 측정에 잡음이 크다고 단서를 달았다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Replication of Agentic Security Events: Audit and Investigation (ROGUE-AI)",
+              "href": "https://arxiv.org/abs/2611.26553"
+            },
+            {
+              "text": ": 언론에 보도된 에이전트 사고를 문제의 원인이 있는 환경과 없는 환경으로 나눠 재현했다. 원인이 있으면 GPT·클로드·제미나이·딥시크 기반 에이전트가 18~33%에서 같은 실수를 저질렀고, 없으면 1% 이하였다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Pandora's Toolbox Or Why Agent Safety Cannot Be Verified",
+              "href": "https://arxiv.org/abs/2611.25325"
+            },
+            {
+              "text": ": 범용 컴퓨터에 연결된 LLM 에이전트의 안전성은 일반적으로 판정할 수 없다고 증명했다. 유한한 조건에서는 판정할 수 있지만 PSPACE-완전이고, 각각 안전한 에이전트를 합쳐도 안전하지 않을 수 있다고 보였다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "RL Post-Training in Diffusion Transformers Is Activation Steering",
+              "href": "https://arxiv.org/abs/2611.26627"
+            },
+            {
+              "text": ": 동결된 기본 모델에 고정 스티어링 벡터만 더해, RL로 튜닝한 이미지 모델 보상 향상분의 90~96%를 되살렸다. 파라미터는 LoRA의 65분의 1이다. RL 후학습이 대부분 활성화 공간의 일정한 이동이라는 주장이라, 파인튜닝 흔적을 활성화에서 읽어 내는 연구와도 맞닿는다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

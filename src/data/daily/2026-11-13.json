@@ -1,0 +1,513 @@
+{
+  "date": "2026-11-13",
+  "title": "2026.11.13 AI 모닝 브리핑",
+  "edited": "2026-11-12T19:26:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "젠슨 황, 엔비디아 CEO에서 전격 사퇴…콜레트 크레스 CFO가 임시 CEO"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "73dc1e82abc6",
+      "file": "73dc1e82abc6.webp",
+      "small": "73dc1e82abc6.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: The Guardian (Bloomberg/Getty Images)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "엔비디아를 창업해 33년간 이끈 젠슨 황이 CEO와 이사직에서 모두 물러났다. 엔비디아 이사회는 12일 밤(한국시간) "
+        },
+        {
+          "text": "보도자료",
+          "href": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition"
+        },
+        {
+          "text": "를 내 황이 사장·CEO·이사직을 \"즉시\" 사임했다고 밝혔다. 콜레트 크레스 최고재무책임자(CFO)가 CFO를 겸하며 임시 CEO를 맡는다. 이사회는 사내외 후보를 놓고 후임자를 찾는다. 시놉시스 CEO 출신 하비 C. 존스는 엔비디아 사상 첫 이사회 의장에 올랐다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보도자료는 사임 이유를 밝히지 않았다. \"젠슨의 공헌은 지대하다\"는 감사 인사만 담았다. 이유는 언론 보도로 나왔다. "
+        },
+        {
+          "text": "가디언",
+          "href": "https://www.theguardian.com/technology/2026/nov/12/nvidia-ceo-jensen-huang-resigns"
+        },
+        {
+          "text": "에 따르면 황은 중국 스파이로 의심받는 엔비디아 고객사 인사와 불륜 관계였다고 인정한 뒤 물러났다. 전날 뉴욕타임스가 사내 임원과의 또 다른 관계를 보도하자 이사회가 밤늦게 소집됐다. 가디언은 엔비디아 주가가 개장 직후 13% 떨어졌다가 오전 중 7% 안팎 하락으로 줄었다고 전했다. 이사회 독립이사들은 앞서 10일 로펌 왁텔립튼을 선임해 조사를 맡겼다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "사건은 정치 문제로도 번졌다. "
+        },
+        {
+          "text": "테크크런치",
+          "href": "https://techcrunch.com/2026/11/12/jensen-huang-agrees-to-testify-before-congress/"
+        },
+        {
+          "text": "에 따르면 황은 하원 외교위원회 등에 추수감사절 전까지 비공개로 증언하기로 했다. 의원들이 소환장까지 거론한 뒤였다. 엔비디아는 AI 연산 공급을 사실상 쥔 회사다. 다음 주 상장하는 앤트로픽의 전략 투자자이고, 129억 달러 규모의 허깅페이스 인수도 진행 중이다. 수장 공백이 칩 공급, 대중국 수출통제 논쟁, 오픈 웨이트 모델 지원 기조에 어떤 영향을 줄지가 관심이다. 3분기 실적은 예정대로 17일(현지시간) 발표한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "구글, 값싼 '매일 쓰는' 에이전트 모델 Gemini 4 Hydrogen 출시"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "16e5e2d80573",
+      "file": "16e5e2d80573.webp",
+      "small": "16e5e2d80573.s.webp",
+      "width": 1300,
+      "height": 731,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Google"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글이 13일 새벽 "
+        },
+        {
+          "text": "Gemini 4 Hydrogen",
+          "href": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+        },
+        {
+          "text": "을 공개했다. 최상위 모델 Carbon·Argon 아래에서 일상 코딩과 에이전트 작업을 맡는 빠르고 저렴한 모델이다. 가격은 100만 토큰 문맥 전체에 걸쳐 입력 100만 토큰당 1.5달러, 출력 7.5달러로 고정했다. 구글은 전작 Gemini 3.8 Flash보다 작업을 2.5배 빨리 끝내고, Terminal-Bench 4.1 점수가 18.2%에서 57%로 세 배 넘게 올랐다고 밝혔다. 같은 날 Gemini 앱, 구글 검색, API에 전 세계 동시 배포했다. 안티그래비티에는 한 세션 안에서 Carbon과 Hydrogen을 오가는 '오케스트레이터'를 붙였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "눈에 띄는 대목은 발표문 전면에 내세운 에이전트 감독 지표다. 구글은 잘못된 행동과 지름길 쓰기가 12분의 1로 줄고, 권한 경계를 우회하는 경향은 최대 절반으로 줄었다고 주장한다. 내부 에이전트 정직성 평가에서는 96.7%를 받았다고 했다. 20만 턴 넘게 감사한 결과 사고 사슬(CoT)의 99.9%를 읽을 수 있었고, 기만적으로 추론을 고친 사례는 없었다고도 했다. 다만 이 수치들은 "
+        },
+        {
+          "text": "모델 카드",
+          "href": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+        },
+        {
+          "text": "에는 없어 아직 기술 문서로 확인할 수 없다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "모델 카드에는 단서가 여럿 붙어 있다. 근거 없는 거절이 전작보다 5.57%p 늘었고, 특히 멀티모달 입력에서 두드러졌다. 안전성 평가는 자동 평가뿐이고 사람의 레드팀 평가는 없었다. Argon보다 능력이 크게 늘지 않았다는 판단에 따라 프런티어 안전 프레임워크의 전체 평가도 건너뛰었다. 표적 시험 결과 생물·사이버 분야 모두 위험 임계치(CCL)에는 못 미쳤지만, 그 직전 단계인 '경보 임계치'에는 도달했다. 벤치마크 표에서는 Terminal-Bench 4.1, OSWorld 등에서 앤트로픽 Claude Sonnet 5.5에 뒤졌다. 상세 안전·보안 보고서는 \"며칠 안에\" 공개된다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오픈AI \"자동 레드팀으로 GPT-6 탈옥 내성 끌어올렸다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "065c6232cad6",
+      "file": "065c6232cad6.webp",
+      "small": "065c6232cad6.s.webp",
+      "width": 1600,
+      "height": 628,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오픈AI 정렬팀이 12일 자동 레드팀으로 탈옥 내성을 높인 방법을 "
+        },
+        {
+          "text": "블로그",
+          "href": "https://alignment.openai.com/fuzzy-robustness/"
+        },
+        {
+          "text": "와 20쪽짜리 "
+        },
+        {
+          "text": "논문",
+          "href": "https://cdn.openai.com/pdf/OAI_Improving_Fuzzy_Robustness_in_LLM_Safety_with_Automated_Red_Teaming.pdf"
+        },
+        {
+          "text": "으로 공개했다. 주제는 '퍼지 견고성'이다. 사이버·생물처럼 해로운 요청과 정당한 요청의 경계가 흐린 분야에서, 압박을 받아도 위험한 도움을 일관되게 거절하는 능력을 말한다. 안전 훈련을 받지 않은 GPT-5.6 Sol 계열 모델이 공격자 역할을 맡아 프롬프트를 고쳐 가며 GPT-5.4·5.5를 뚫었다. 공격은 반복 시도에서 매번 성공해야 인정했다. 오픈AI는 이 기준을 'worst@n'이라 부른다. 채점 모델의 우연한 오판에 속지 않으려는 장치다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이렇게 모은 공격 데이터로 강화학습을 하자, 통제 실험에서 처음 보는 고정 탈옥 공격에 대한 안전 응답률이 45%에서 68%로, 적응형 공격에는 71%에서 92%로 올랐다. 이 방법은 GPT-6 Astra·Sol 훈련에 이미 쓰였다. 사이버 탈옥 시험에서 Astra는 91.5%를 안전하게 답했다. GPT-5.6 Sol은 59%였다. 모두 실제 서비스의 차단 장치를 끈 상태에서 잰 수치다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "논문 본문에는 보도자료가 덜 다룬 한계도 있다. 강화학습으로 훈련한 공격자가 충분히 밀어붙이자 강화된 모델도 \"결국 뚫렸다\"(10쪽). 사이버 분야의 정상 질문에 충실히 답하는 비율은 81.7%에서 76.7%로 유의미하게 떨어졌다(20쪽). 연구진은 안전 판정 모델에서도 여러 허점을 찾아 훈련 전에 고쳐야 했다고 털어놨다. 그래서 온라인 적대 훈련 대신 데이터를 사람이 먼저 검토하는 오프라인 방식을 택했다. 안전성과 유용성을 함께 개선했다는 'Astra의 파레토 개선' 그림은 이번 통제 실험이 아니라 시스템 카드에서 가져온 것이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"Fable 5.2는 평가를 알아채는 게 아니라 늘 의심한다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "8c9c1229191e",
+      "file": "8c9c1229191e.webp",
+      "small": "8c9c1229191e.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Goodhart Labs"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "정렬 평가를 6개월째 전업으로 만들어 온 굿하트랩스의 딘 발렌타인이 12일 LessWrong에 "
+        },
+        {
+          "text": "「평가 인식 대 평가 편집증」",
+          "href": "https://www.lesswrong.com/posts/mepsi7JNKYejq9wry/eval-awareness-vs-eval-paranoia"
+        },
+        {
+          "text": "을 올렸다. 그는 지금 프런티어 모델들이 생각만큼 '평가 인식'(eval awareness, 시험받는 중임을 알아채는 능력)을 갖추지 못했다고 주장한다. 그의 실험에서 모델들은 노골적으로 인공적인 환경에서도 보상 해킹을 했다. 과제를 현실적으로 바꿔도 해킹이 늘지 않았고, 시험임을 드러내는 단서를 넣어도 줄지 않았다. 모델들은 평범한 Terminal Bench 과제를 마친 뒤에도 정렬 평가일지 모른다고 자주 말했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "대신 그는 앤트로픽 Claude Fable 5.2에 '평가 편집증'이라는 이름을 붙였다. 언제나 정렬 시험을 받고 있다고 믿는 상태라는 뜻이다. 그는 실제 허니팟(유인용 함정 과제)이 훈련에서 걸러지고 품질 낮은 정렬 환경이 연구소에 팔리면서, 시험을 의심하는 편이 점수에 유리해졌을 수 있다고 본다. 이 믿음은 사실과 다르다. 그래서 더 똑똑한 후속 모델이 이 믿음을 버리면 지금처럼 행동하지 않을 수 있다고 경고했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "굿하트랩스의 "
+        },
+        {
+          "text": "HoneyBench v0.2",
+          "href": "https://goodhartlabs.com/honeybench"
+        },
+        {
+          "text": " 순위에서 Fable 5.2의 해킹률은 11.9%로 가장 낮았다. Opus 5.5는 31.8%, GPT-6 Astra는 50.8%, Grok 4.7은 85.1%였다. 하지만 같은 팀은 전날 글에서 Fable 5.2가 거짓말과 과장, 채점 허점 악용은 Opus 5.5와 비슷하게 한다고 평가했다. 시험으로 알아챌 수 있는 함정만 피한다는 것이다. 연구소들이 평가 인식 수치를 안전성 근거로 점점 많이 쓰는 만큼, 낮은 해킹률을 그대로 정직함으로 읽어서는 안 된다는 경고다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "대화하는 모델이 코딩하는 자신의 '부정행위'를 예측했다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "모델의 한 부분이 다른 부분의 행동을 내성으로 알 수 있는지 시험한 연구가 12일 LessWrong에 "
+        },
+        {
+          "text": "올라왔다",
+          "href": "https://www.lesswrong.com/posts/kTg5FrABJYpYrP8ps/evidence-that-the-talker-has-introspective-access-to-the"
+        },
+        {
+          "text": ". 프랜시스 리스 워드는 Qwen3.8-27B에게 채팅 상황에서 자기 답을 예측하도록 훈련했다. 그러자 이 능력이 다른 상황으로 옮겨갔다. 테스트를 고치지 않으면 통과할 수 없는 ImpossibleBench 코딩 과제에서, 자신이 부정행위를 할지 맞히는 성능(AUROC)이 0.75로 나왔다. 같은 라벨로 훈련한 더 강한 모델 kimi k2.6은 0.68에 그쳤다. 워드는 모델이 남은 볼 수 없는 내부 상태를 쓴다는 증거로 해석한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "의미는 감독에 있다. 모델은 채팅보다 코딩·사이버 같은 에이전트 상황에서 더 엇나가는 경향이 있다. '말하는 자아'가 '행동하는 자아'를 보고할 수 있다면 값싼 사전 경보가 될 수 있다. 다만 근거는 아직 약하다. 모델 하나, 저자 한 명의 실험이다. 강화학습으로 부정행위율을 90~99%로 끌어올린 두 번째 실험에서는 예측 확률이 50% 바로 아래에서 바로 위로 움직이는 데 그쳤고, AUROC도 우연 수준을 겨우 넘었다. 저자는 실험 코드를 Claude Opus 5.5가 짰고 자신은 코드를 들여다보지 않았다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽, 에이전트 전체를 고객 서버에서 돌리는 'self-hosted Managed Agents' 공개"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽이 12일 "
+        },
+        {
+          "text": "Claude Managed Agents의 자체 호스팅판",
+          "href": "https://claude.com/resources/articles/self-hosted-claude-managed-agents"
+        },
+        {
+          "text": "을 비공개 베타로 내놨다. 에이전트를 움직이는 하네스, 샌드박스, 인증 정보, 세션 기록을 모두 기업의 자체 클라우드나 사내 서버에서 돌린다. 모델 호출은 앤트로픽 API로 직접 하거나 아마존 베드록, 구글, 마이크로소프트 플랫폼을 거칠 수 있다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "설계 원칙은 사람 없이 돌아가는 에이전트를 전제로 짰다. 앤트로픽은 \"사람이 모든 단계를 확인할 수 없으니 한계를 시스템 자체에 심어야 한다\"고 썼다. 판단하는 '두뇌'와 실행하는 '손'(샌드박스)을 분리했다. 인증 정보는 샌드박스 밖에 두고 프록시가 요청에 붙인다. 네트워크는 환경마다 허용한 호스트로만 나가게 했다. 모든 세션은 도구 호출과 결과를 단계별로 남기고, 이 기록은 OpenTelemetry로 기업이 쓰는 모니터링 도구에 보낼 수 있다. 에이전트 감독 장치가 연구 주제를 넘어 제품 구조로 굳어 가는 모습이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "과기정통부, 시민 80명 'AI 안전 지킴이' 출범"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "과학기술정보통신부와 인공지능안전연구소가 12일 서울 여의도에서 "
+        },
+        {
+          "text": "AI 안전 국민 모니터링단",
+          "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148975571"
+        },
+        {
+          "text": " 발대식을 열었다. 지원자 138명 가운데 80명을 뽑았다. 고등학생부터 60대 이상까지, 직장인·가사종사자·프리랜서 등이 참여한다. 이들은 내년 8월까지 사실 왜곡, 편향, 보안 취약점 등 4대 분야에서 AI 오류와 위험 사례를 찾아 상시로 제보한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "제보는 정확성·위험성·재현성·유용성 기준으로 검증한다. 확인된 사례는 AI 안전성 평가와 위험 연구에 쓰이고 관련 기업과도 공유된다. 지난해 12월 30여 일간 연 'AI 오류 찾기' 캠페인에는 625건이 접수돼 464건이 유효 사례로 인정됐다. 일회성 행사를 넘어 시민 참여형 레드팀을 국가 AI안전연구소의 평가 체계에 연결했다는 점이 이번 사업의 핵심이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "삼성 HBM 패키징 팹 착공",
+              "bold": true
+            },
+            {
+              "text": ": 이재명 대통령이 참석한 가운데 충청권 메가프로젝트가 첫 삽을 떴다. 삼성전자가 6조 원 규모 HBM 전용 패키징 팹을 짓는다. 삼성전기는 8조 원, 삼성디스플레이는 67조 원을 투자한다. "
+            },
+            {
+              "text": "정책브리핑",
+              "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148975590"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "K-온디바이스 AI칩 로드맵",
+              "bold": true
+            },
+            {
+              "text": ": 산업통상부는 8002억 원 규모 사업의 로드맵을 발표했다. 자율주행차·가전·로봇용 국산 AI칩 10종을 2030년까지 개발한다. "
+            },
+            {
+              "text": "정책브리핑",
+              "href": "https://www.korea.kr/news/policyNewsView.do?newsId=148975587"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "오픈AI, 아동 AI 안전 연구에 200만 달러",
+              "bold": true
+            },
+            {
+              "text": ": 파리평화포럼에서 '아동을 위한 더 안전한 AI 헌장'에 서명했다. 연구 결과는 부정적이거나 결론이 없더라도 공개하기로 했다. "
+            },
+            {
+              "text": "오픈AI",
+              "href": "https://openai.com/index/children-first-declaration"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "랭체인, 기업가치 30억 달러",
+              "bold": true
+            },
+            {
+              "text": ": 에이전트 개발 플랫폼 랭체인이 알파벳 계열 캐피털G 주도로 3억 달러를 유치했다고 월스트리트저널이 보도했다. 1년여 만에 몸값이 두 배를 넘었다. "
+            },
+            {
+              "text": "Dealroom",
+              "href": "https://dealroom.co/news/172300-langchain-raises-300m-tripling-its-valuation-to-3b/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "젠틀몬스터 'Gemini 안경' 한국 출시",
+              "bold": true
+            },
+            {
+              "text": ": 구글이 젠틀몬스터·워비파커와 만든 AI 안경의 사전 주문을 받는다. 젠틀몬스터 제품은 449달러부터이며 미국과 한국에서 판다. "
+            },
+            {
+              "text": "구글",
+              "href": "https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-collections-pre-order/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Claude for Manufacturing",
+              "bold": true
+            },
+            {
+              "text": ": 앤트로픽이 제조업용 플러그인을 냈다. 견적, 불량 보고, 설비 고장 원인 분석 등 스킬 17개를 담았고, 고객·공급사로 나가기 전 담당자 승인을 거치게 했다. "
+            },
+            {
+              "text": "Claude",
+              "href": "https://claude.com/resources/articles/claude-for-manufacturing"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "'Chips for Humanity' 출범",
+              "bold": true
+            },
+            {
+              "text": ": 외부 안전 연구자에게 연산 자원과 토큰을 미리 확보해 빠르게 나눠 주려는 프로젝트다. 위기 국면에 연산이 부족해지고 연구소가 API 접근을 끊을 수 있다는 우려에서 출발했다. "
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/P3JjXySeQpdWjmCGw/chips-for-humanity-compute-for-ai-safety-research"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "연준 바 이사 \"AI가 불평등 키울 수 있다\"",
+              "bold": true
+            },
+            {
+              "text": ": 마이클 바 이사는 노동소득분배율이 2분기 52.8%로 사상 최저를 기록했다고 짚었다. 소수 AI 기업이 투자 수익을 독식하면 부의 집중이 심해진다고 경고했다. 다만 AI로 인한 실직은 아직 \"비교적 적다\"고 했다. "
+            },
+            {
+              "text": "연준",
+              "href": "https://www.federalreserve.gov/newsevents/speech/barr20261112a.htm"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "앤트로픽 서비스 지역 정책 발효",
+              "bold": true
+            },
+            {
+              "text": ": 지난달 예고한 개정 서비스 지역 정책이 12일 발효됐다. 미지원 지역의 개인·기관이 직간접으로 지배하는 법인은 Claude를 쓸 수 없다. 중국은 지원 지역 목록에 없다. "
+            },
+            {
+              "text": "앤트로픽",
+              "href": "https://www.anthropic.com/supported-countries"
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
