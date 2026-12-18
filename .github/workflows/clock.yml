@@ -1,0 +1,68 @@
+name: Clock
+
+# The clock of the daily briefing.
+#
+# GitHub starts the scheduled runs of this repository hours late: on
+# 17 December 2026 the 11:40 run began at 17:50, and the next day the 06:07 run
+# began at 09:27. A run that is started through the API begins at once. So the
+# briefing is not left to the schedule.
+#
+# A run of this workflow waits behind the wait timer of the "clock" environment
+# (59 minutes; it is set in the repository settings, not in this file). When it
+# wakes it starts the next run of this workflow, and it starts the GitHub Pages
+# workflow when the briefing is due: once after 06:00 and once after 11:40 in
+# Korea. What is due is decided in scripts/clock.mjs.
+#
+# To stop it, disable this workflow: Actions, Clock, Disable workflow.
+on:
+  workflow_dispatch:
+  schedule:
+    # Served hours late, like every schedule here. It only starts the chain
+    # again if it has stopped, and publishes a briefing the chain missed.
+    - cron: "17,47 * * * *"
+
+permissions:
+  # To start the next run and the GitHub Pages workflow.
+  actions: write
+  contents: read
+
+jobs:
+  tick:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    # A run that was started off the hour waits here once, up to an hour,
+    # to start the next one on the mark.
+    timeout-minutes: 75
+    # The wait. No deployment is recorded for it.
+    environment:
+      name: clock
+      deployment: false
+    steps:
+      - name: Checkout the clock
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: scripts/clock.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Publish what is due and start the next run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/clock.mjs tick
+
+  revive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout the clock
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: scripts/clock.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Publish what is due and start the chain if it has stopped
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/clock.mjs revive
