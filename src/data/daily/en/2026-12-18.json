@@ -458,6 +458,100 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "e8732133db15d7cf",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletters"
+          }
+        ],
+        [
+          {
+            "text": "Hugging Face Daily Papers: Daily papers of 17 Dec 2026"
+          }
+        ],
+        [
+          {
+            "text": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
+            "href": "https://huggingface.co/papers/2612.21936"
+          },
+          {
+            "text": " (192 ▲) — Today's runaway top paper. It proposes a benchmark for comprehensively evaluating human-centric safety in embodied AI."
+          }
+        ],
+        [
+          {
+            "text": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
+            "href": "https://huggingface.co/papers/2612.11568"
+          },
+          {
+            "text": " (98 ▲) — A paper digging into the problem of attention misalignment that arises in multi-turn human-AI interaction."
+          }
+        ],
+        [
+          {
+            "text": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
+            "href": "https://huggingface.co/papers/2612.25958"
+          },
+          {
+            "text": " (55 ▲) — A study on moving away from trial and error towards reliable omni-modal video generation."
+          }
+        ],
+        [
+          {
+            "text": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
+            "href": "https://huggingface.co/papers/2612.26709"
+          },
+          {
+            "text": " (34 ▲) · "
+          },
+          {
+            "text": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
+            "href": "https://huggingface.co/papers/2611.09218"
+          },
+          {
+            "text": " (28 ▲) — Two studies on agent harnesses that evolve and recursively improve themselves appeared side by side."
+          }
+        ],
+        [
+          {
+            "text": "Security/interpretability",
+            "bold": true
+          },
+          {
+            "text": ": "
+          },
+          {
+            "text": "Embodied-SafeWorld",
+            "italic": true
+          },
+          {
+            "text": ", a safety benchmark for embodied AI, and "
+          },
+          {
+            "text": "What Matters Right Now?",
+            "italic": true
+          },
+          {
+            "text": ", which analyses attention misalignment in multi-turn conversations, drew attention in first and second place respectively."
+          }
+        ],
+        [
+          {
+            "text": "Read the original: "
+          },
+          {
+            "text": "Hugging Face Daily Papers",
+            "href": "https://huggingface.co/papers"
+          },
+          {
+            "text": " (34 more papers beyond the 12 included in the email)"
+          }
+        ]
+      ]
     }
   ]
 }

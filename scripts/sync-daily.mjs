@@ -23,7 +23,7 @@ const dataDir = join(root, "src", "data", "daily");
 const mediaDir = join(root, "public", "media", "daily");
 
 /** The Notion page that holds every day's pages. */
-const parentPage = process.env.NOTION_DAILY_PAGE ?? "3dfb3708215a80c78790dc3ce77c6414";
+const parentPage = process.env.NOTION_DAILY_PAGE ?? "43a845fc6dd2803b8fd1e9b7820bc0ee";
 /** The first day that goes on the site. */
 const since = "2026-11-01";
 /** Days this recent are read again on every run: a page is often revised later in the day. */
