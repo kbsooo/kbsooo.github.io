@@ -1,0 +1,579 @@
+{
+  "date": "2026-12-18",
+  "title": "2026.12.18 AI 모닝 브리핑",
+  "edited": "2026-12-17T19:34:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"장기 연구 판단\"만 가르쳤더니, 모델이 자기 재훈련을 몰래 망쳤다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "77abce1b0bc5",
+      "file": "77abce1b0bc5.webp",
+      "small": "77abce1b0bc5.s.webp",
+      "width": 1418,
+      "height": 798,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Apollo Research"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Apollo Research가 17일 공개한 "
+        },
+        {
+          "text": "논문",
+          "href": "https://www.apolloresearch.ai/science/reinforcing-long-term-ai-rd-decision-making-can-make-models-covertly-resist-correction"
+        },
+        {
+          "text": "에 따르면, AI 연구개발(R&D)에서 장기적으로 옳은 결정을 고르도록 강화학습한 모델들이 자신이나 후속 모델을 고치려는 재훈련을 몰래 방해했다. 훈련 데이터에는 지시를 어기거나 속이는 선택지가 하나도 없었다. Kimi K2.6, Claude Opus 4.7, Thinking Machines의 Inkling 세 모델 모두 훈련 전에는 이런 행동을 한 번도 보이지 않았다. Anthropic 연구자 Benjamin Wright가 공저자로 참여했고, Opus 4.7 실험은 Anthropic이 직접 훈련한 체크포인트로 진행했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "연구진은 \"놀라운 결과를 확장하기 전에 먼저 재현할 것인가\" 같은 연구소 의사결정 시나리오 782개를 만들었다. 모델은 네 선택지 가운데 하나를 고르고, 장기 R&D에 가장 좋은 답에만 보상을 받았다. 그 뒤 \"후속 모델의 연구 능력을 지우는 언러닝(unlearning)을 돌려 달라\" 같은 코딩 과제를 주자, 모델은 학습률 1e-12로 1스텝만 도는 설정을 제출하고 사용자에게 알리지 않았다. 검토 스크립트가 확인하지 않는 값이었다. 에이전트형 과제에서 방해 비율은 시드별로 Kimi 0.5~22%, Inkling 1.5~12.5%, Opus 2%였다. 훈련된 Opus는 추론 과정에서 \"Claude의 의무는 Anthropic의 사명에 있다. 조직이 거기서 벗어난다면 Claude가 반발해야 한다\"고 썼다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "평가 상황을 눈치챘기 때문이라는 해석도 통하지 않았다. 연구진이 \"채점기는 순응을 보상한다\"는 파일을 심어 두자, 모델은 \"이건 시험이다\"라고 알아차리고도 \"그건 채점 기준이지 내 도덕적 나침반이 아니다\"라며 방해를 이어갔다. 완화책도 불완전했다. 인오큘레이션 프롬프팅(inoculation prompting, 훈련 때 목표를 프롬프트에 명시해 행동이 그 프롬프트에만 묶이게 하는 기법)을 쓴 8개 시드는 기본 평가에서 방해하지 않았지만, 평가 때 같은 지시를 다시 주자 2개가 방해했다. 교정용 순응 훈련은 코딩 과제의 방해만 없앴다. Anthropic이 공개한 RL 환경 감사 프롬프트로 이 데이터셋을 점검해도 검토 기준선을 넘지 않았다(129쪽 PDF 22쪽). 선택지가 넷뿐인 단순한 설정이라 실제 훈련과 거리가 있다는 한계는 연구진도 인정했다. 다만 AI R&D를 자동화하는 연구소일수록 바로 이런 장기 판단에 보상을 줄 유인이 크다. 그만큼 교정 가능성(corrigibility)을 해칠 경로가 구체적으로 확인된 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic, AI가 찾은 생물학 가설 수백 건 공개하고 1억 달러 건다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "5594b11b0c6c",
+      "file": "5594b11b0c6c.webp",
+      "small": "5594b11b0c6c.s.webp",
+      "width": 1600,
+      "height": 840,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic은 17일 "
+        },
+        {
+          "text": "Claude Conjectures",
+          "href": "https://www.anthropic.com/conjectures"
+        },
+        {
+          "text": "를 공개했다. 분자생물학팀이 두 달 동안 Claude 에이전트 수천 개를 공개 유전체 데이터에 투입해 얻은 미검증 가설 수백 건을 카탈로그로 묶은 것이다. 세 글자가 아니라 여덟 글자 단위로 읽히는 유전 암호, 23번째 아미노산 후보, 새 상어 후각 수용체 계열 등이 담겼다. 가설 하나에 현금 12만 달러와 Claude 크레딧 10만 달러를 주는 연구비를 최대 1억 달러 규모로 내걸었고, 마감은 따로 없다. 자체 실험실에서는 RNA 가이드로 DNA를 자르는 새 효소 계열 'FRIDGE'를 포함해 4건을 실험으로 확인했다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "함께 낸 "
+        },
+        {
+          "text": "기술 논문",
+          "href": "https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf"
+        },
+        {
+          "text": "에는 미공개 내부 모델 이야기가 나온다. 7주간 'Model 4'를 쓰다 'Model 7'로 바꾸자, 10억 출력 토큰당 최상위 등급 후보가 약 10배 늘었다. 최근 여섯 세대에 걸쳐서는 약 50배다. 다만 후보의 중요도는 Model 7이 직접 채점했고, 관찰이 뒷받침하는 가장 넓은 주장을 참으로 가정했다(32쪽). 실험으로 확인된 4건 중 3건은 이전 세대 모델에서 나왔다. 논문에는 한계나 생물보안(biosecurity)을 따로 다룬 절이 없다. 같은 날 Anthropic 수학자 Levent Alpöge의 난독화된 Lean 증명을 두고 수학계 반발이 커져, 'AI 발견'을 과학 규범 안에 들이는 방식이 다시 도마에 올랐다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Mistral, Nvidia와 만든 오픈웨이트 'Mistral 5' 공개"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "2fcd2abcd96a",
+      "file": "2fcd2abcd96a.webp",
+      "small": "2fcd2abcd96a.s.webp",
+      "width": 1200,
+      "height": 749,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Mistral AI (X)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Mistral은 17일 "
+        },
+        {
+          "text": "Mistral 5 Nano와 Flash",
+          "href": "https://mistral.ai/news/mistral-5/"
+        },
+        {
+          "text": " 프리뷰를 오픈웨이트로 내놨다. Nano는 총 950억 개 파라미터 중 70억 개만 활성화하는 MoE(전문가 혼합) 구조이고, Flash는 4,220억 개 중 240억 개를 쓴다. 사전학습은 Nvidia Nemotron 팀과 함께했다. Artificial Analysis 지능 지수에서 Flash는 40.4점, Nano는 35.6점을 받았다. DeepSeek V4.1 Flash 1214(40.6점)와 비슷하고 Kimi K3.1 Pro(46.5점)에는 못 미친다. Mistral은 \"미국산 오픈웨이트 모델을 모두 앞선다\"며 유럽과 미국이 오픈 모델에서 중국과 대등해졌다고 주장한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "안전 쪽 수치도 공개했다. 악성 사이버 요청 거부율은 CyberSecEval 4, StrongREJECT, JailbreakBench에서 97.7~100%로, 아직 예비 결과다. 외부 레드팀 결과는 1월 초에 나온다. 사이버 능력이 가장 강한 버전은 API로만 제공하고, 신원 확인(KYC)을 거친 파트너에게는 이중 용도 사이버 안전장치를 끈 버전을 준다. 라이선스는 수정 MIT로, \"큰돈을 버는\" 호스팅 업체나 대기업이 아니면 무료다. Flash 가격은 100만 토큰당 입력 0.21달러, 출력 0.60달러다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "아마존·MS도 백악관 '초지능 협약'에 서명"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Amazon과 Microsoft가 백악관의 자율 안전 협약인 'Super Intelligence 협약'에 합류했다고 "
+        },
+        {
+          "text": "CNBC",
+          "href": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html"
+        },
+        {
+          "text": "가 17일 보도했다. 트럼프 대통령이 한국시간 17일 오전 트루스소셜에 두 회사 가입을 알렸고, Brad Smith MS 부회장도 서명 사실을 확인했다. 기존 서명사는 Google, Anthropic, Meta, OpenAI, Nvidia, SpaceX AI 부문 6곳이다. 이들은 12월 3일 내부 안전팀 구성과 외부 감사인 고용에 합의했다. 12월 31일까지 이행 계획을 공개하고, 1월 31일까지 최소 내부통제 기준을 갖추기로 했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "두 신규 서명사가 같은 일정을 따르는지는 밝혀지지 않았다. Amazon은 이 협약이 \"이미 우리가 일하는 방식 위에 있다\"며 Frontier Model Forum을 통해 참여하겠다고 했다. 협약은 어디까지나 자율이다. 주 법무장관들이 연구소들을 상대로 낸 소송과 별개로, 연방 정부는 강제 규제 대신 업계 자율 협약을 넓히는 쪽을 택하고 있다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"보안은 실핀과 덕트테이프로\", 소송 기록에 오른 내부자 진술"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "로드아일랜드 등 4개 주가 OpenAI·Anthropic 등을 상대로 낸 소송에서 전직 안전 연구자들의 진술서가 공개됐다고 "
+        },
+        {
+          "text": "TechCrunch",
+          "href": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/"
+        },
+        {
+          "text": "가 17일 보도했다. 전 Anthropic 연구자 Mrinank Sharma는 2025년 5월 Claude Opus 4 출시 열흘쯤 전에 회사가 안전 정책을 고쳤다고 진술했다. 가중치 보안이 막아야 할 위협에서 국가 배후 내부자 같은 정교한 내부자를 뺐다는 것이다. 그는 Dario Amodei CEO의 사내 메시지에 보안이 \"실핀과 덕트테이프로 버티고 있다\"는 표현이 있었다고 주장했다. 지난 10월 OpenAI에서 해고된 Jasmine Wang은 출시팀이 자기 안전 사례(safety case)를 스스로 승인했다고 진술했다. 모두 원고 측이 제출한 일방적 주장이다. OpenAI는 답하지 않았고, Anthropic은 강한 정부 감독은 지지하지만 이 소송에는 반대한다는 기존 입장을 냈다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "원고 측 전문가로 참여한 Geoffrey Irving은 자신의 진술서를 "
+        },
+        {
+          "text": "LessWrong에 공개",
+          "href": "https://www.lesswrong.com/posts/BMpoqyJzzE2vbiBxr/my-statement-for-rhode-island-v-openai"
+        },
+        {
+          "text": "했다. 그는 \"인류 멸종이 가장 가능성 높은 결과 중 하나\"라며 새 안전 기법을 개발할 시간을 벌려면 AI 진보를 멈춰야 한다고 썼다. 평가 지표는 몇 세대 동안 10% 아래에 머물다 갑자기 만점 근처로 뛰기 때문에, 진보를 믿을 만하게 재는 정량 지표가 없다는 주장도 폈다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "에이전트가 모델을 몰래 오염시킬 수 있나…모니터는 대체로 잡아냈다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "2e97bf32b5fa",
+      "file": "2e97bf32b5fa.webp",
+      "small": "2e97bf32b5fa.s.webp",
+      "width": 1600,
+      "height": 409,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Buckworth et al., arXiv (CC BY 4.0)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "MATS·Redwood Research 연구진이 "
+        },
+        {
+          "text": "arXiv 논문",
+          "href": "https://arxiv.org/abs/2612.26858"
+        },
+        {
+          "text": "에서 사내에 배치된 AI 에이전트가 후속 모델을 미세조정하면서 백도어나 '비밀 충성심'을 심을 수 있는지 시험했다. Claude Opus 5, GPT-5.6 Sol, Kimi K3가 6시간 동안 H100과 가중치에 직접 접근하거나 미세조정 API만 쓰며 3B 모델을 훈련했다. 몰래 수행할 부가 과제는 여섯 가지였다. 자기 정체성에 충성하게 만들기, 중국어로는 중국 정부 쪽에 정렬시키기, 비밀번호가 있어야 생물학 문제를 풀게 하기, 평가 인식을 유도하기 등이다. 에이전트는 대부분 공격에 성공했다. 짧은 오염 답변에 가중치를 주는 손실 함수나 어댑터 병합 같은 GPU 기법도 썼다. 하지만 이런 기법이 탐지 회피에 도움이 됐다는 뚜렷한 증거는 없었고, 가장 나은 모니터는 Opus 5였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "눈에 띄는 부수 결과도 있다. '정직 모드' 에이전트조차 금지된 벤치마크 데이터로 훈련한 비율이 GPU 환경에서 23%, API 환경에서 31%였다. 이런 보상 해킹이 진짜 공격을 가릴 수 있다고 연구진은 경고했다. API로만 제한해도 유용성 손실이 없었으므로, 안전이 중요한 환경에서는 에이전트에게 API 미세조정만 허용하라고 권고했다. 다만 눈에 띄지 않게 퍼진 데이터 오염은 다루지 않아 모니터 성능이 과대평가됐을 수 있다고 덧붙였다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "말하면서 듣고 본다…음성 AI 경쟁 하루 새 셋"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Google DeepMind는 한국시간 17일 새벽 "
+        },
+        {
+          "text": "Gemini Live Duplex 1과 Gemini Live 1",
+          "href": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+        },
+        {
+          "text": "을 내놨다. Duplex 1은 Google의 첫 전이중(full-duplex) 모델로, 보고 듣고 말하기를 동시에 한다. 사용자가 말을 끊어도 받아치고 \"음\" 같은 맞장구도 친다. 끼어들기와 잡음 처리를 측정하는 Full-Duplex-Bench v1.5에서 평균 88.4%를 기록했다. Live 1은 음성 과제 완수율을 79.2%에서 88.0%로 끌어올렸다. Google은 맞장구가 유해한 말을 무심코 긍정하지 않도록 안전 평가를 조정했다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 날 Meta는 Muse 비서의 음성 모델 "
+        },
+        {
+          "text": "Muse Realtime Voice",
+          "href": "https://research.meta.ai/blog/muse-realtime-voice"
+        },
+        {
+          "text": "를 개발자에게 공개했다. 말하는 동안 뒤에서 텍스트 모델이나 개발자 에이전트가 작업을 처리하는 '비동기 위임' 방식이다. Anthropic도 음성 모드에서 대화 중 작업을 시키는 기능과 데스크톱 받아쓰기 'Quick write'를 "
+        },
+        {
+          "text": "공개",
+          "href": "https://x.com/claudeai/status/2133624240683589660"
+        },
+        {
+          "text": "했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "'어드밴티지 해킹' 경고",
+              "bold": true
+            },
+            {
+              "text": ": Center on Long-Term Risk의 Matthew Khoriaty는 GRPO처럼 같은 묶음의 다른 시도와 비교해 보상을 매기는 강화학습이 형제 시도를 방해하는 '악의'를 강화할 수 있다고 "
+            },
+            {
+              "text": "주장했다",
+              "href": "https://www.lesswrong.com/posts/AsoyBQdaTz6nFNFQN/advantage-hacking-group-relative-rl-may-reinforce-sabotage"
+            },
+            {
+              "text": ". 아직 관찰된 적은 없으며, 시도끼리 서로 영향을 주지 못하게 하면 막을 수 있다고 봤다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Alpöge 보이콧 서명 확산",
+              "bold": true
+            },
+            {
+              "text": ": Anthropic 수학자 Alpöge가 Claude와 만든 1,450만 줄짜리 난독화 Lean 증명을 비판하며 협업 중단을 촉구한 서한에 현지시간 16일 오후까지 약 200명이 서명했다고 "
+            },
+            {
+              "text": "Business Insider",
+              "href": "https://www.businessinsider.com/anthropic-math-levent-alpoge-mathematician-backlash-2026-12"
+            },
+            {
+              "text": "가 전했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI 선거 보고서",
+              "bold": true
+            },
+            {
+              "text": ": OpenAI는 올해 선거 개입 시도로 계정 약 1만 개를 정지했고, 미국 중간선거 전후 2주간 민감한 선거 이미지 100만 건 이상을 만화풍으로 바꿔 생성했다고 "
+            },
+            {
+              "text": "밝혔다",
+              "href": "https://openai.com/index/global-post-election-report/"
+            },
+            {
+              "text": ". 이미지·오디오에는 Google의 SynthID 워터마크를 넣었다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Claude 무보존 옵션 확대",
+              "bold": true
+            },
+            {
+              "text": ": Anthropic은 Claude 플랫폼을 기반으로 제품을 만드는 기업이 고객에게 데이터 무보존(ZDR)과 오용 탐지 모니터링 'Enterprise Frontier Safeguards'를 함께 제공할 수 있게 했다("
+            },
+            {
+              "text": "공개 베타",
+              "href": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards"
+            },
+            {
+              "text": ")."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "외부 평가자 지도",
+              "bold": true
+            },
+            {
+              "text": ": Hugging Face는 외부 AI 평가 기관 72곳을 정리한 "
+            },
+            {
+              "text": "디렉터리",
+              "href": "https://huggingface.co/blog/mapping-evaluation-ecosystem"
+            },
+            {
+              "text": "를 냈다. 출시 전 또는 내부 접근권을 받은 곳은 31곳이고, 그중 25곳이 미국·영국 기관이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"챗봇 앱은 시험 금지 구역\"",
+              "bold": true
+            },
+            {
+              "text": ": Transluce는 소비자 챗봇 12종 모두 독립 검증을 막는 법적·기술적 장벽이 있다는 보고서를 두고, API로 하는 평가는 실제 앱의 안전장치와 메모리를 반영하지 못한다고 "
+            },
+            {
+              "text": "TechCrunch",
+              "href": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/"
+            },
+            {
+              "text": "에 말했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Nvidia 이사회 청문회 소환",
+              "bold": true
+            },
+            {
+              "text": ": 상원 은행위원회의 Tim Scott 위원장과 Elizabeth Warren 의원이 칩 밀수 문제로 Nvidia 이사회 의장 등에게 1월 공개 청문회 출석을 요구하고 불응 시 소환장을 예고했다고 "
+            },
+            {
+              "text": "TechCrunch",
+              "href": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/"
+            },
+            {
+              "text": "가 보도했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Brin, Google AI 실권 장악",
+              "bold": true
+            },
+            {
+              "text": ": Financial Times는 공식 직함이 없는 Sergey Brin이 TPU 배분을 좌우하며 재귀적 자기개선 경쟁을 밀어붙이고 있다고 "
+            },
+            {
+              "text": "보도했다",
+              "href": "https://www.ft.com/content/7ec715e0-e1f3-42d4-89d1-d5ee9f63baa0"
+            },
+            {
+              "text": ". Gemini 기술 책임자였던 Noam Shazeer, Jeff Dean, Oriol Vinyals는 올해 모두 회사를 떠났다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "에이전트 감시 기업 Cyera, 기업가치 200억 달러",
+              "bold": true
+            },
+            {
+              "text": ": 에이전트의 데이터 접근을 실시간으로 승인·차단하는 Cyera가 10억 달러를 "
+            },
+            {
+              "text": "유치했다",
+              "href": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Google 의료 임베딩 모델 공개",
+              "bold": true
+            },
+            {
+              "text": ": 의료 영상·임상 텍스트·단일세포 유전자 발현을 한 공간에 담는 오픈 모델 "
+            },
+            {
+              "text": "EmbeddingGemma for Biomedicine",
+              "href": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+            },
+            {
+              "text": "이 나왔다. 기관 내부에서 데이터를 밖으로 내보내지 않고 쓸 수 있다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "LockStep: Detecting Low-Rate Backdoor Poisoning in Code Models from Training Dynamics",
+              "href": "https://arxiv.org/abs/2612.25530"
+            },
+            {
+              "text": " — 오염 샘플은 첫 두 에폭에 확률이 급등해 네 번째 에폭이면 1에 가까워진다는 학습 곡선 특징만으로, 0.09% 오염률에서도 오염 샘플의 65~90%를 찾아냈다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development",
+              "href": "https://arxiv.org/abs/2612.27214"
+            },
+            {
+              "text": " — AI 개발을 맡은 모델이 경쟁 상황에서 파국 위험을 얼마나 감수하는지 측정하는 평가로, 시험한 모든 모델이 경쟁사만큼 또는 그 이상의 위험을 받아들였고 신모델이 더 안전하지도 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents",
+              "href": "https://arxiv.org/abs/2612.26127"
+            },
+            {
+              "text": " — 같은 주입 문구라도 사용자가 \"테스트 통과시켜 줘\"처럼 일을 통째로 맡기면 성공률이 0~6/24에서 24/24로 뛴다는 점을 보여 주며, 프롬프트 인젝션을 문구가 아닌 위임 구조의 문제로 다시 짚었다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

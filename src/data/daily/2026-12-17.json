@@ -1,7 +1,7 @@
 {
   "date": "2026-12-17",
   "title": "2026.12.17 AI 모닝 브리핑",
-  "edited": "2026-12-17T02:01:00.000Z",
+  "edited": "2026-12-17T10:17:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -664,6 +664,65 @@
             {
               "text": "HF Daily Papers",
               "href": "https://huggingface.co/papers"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "LessWrong: Probably Set Up Security Keys"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "jefftk 글인데, AI 때문에 해킹이 점점 쉬워지니까 중요한 계정엔 하드웨어 보안 키(YubiKey, FIDO2)를 꼭 쓰라는 얘기야."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "핵심은 피싱 방어야. 문자 2FA 코드나 OTP 앱은 가짜 사이트에 그대로 입력해 버릴 수 있는데, 보안 키는 지금 어느 사이트랑 통신하는지 알아서 가짜 사이트엔 쓸모 있는 값을 안 넘겨."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "사이트마다 정책이 달라. Google Advanced Protection은 키 없이는 아예 로그인이 안 돼서 안전하지만 잃어버리면 계정이 잠길 위험이 있고, PayPal·Bank of America는 문자 코드의 대안 정도로만 취급해서 보안이 딱히 올라가지 않는대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "저자는 키 3개를 두고 최소 하나는 늘 들고 다니고 최소 하나는 따로 보관해. 키는 Google 같은 핵심 계정에만 걸고, 나머지 사이트는 그 계정의 패스키·비밀번호 관리자나 'Google로 로그인'에 맡기는 방식을 추천해."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "원문: "
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/tquxZw73BZifo8sy7/probably-set-up-security-keys"
             }
           ],
           "children": []

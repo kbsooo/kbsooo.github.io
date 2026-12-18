@@ -457,7 +457,7 @@
       ]
     },
     {
-      "mark": "a796f09c8b0a857e",
+      "mark": "e7172a3da27d0671",
       "model": "claude-opus-5-5",
       "texts": [
         [
@@ -476,7 +476,7 @@
             "href": "https://huggingface.co/papers/2612.22573"
           },
           {
-            "text": " (230▲): The authors keep an already-trained vision encoder frozen and adapt it to 360° panoramas using a single latent-space prediction objective. Inference cost is unchanged, and both geometric and semantic performance reportedly improve."
+            "text": " (230▲): The authors keep an already-trained vision encoder frozen and adapt it to 360° panoramas using only a latent-space prediction objective. Inference cost stays the same, while both geometric and semantic performance improve, they report."
           }
         ],
         [
@@ -485,7 +485,7 @@
             "href": "https://huggingface.co/papers/2612.22951"
           },
           {
-            "text": " (66▲): A world model that links a coding agent and a streaming video model through 2D boxes, generating the world on the fly wherever the user goes. The key point is that it stays consistent without expensive 3D labels."
+            "text": " (66▲): A world model that links a coding agent and a streaming video model through 2D boxes, generating the world on the fly wherever the user goes. The key point is that it stays consistent without costly 3D labels."
           }
         ],
         [
@@ -494,7 +494,7 @@
             "href": "https://huggingface.co/papers/2612.20844"
           },
           {
-            "text": " (12▲): An attention mechanism that uses threshold-based cosine similarity to pick out and delete only unneeded keys. It handles long contexts while keeping memory constant, and can reportedly be applied to frozen models by attaching just a small number of parameters."
+            "text": " (12▲): An attention mechanism that uses threshold-based cosine similarity to selectively delete only the keys that are no longer needed. It handles long contexts while keeping memory constant, and the authors say it can be applied to frozen models by attaching only a small number of parameters."
           }
         ],
         [
@@ -503,7 +503,7 @@
             "href": "https://huggingface.co/papers/2612.24800"
           },
           {
-            "text": " (36▲): An open-source framework that separates the evaluation side (Sage Atlas) from training feedback and keeps changing its question bank, to stop post-training from overfitting to static benchmarks or gaming rubrics."
+            "text": " (36▲): An open-source framework that tackles post-training overfitting to static benchmarks and gaming of rubrics by separating the evaluation side (Sage Atlas) from training feedback and continually changing its question bank."
           }
         ],
         [
@@ -522,6 +522,40 @@
           {
             "text": "HF Daily Papers",
             "href": "https://huggingface.co/papers"
+          }
+        ],
+        [
+          {
+            "text": "LessWrong: Probably Set Up Security Keys"
+          }
+        ],
+        [
+          {
+            "text": "A post by jefftk arguing that because AI is making hacking steadily easier, people should use hardware security keys (YubiKey, FIDO2) for their important accounts."
+          }
+        ],
+        [
+          {
+            "text": "The main point is protection against phishing. SMS 2FA codes or codes from OTP apps can simply be typed into a fake site, but a security key knows which site it is communicating with, so it does not hand over anything useful to a fake one."
+          }
+        ],
+        [
+          {
+            "text": "Sites differ in their policies. Google Advanced Protection does not allow login at all without a key, which makes it secure but carries the risk of being locked out of the account if the key is lost; PayPal and Bank of America treat keys only as an alternative to SMS codes, so security does not really improve, according to the post."
+          }
+        ],
+        [
+          {
+            "text": "The author keeps three keys, with at least one always carried and at least one stored separately. The author recommends putting keys only on core accounts such as Google, and leaving other sites to that account's passkeys, a password manager or \"Sign in with Google\"."
+          }
+        ],
+        [
+          {
+            "text": "Source: "
+          },
+          {
+            "text": "LessWrong",
+            "href": "https://www.lesswrong.com/posts/tquxZw73BZifo8sy7/probably-set-up-security-keys"
           }
         ]
       ]
