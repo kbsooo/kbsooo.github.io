@@ -449,6 +449,94 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "f70dfd562356499c",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletter"
+          }
+        ],
+        [
+          {
+            "text": "Hugging Face Daily Papers: Daily papers of 18 Dec 2026"
+          }
+        ],
+        [
+          {
+            "text": "AASIST4",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.23279"
+          },
+          {
+            "text": " (338 ▲): A large-scale analysis of audio deepfake detection across foundation models, data and benchmarks."
+          }
+        ],
+        [
+          {
+            "text": "ARC-AGI-3D",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.28817"
+          },
+          {
+            "text": " (69 ▲): A benchmark that evaluates the ability to turn abstract goals into actual task execution in simulated 3D environments."
+          }
+        ],
+        [
+          {
+            "text": "ESPA",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.29160"
+          },
+          {
+            "text": " (61 ▲): Proposes a personal assistant system that runs efficiently and securely on ordinary consumer devices with a trillion-parameter model."
+          }
+        ],
+        [
+          {
+            "text": "Recurva",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.29132"
+          },
+          {
+            "text": " (47 ▲): A study that attempts explicit recursive self-improvement using nested loops."
+          }
+        ],
+        [
+          {
+            "text": "Security/interpretability",
+            "bold": true
+          },
+          {
+            "text": ": "
+          },
+          {
+            "text": "AASIST4",
+            "bold": true
+          },
+          {
+            "text": " (audio deepfake detection) and "
+          },
+          {
+            "text": "ESPA",
+            "bold": true
+          },
+          {
+            "text": " (running a secure personal assistant) touch on AI security."
+          }
+        ],
+        [
+          {
+            "text": "Source: "
+          },
+          {
+            "text": "Hugging Face Daily Papers",
+            "href": "https://huggingface.co/papers"
+          }
+        ]
+      ]
     }
   ]
 }
