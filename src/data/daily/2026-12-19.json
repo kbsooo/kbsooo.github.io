@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
   "title": "2026.12.19 AI 모닝 브리핑",
-  "edited": "2026-12-18T19:36:00.000Z",
+  "edited": "2026-12-19T02:02:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -560,6 +560,120 @@
             }
           ],
           "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face Daily Papers: Daily papers of 18 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "AASIST4",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.23279"
+            },
+            {
+              "text": " (338 ▲): 파운데이션 모델·데이터·벤치마크 전반에서 음성 딥페이크 탐지를 대규모로 분석한 연구."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "ARC-AGI-3D",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.28817"
+            },
+            {
+              "text": " (69 ▲): 시뮬레이션된 3D 환경에서 추상적인 목표를 실제 과제 수행으로 이어가는 능력을 평가하는 벤치마크."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "ESPA",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.29160"
+            },
+            {
+              "text": " (61 ▲): 일반 소비자용 기기에서 조(trillion) 단위 파라미터 모델로 효율적이고 안전하게 돌아가는 개인 비서 시스템 제안."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Recurva",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.29132"
+            },
+            {
+              "text": " (47 ▲): 중첩 루프(nested loops)로 명시적인 재귀적 자기개선(recursive self-improvement)을 시도한 연구."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안/해석가능성",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "AASIST4",
+          "bold": true
+        },
+        {
+          "text": "(음성 딥페이크 탐지)와 "
+        },
+        {
+          "text": "ESPA",
+          "bold": true
+        },
+        {
+          "text": "(보안 개인 비서 구동)가 AI 보안 쪽과 맞닿아 있음."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "원문: "
+        },
+        {
+          "text": "Hugging Face Daily Papers",
+          "href": "https://huggingface.co/papers"
         }
       ]
     }
