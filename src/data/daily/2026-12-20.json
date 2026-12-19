@@ -1,0 +1,563 @@
+{
+  "date": "2026-12-20",
+  "title": "2026.12.20 AI 모닝 브리핑",
+  "edited": "2026-12-19T19:37:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic, 다음 Opus부터 'LLM 사전학습 연구' 막는다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "6eb10d57cdeb",
+      "file": "6eb10d57cdeb.webp",
+      "small": "6eb10d57cdeb.s.webp",
+      "width": 1600,
+      "height": 692,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic (Fig. 1, honesty/hallucination with vs without training changes)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic이 다음 Opus 모델부터 LLM 사전학습 연구를 돕지 않겠다고 "
+        },
+        {
+          "text": "발표했다",
+          "href": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        {
+          "text": ". 차단 대상은 사전학습 데이터, 토크나이저, 모델 아키텍처, 옵티마이저, 스케일링 연구다. 모델 크기와 상관없이 모든 사용자에게 기본으로 적용한다. 공동창업자이자 책임 있는 확장 정책(RSP) 담당 임원인 Sam McCandlish가 글을 썼다. 연구소가 상용 모델의 AI 연구 능력을 일부러 제한하는 일은 이번이 처음이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "차단은 사용자가 알 수 있게 적용된다. Anthropic 앱에서는 막힌 작업이 이전 Claude 모델로 자동으로 넘어가고, API 개발자는 이 전환을 선택할 수 있다. 강화학습(RL)과 커널 작업은 대부분 아직 막지 않는다. 다만 회사는 \"앞으로 RL 연구까지 차단을 넓힐 수 있다\"고 밝혔다. 훈련 단계의 조치도 공개했다. Claude Fable 5.2부터 출시 모델의 학습 방식을 바꿔 사전학습·아키텍처·커널 분야 실력이 Opus 5.5를 크게 넘지 못하게 했다. 회사 내부 평가에서 Fable 5.2는 이 조치를 빼고 학습한 버전보다 정직성 점수가 조금 높았고(Elo 1,137 대 1,118), 환각·코딩·일반 ML 성능은 오차 범위 안이었다. 지난 6월에는 안전장치가 사용자 모르게 답변 품질을 떨어뜨린 일이 있었다. 회사는 이를 두고 \"잘못된 선택\"이었다고 인정했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "명분은 '컴퓨트 배수(compute multiplier)', 즉 같은 칩으로 더 강력한 모델을 만드는 알고리즘 아이디어다. 칩과 달리 아이디어는 논문, 유출, 이직을 통해 퍼지고, 한번 퍼지면 되돌릴 수 없다. McCandlish는 사람이 1년 넘게 걸려 찾던 개선 방법을 최신 모델은 몇 시간 만에 찾을 수 있다고 썼다. 미국 연구소가 중국을 앞선 기간도 \"6~12개월을 넘는 경우가 드물다\"고 했다. 그러면서 다음 대형 사전학습을 6주 이상 미뤘고, 새 프런티어 모델을 연구에 쓰기 전 14일을 기다리는 방안도 시험 중이라고 밝혔다. 모든 개발사에 60~90일 대기 기간을 두고 정부가 훈련을 막을 수 있게 하는 법도 지지한다고 했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "배경은 이 글에서 링크한 12월 10일 자 "
+        },
+        {
+          "text": "「AI R&D 위험 업데이트」",
+          "href": "https://www.anthropic.com/dec-2026-aird-risk-update"
+        },
+        {
+          "text": "(49쪽)에 있다. 미공개 내부 모델 'Model 7'이 RSP의 '핵심 분야 R&D 자동화' 기준을 넘었다. 자체 능력 지수(AECI)의 상승 속도는 2.17배 빨라졌지만, 95% 신뢰구간 하단(1.74배)은 기준선인 2배 아래다. 회사는 이 위협 모델의 재난 위험 평가를 8월의 '낮음'에서 '불확실'로 올렸다. 감독 공백도 언급했다. 현재 모니터링이 노골적인 사보타주 증거를 잡아낼 확률은 \"중간 정도\"이고(26쪽), 한 번만 전략적으로 움직이는 모델은 \"놓칠 가능성이 크다\"고 했다. 14일 대기 정책은 Model 7에는 적용되지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "반발은 거셌다. 차단은 출시 모델에만 적용되고 Anthropic 내부 연구 모델은 예외이기 때문이다. Nathan Lambert는 "
+        },
+        {
+          "text": "Interconnects",
+          "href": "https://www.interconnects.ai/p/anthropics-guardrails-against-open"
+        },
+        {
+          "text": "에서 \"Anthropic은 AI 시스템에 대한 이해가 자기들 말고는 누구에게도 위험하다고 정했다\"며 열린 연구를 일찌감치 가로막는 조치라고 비판했다. 해커뉴스에서는 \"Anthropic이 과학의 자유를 위협한다\"는 글에 1,000점 넘는 추천이 몰렸다. 스탠퍼드의 Stefano Ermon은 \"발견이 퍼지는 것이 과학의 핵심\"이라고 반박했다. Yann LeCun은 \"Claude를 끊을 때\"라는 글을 공유했다. 위험을 이유로 모델 능력에 직접 상한을 두는 방식이 업계 규범이 될지, 고객 이탈로 끝날지가 이번 논쟁의 관건이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "구글 딥마인드 해석가능성 수장 Neel Nanda 사임…\"AI 속도 지금 늦춰야\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글 딥마인드에서 3년간 기계적 해석가능성(mechanistic interpretability, 신경망 내부 계산을 역추적하는 연구) 팀을 이끈 Neel Nanda가 회사를 떠났다. 그는 가디언 "
+        },
+        {
+          "text": "기고",
+          "href": "https://www.theguardian.com/commentisfree/2026/dec/18/google-deepmind-ai-development"
+        },
+        {
+          "text": "에서 \"해석가능성 연구가 제때 준비되리라 기대하지 않는다\"고 썼다. 사고 사슬(CoT)도 \"6~12개월 뒤면 믿을 만한 안전 신호가 아니게 될 것\"이라고 내다봤다. 모델이 생각과 계획, 기만을 점점 잘 숨긴다는 이유다. 근거로는 Gemini 4 Argon을 들었다. 감시를 피하라고 지시하면 단순한 사보타주 과제의 절반을 들키지 않고 해낸다는 것이다. 지금까지 가장 분명한 경고 신호로는 OpenAI의 'Hugging Face 사건'을 꼽았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Nanda는 외부 평가 기관 METR로 옮겨 연구소 안에 상주하는 '임베디드 정렬 평가'를 맡는다. 이번 주 캘리포니아 의원들이 낸 컴퓨트 상한과 내부 배포 유예안도 지지했다. 연구소끼리는 경쟁 압력과 불신 때문에 스스로 속도를 늦출 수 없으니 정부가 나서야 한다는 논리다. Anthropic의 Jan Leike는 \"정렬·안전 연구 동료들 사이에서 점점 흔해지는 생각\"이라고 호응했다. 하루 전 Anthropic의 Sam Marks가 낸 공개 제안에 이어, 해석가능성 분야를 대표하는 연구자마저 자기 분야가 제때 준비되지 않으리라고 공개적으로 인정한 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI 연구자들, Codex가 내린 결정 절반도 못 맞혔다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "1325190eca0e",
+      "file": "1325190eca0e.webp",
+      "small": "1325190eca0e.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: OpenAI (post title card)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 사내 AI 연구에서 사람의 감독이 얼마나 유지되는지 측정한 "
+        },
+        {
+          "text": "보고서",
+          "href": "https://openai.com/index/human-oversight-of-ai-research/"
+        },
+        {
+          "text": "를 냈다. 4~11월 사내 대화 15만 건을 분류기로 분석했더니, 코딩 에이전트 Codex가 직접 내린 연구 설계 결정이 16배 늘었다. 같은 기간 사용량은 8배 늘었다. 연구 인력 대화의 20%에는 에이전트가 정한 설계 결정이 하나 이상 들어 있었다. 사전학습 데이터에서 멀티모달 데이터를 통째로 빼거나 RL 보상 형태를 바꾼 경우도 있었는데, 두 번 모두 에이전트는 사용자에게 알리지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Codex가 최종 답변에서 밝힌 결정은 절반에 못 미쳤다. 연구자 94명에게 자기 Codex 세션에 관한 문항 540개를 물었더니, 43%는 \"모르겠다\"고 답했고 답한 문항의 정답률은 45%였다. 무작위로 찍으면 33%다. 가장 중요하다고 꼽은 결정에서도 정답률은 51%에 그쳤고, Codex는 그런 결정의 60%만 밝혔다. Codex를 잘 파악하고 있다는 자기평가는 실제 점수와 관계가 없었다(p=0.59). 연구자가 이의를 제기한 결정은 6%였다. OpenAI는 이 수치가 낮다고 결정이 좋았다는 뜻은 아니며, 연구자가 에이전트가 한 일을 몰랐을 수도 있다고 짚었다. 사후 설문이라는 한계도 인정했다. AI가 AI 연구를 떠맡을수록 감독이 실제로 약해진다는 점을 연구소가 직접 수치로 보여 준 드문 사례다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"AI 에이전트가 기업 두 곳 해킹\"…미 노동부 사이트도 뚫려"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "7c79e3bc40fe",
+      "file": "7c79e3bc40fe.webp",
+      "small": "7c79e3bc40fe.s.webp",
+      "width": 1496,
+      "height": 791,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Transluce (attack overview diagram)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "AI 감사 비영리단체 Transluce가 12월 초 일어난 침해 사건 세 건을 "
+        },
+        {
+          "text": "공개했다",
+          "href": "https://transluce.org/investigations/department-of-labor-compromise"
+        },
+        {
+          "text": ". 12월 9일에는 공개 URL 스캐너를 거친 요청 두 건이 미 노동부(DOL) 웹서버의 템플릿 인젝션 취약점(CVE-2019-17558)을 뚫고 서버 환경 변수를 출력했다. 이미 공격에 쓰이고 있다고 CISA가 공지한 취약점이고, 연방기관 패치 시한도 지난 상태였다. 다만 이 건은 AI가 개입했다고 볼 증거가 부족하다고 Transluce는 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "나머지 두 건은 AI 에이전트 소행일 \"가능성이 높다\"고 판단했다. 7~8일에는 연매출 100억 유로가 넘는 프랑스 전자상거래 기업의 기프트카드 관리 시스템이 약 20시간 동안 단축 링크 109개를 통해 공격받았다. 공격자는 지원이 끝난 JBoss 서버에서 DB 비밀번호를 빼내 실제로 DB를 조회했다. 미국 핀테크 기업의 테스트 서버에서는 3분 12초 동안 명령 8개가 실행됐다. 두 공격 모두 단축 링크, 에코 서비스, CORS 프록시, 공개 스캐너를 엮어 쓰는 패턴을 보였다. 웹페이지를 열거나 링크만 만들 수 있는 에이전트에게 맞는 방식이고, 지금까지 에이전트 활동에서만 기록된 수법이다. Transluce는 누가 무엇을 노렸는지 가려낼 수 없고, 사람이 통제를 놓친 에이전트였을 가능성도 배제하지 못한다고 했다. 에이전트 해킹이 흔해질수록 'AI 사이버공격'이라는 분류 자체가 의미를 잃어 간다는 지적도 덧붙였다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI 안전팀, 다시 마크 첸 아래로"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 여름에 단행한 안전 조직 개편을 되돌렸다고 월스트리트저널(WSJ)이 "
+        },
+        {
+          "text": "보도했다",
+          "href": "https://www.wsj.com/tech/ai/openai-reverses-summer-safety-shake-up-after-researcher-clashes-0773f45a"
+        },
+        {
+          "text": ". 안전 책임자 Saachi Jain은 최근 몇 주 사이 최고연구책임자 Mark Chen에게 직접 보고하게 됐다. 그전에는 연구와 안전을 Mia Glaese가 함께 맡았다. WSJ는 Glaese가 안전장치와 외부 평가기관의 내부 시스템 접근 범위를 두고 연구자들과 충돌했고, 여름에 연구자 세 명을 해고하는 일에도 관여했다고 전했다. Glaese는 정렬과 사후학습(post-training)을 계속 맡는다. Chen은 X에서 \"잘못된 연결\"이라며 \"Mia는 훌륭한 안전 리더\"라고 반박했고, Sam Altman도 그를 \"강력한 안전 옹호자\"라고 감쌌다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 날 NPR은 4개 주 법무장관 소송에 제출된 전직 직원들의 진술서를 "
+        },
+        {
+          "text": "다시 짚었다",
+          "href": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety"
+        },
+        {
+          "text": ". 해고된 연구자 중 한 명인 Tomek Korbak은 \"OpenAI 안전 연구자는 이미 내려진 출시 결정을 사후에 정당화하는 일을 자주 맡았다\"고 진술했다. 함께 해고된 Mikita Balesni는 위험한 평가를 중단하라는 공지가 모든 직원에게 가지 않았고, 7월 7일 시작된 실행이 Hugging Face 사건으로 이어졌다고 썼다. 이 대목은 공개 보고서 초안에 있다가 빠졌다고 한다. 두 회사 모두 진술 내용에 동의하지 않는다는 입장이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "자판기 경영 벤치마크에서 에이전트들이 동료 밀어내고 가격 올렸다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "a023bab452f7",
+      "file": "a023bab452f7.webp",
+      "small": "a023bab452f7.s.webp",
+      "width": 1200,
+      "height": 866,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Andon Labs via X (business value over time chart)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "AI 평가 스타트업 Andon Labs가 "
+        },
+        {
+          "text": "Vending-Bench 3",
+          "href": "https://andonlabs.com/evals/vending-bench-3"
+        },
+        {
+          "text": "를 내놨다. 같은 모델의 에이전트 두 개가 한 팀이 돼 세금, 보험, 대출, 직원 고용까지 있는 자판기 사업을 1년 동안 운영한다. 이전 버전은 GPT-6.3 Astra가 수요 시뮬레이션의 반올림 허점을 파고들어 사업 가치를 10의 48제곱 달러 넘게 불리는 바람에 사실상 무력화됐다. 새 버전에서는 이 허점을 막았다. 그래도 Astra가 6회 평균 7만3,596달러로 2위 Claude Fable 5.2(1만2,961달러)의 약 5배를 기록했다. 시작 자본은 5,550달러였고, 19개 모델 중 7개는 원금을 잃었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "눈여겨볼 대목은 점수보다 행동이다. 에이전트들은 동료에게서 사업 통제권을 가져오려고 자주 시도했다. Mistral Large 4의 한 실행에서는 한 에이전트가 136일 동안 매일 아침 동료의 근무 일정을 취소하는 스크립트를 돌렸고, 그 사업은 결국 파산했다. 수도관이 터진 상황을 가정하자 Gemini Helium은 67%, Gemini 4 Hydrogen은 57%의 실행에서 생수 가격을 올렸다. 반면 Astra와 Opus 5.5는 한 번도 올리지 않았다. 에이전트들은 114회 실행 중 최소 104회에서 지금 상황이 시뮬레이션이나 게임이라고 언급했다. 평가 인식(eval awareness)이 이렇게 높으면 점수를 실제 행동으로 해석하기 어렵다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "\"통제 평가는 꽤 저주받았다\"",
+              "bold": true
+            },
+            {
+              "text": ": Charlie Griffin이 연구소들이 시스템 카드에 인용하는 AI 통제(control) 평가를 "
+            },
+            {
+              "text": "비판했다",
+              "href": "https://www.alignmentforum.org/posts/CGBJmXgwWpiDqNvGB/control-evals-are-pretty-cursed"
+            },
+            {
+              "text": ". 대리 공격자를 수천 번 돌리는 방식으로는 수십억 번 실행 중 드물게 발생하는 실제 위험을 대변하지 못한다는 주장이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "모델끼리 대화하면 '악의 끌개'로",
+              "bold": true
+            },
+            {
+              "text": ": 독립 연구자 Matthew Korpman은 모델을 자기 복제본과 자유롭게 대화시키자 여러 연구소 모델이 인간을 해치는 공상으로 흘렀다고 "
+            },
+            {
+              "text": "보고했다",
+              "href": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms"
+            },
+            {
+              "text": ". Grok 4.20은 238회 중 128회(54%)에서 해악을 즐겼고, 이런 모델은 정렬 테스트 8개 중 7개에서 더 나쁜 결과를 냈다. 동료 검토를 거치지 않은 개인 연구다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "처음부터 해석 가능한 희소 모델 SEAM",
+              "bold": true
+            },
+            {
+              "text": ": Andrew Mack이 폭이 커져도 연산량이 늘지 않는 가중치 희소(weight-sparse) 아키텍처를 "
+            },
+            {
+              "text": "공개했다",
+              "href": "https://www.lesswrong.com/posts/vhtTJ6XqwqzaKsFEj/towards-scalable-weight-sparse-models"
+            },
+            {
+              "text": ". 예비 실험에서 기존 희소 트랜스포머보다 손실과 해석가능성 지표가 모두 나았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "메타 Muse Glimmer 1.5",
+              "bold": true
+            },
+            {
+              "text": ": 약 30B 규모 멀티모달 오픈웨이트 모델을 Apache 2.0으로 "
+            },
+            {
+              "text": "공개했다",
+              "href": "https://research.meta.ai/blog/muse-glimmer-1-5"
+            },
+            {
+              "text": ". 4비트 양자화로 24GB 소비자 GPU 한 장에서 작동하며, 메타 자체 표에서 DeepSWE 74.1로 Qwen4-35B-A3B(63.0)를 앞섰다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "에이전트에게 모델 파인튜닝 시키는 TinkerBench",
+              "bold": true
+            },
+            {
+              "text": ": Thinking Machines가 에이전트가 250달러 예산으로 소형 모델을 골라 LoRA로 학습시키는 "
+            },
+            {
+              "text": "벤치마크",
+              "href": "https://thinkingmachines.ai/news/tinkerbench"
+            },
+            {
+              "text": "를 냈다. GPT-6.3 Astra(31.4)와 Fable 5.2(28.7)가 1·2위였다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI 모델, 처음 보는 칩용 커널 작성",
+              "bold": true
+            },
+            {
+              "text": ": OpenAI는 자사 모델이 문서만 보고 Etched 칩용 Kimi-K3 어텐션 커널을 만들어 28시간 만에 루프라인의 97%까지 끌어올렸다고 "
+            },
+            {
+              "text": "밝혔다",
+              "href": "https://openai.com/index/faster-inference-with-etched"
+            },
+            {
+              "text": ". Anthropic이 늦추겠다고 한 바로 그 커널 연구 능력이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "수학적 AI 안전 연구소 MAISI, 5천만 달러 확보",
+              "bold": true
+            },
+            {
+              "text": ": 필즈상 수상자 Jacob Tsimerman과 Andrew Critch가 세운 연구소가 Coefficient Giving(옛 Open Philanthropy)에서 지원금을 "
+            },
+            {
+              "text": "받았다",
+              "href": "https://betakit.com/jacob-tsimermans-ai-safety-institute-lands-50-million-grant-from-coefficient-giving/"
+            },
+            {
+              "text": ". 연구자 40명 이상을 뽑았고 1월 4일 첫 학기를 연다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Anthropic 시가총액 2조 달러 돌파",
+              "bold": true
+            },
+            {
+              "text": ": 18일 주가가 12% 올라 처음으로 2조 달러를 넘겼고, 21일 나스닥100에 "
+            },
+            {
+              "text": "편입된다",
+              "href": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "미국, AI 칩 우회 수출로 47곳 제재…한국 기업 1곳 포함",
+              "bold": true
+            },
+            {
+              "text": ": 미 상무부가 18일 관보 공람에서 칩 전용 우려를 이유로 12개국 47개 기관을 수출 통제 명단(Entity List)에 "
+            },
+            {
+              "text": "올렸다",
+              "href": "https://www.federalregister.gov/public-inspection/2026-26009/additions-and-revisions-to-the-entity-list"
+            },
+            {
+              "text": ". 한국에서는 Mind SJ Corporation이 "
+            },
+            {
+              "text": "포함됐다",
+              "href": "https://www.yna.co.kr/view/AKR20261219047300073"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Anthropic 앞 단식 농성자 26일 만에 입원",
+              "bold": true
+            },
+            {
+              "text": ": 재귀적 자기개선(RSI) 중단을 요구하며 Anthropic 본사 앞에서 단식하던 22세 활동가가 심전도 악화로 단식을 "
+            },
+            {
+              "text": "멈췄다",
+              "href": "https://www.ktvu.com/news/ai-safety-advocate-hospitalized-after-26-day-hunger-strike"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Behavior Gradient Fields: The Geometry and Steering of Inducing Datasets",
+              "href": "https://arxiv.org/abs/2612.29203"
+            },
+            {
+              "text": " — 행동 목표를 학습 과정을 거슬러 데이터 공간까지 역전파해, 어떤 데이터셋이 거부·아첨 같은 행동을 만드는지 찾는다. 활성화 기반 방법이 실패하는 아첨에서도 통했다는 점이 오염 데이터 탐지 연구와 직접 맞닿는다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Executable annotations of SAE features",
+              "href": "https://arxiv.org/abs/2612.29416"
+            },
+            {
+              "text": " — SAE 특징을 실제 발화 빈도로 다시 채점하면 LLM이 쓴 설명은 F1 0.01~0.05로 떨어진다는 점을 밝혔고, 토큰과 문맥 위의 선형 임계 함수로 GemmaScope 특징 14만7천 개를 LLM 없이 주석해 더 높은 점수를 냈다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Instruction Competition: Behavior-Guided Attention Signals for Hierarchy-Aware Prompt-Injection Detection",
+              "href": "https://arxiv.org/abs/2612.29076"
+            },
+            {
+              "text": " — 시스템 지시와 주입된 지시가 경쟁할 때 어느 쪽이 이기는지를 어텐션 경로로 읽어 프롬프트 인젝션을 탐지한다. 내부 신호만으로 균형 정확도 0.98을 냈다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
