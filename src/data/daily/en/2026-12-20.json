@@ -440,6 +440,184 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "e6c9baa8a9c86bcd",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletters"
+          }
+        ],
+        [
+          {
+            "text": "LessWrong: Are Alibaba's B300s in China?"
+          }
+        ],
+        [
+          {
+            "text": "An examination of profiling logs from Alibaba's open-source inference accelerator ("
+          },
+          {
+            "text": "rtp-llm",
+            "code": true
+          },
+          {
+            "text": ") and snapshots from its kernel-tuning agent ("
+          },
+          {
+            "text": "Atrex",
+            "code": true
+          },
+          {
+            "text": ") found that a GPU labelled on the surface as "
+          },
+          {
+            "text": "NVIDIA L20D",
+            "code": true
+          },
+          {
+            "text": " was in fact an "
+          },
+          {
+            "text": "NVIDIA B300 SXM6",
+            "bold": true
+          },
+          {
+            "text": ", with 287.4GB of memory, Compute Capability 10.3 and 148 SMs. Only the base PCI device ID was disguised as an L20 ("
+          },
+          {
+            "text": "0x26BA10DE",
+            "code": true
+          },
+          {
+            "text": "), while the extended device ID ("
+          },
+          {
+            "text": "0x3182",
+            "code": true
+          },
+          {
+            "text": ") was left as the B300's, and internal handoff documents and code comments stated outright that L20D was a cover name for the B300."
+          }
+        ],
+        [
+          {
+            "text": "The same approach also confirmed a disguised naming pattern used across Chinese repositories, including "
+          },
+          {
+            "text": "L20C",
+            "code": true
+          },
+          {
+            "text": " (B200), "
+          },
+          {
+            "text": "L20B",
+            "code": true
+          },
+          {
+            "text": " (GB300), "
+          },
+          {
+            "text": "L20A",
+            "code": true
+          },
+          {
+            "text": " (GB200), "
+          },
+          {
+            "text": "L20X",
+            "code": true
+          },
+          {
+            "text": "/"
+          },
+          {
+            "text": "H20D",
+            "code": true
+          },
+          {
+            "text": "/"
+          },
+          {
+            "text": "H20Z",
+            "code": true
+          },
+          {
+            "text": " (H200) and "
+          },
+          {
+            "text": "B30Z",
+            "code": true
+          },
+          {
+            "text": "/"
+          },
+          {
+            "text": "H20G",
+            "code": true
+          },
+          {
+            "text": " (B300)."
+          }
+        ],
+        [
+          {
+            "text": "Tracing that B300's GPU UUID ("
+          },
+          {
+            "text": "153af237-eab4-3b61-87cb-7efbcd4c48d5",
+            "code": true
+          },
+          {
+            "text": ") back through the repository, the hostname ("
+          },
+          {
+            "text": "agate-l20d-asi-wlcb-lj-01-...",
+            "code": true
+          },
+          {
+            "text": ") and site code ("
+          },
+          {
+            "text": "na130",
+            "code": true
+          },
+          {
+            "text": ") pointed to the Lingjun cluster at Alibaba's data centre in "
+          },
+          {
+            "text": "Ulanqab",
+            "bold": true
+          },
+          {
+            "text": ", Inner Mongolia, China, and the README also contained calibration records showing GLM-5.3 inference being run there."
+          }
+        ],
+        [
+          {
+            "text": "The author added that the same OSINT techniques had turned up further traces of Blackwell-series chips (B200, B300 and GB300) held by more than 12 companies in mainland China."
+          }
+        ],
+        [
+          {
+            "text": "Sources: "
+          },
+          {
+            "text": "LessWrong",
+            "href": "https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china"
+          },
+          {
+            "text": " · "
+          },
+          {
+            "text": "original Promontory Labs post",
+            "href": "https://promontorylabs.com/blog/chips-1/"
+          }
+        ]
+      ]
     }
   ]
 }

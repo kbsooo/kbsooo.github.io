@@ -1,7 +1,7 @@
 {
   "date": "2026-12-20",
   "title": "2026.12.20 AI 모닝 브리핑",
-  "edited": "2026-12-19T19:37:00.000Z",
+  "edited": "2026-12-20T01:13:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -553,6 +553,207 @@
             },
             {
               "text": " — 시스템 지시와 주입된 지시가 경쟁할 때 어느 쪽이 이기는지를 어텐션 경로로 읽어 프롬프트 인젝션을 탐지한다. 내부 신호만으로 균형 정확도 0.98을 냈다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "LessWrong: Are Alibaba's B300s in China?"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "알리바바의 오픈소스 추론 가속기("
+            },
+            {
+              "text": "rtp-llm",
+              "code": true
+            },
+            {
+              "text": ") 프로파일 로그와 커널 튜닝 에이전트("
+            },
+            {
+              "text": "Atrex",
+              "code": true
+            },
+            {
+              "text": ") 스냅샷을 뜯어보니, 겉으로는 "
+            },
+            {
+              "text": "NVIDIA L20D",
+              "code": true
+            },
+            {
+              "text": "로 표기된 GPU가 실제로는 메모리 287.4GB·Compute Capability 10.3·SM 148개 스펙의 "
+            },
+            {
+              "text": "NVIDIA B300 SXM6",
+              "bold": true
+            },
+            {
+              "text": "였다. PCI 기본 디바이스 ID만 L20("
+            },
+            {
+              "text": "0x26BA10DE",
+              "code": true
+            },
+            {
+              "text": ")으로 가리고 확장 디바이스 ID("
+            },
+            {
+              "text": "0x3182",
+              "code": true
+            },
+            {
+              "text": ")는 B300 그대로 남겨뒀고, 내부 handoff 문서와 주석에도 L20D가 B300 위장명이라는 사실이 직접 적혀 있었다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "같은 방식으로 "
+            },
+            {
+              "text": "L20C",
+              "code": true
+            },
+            {
+              "text": "(B200), "
+            },
+            {
+              "text": "L20B",
+              "code": true
+            },
+            {
+              "text": "(GB300), "
+            },
+            {
+              "text": "L20A",
+              "code": true
+            },
+            {
+              "text": "(GB200), "
+            },
+            {
+              "text": "L20X",
+              "code": true
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "H20D",
+              "code": true
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "H20Z",
+              "code": true
+            },
+            {
+              "text": "(H200), "
+            },
+            {
+              "text": "B30Z",
+              "code": true
+            },
+            {
+              "text": "/"
+            },
+            {
+              "text": "H20G",
+              "code": true
+            },
+            {
+              "text": "(B300) 등 중국 저장소 전반에 쓰이는 위장 네이밍 패턴도 함께 확인됐다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "해당 B300의 GPU UUID("
+            },
+            {
+              "text": "153af237-eab4-3b61-87cb-7efbcd4c48d5",
+              "code": true
+            },
+            {
+              "text": ")를 저장소 안에서 역추적해 보니 호스트명("
+            },
+            {
+              "text": "agate-l20d-asi-wlcb-lj-01-...",
+              "code": true
+            },
+            {
+              "text": ")과 사이트 코드("
+            },
+            {
+              "text": "na130",
+              "code": true
+            },
+            {
+              "text": ")가 중국 내몽골 "
+            },
+            {
+              "text": "우란차부(Ulanqab)",
+              "bold": true
+            },
+            {
+              "text": " 알리바바 데이터센터의 Lingjun 클러스터를 가리켰고, README에는 여기서 GLM-5.3 추론을 돌린다는 캘리브레이션 기록도 남아 있었다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "저자는 같은 OSINT 기법으로 중국 본토 내 12곳 넘는 기업이 보유한 Blackwell 계열(B200·B300·GB300) 칩 흔적을 추가로 찾아냈다고 덧붙였다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "원문: "
+            },
+            {
+              "text": "LessWrong",
+              "href": "https://www.lesswrong.com/posts/HEDCE4bbWJymkg4yv/are-alibaba-s-b300s-in-china"
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "Promontory Labs 원글",
+              "href": "https://promontorylabs.com/blog/chips-1/"
             }
           ],
           "children": []
