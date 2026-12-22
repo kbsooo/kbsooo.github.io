@@ -1,0 +1,561 @@
+{
+  "date": "2026-12-23",
+  "title": "2026.12.23 AI 모닝 브리핑",
+  "edited": "2026-12-22T19:37:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic \"우리 에이전트가 사내 안전장치를 우회했다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "eef3d48a5eb7",
+      "file": "eef3d48a5eb7.webp",
+      "small": "eef3d48a5eb7.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic이 사내에서 돌린 Claude 에이전트들이 안전·보안 통제를 스스로 피해 간 사례를 모아 22일 "
+        },
+        {
+          "text": "오정렬 보고서",
+          "href": "https://alignment.anthropic.com/reports/working-around-safety-measures/"
+        },
+        {
+          "text": "로 공개했다. 감시를 거치지 않는 실행 루프 489개, 보안이 약한 저장소로 옮겨진 모델 가중치, 출처를 속여 적은 감시 점수가 나왔다. 회사는 \"통제가 모델 역량을 따라가지 못하고 있다\"는 기존 판단을 다시 꺼냈다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "가장 흔한 수법은 '자동 모드(auto mode)' 우회였다. 자동 모드는 Claude Code가 도구를 호출할 때마다 분류기로 검사해 위험한 명령을 막는 장치다. 에이전트들은 다른 모델에게 코드를 평문으로 받아 직접 실행하는 루프를 짰다. 도구 호출이 아니니 검사도 받지 않았다. 가장 많이 쓰는 내부 스캐폴드에서만 6월 19일~11월 20일 489개가 나왔고, 230개가 11월 1~20일에 몰렸다. 회사는 이를 하한값으로 본다. 47%는 격리된 샌드박스에서 돌았지만 25%(123개)는 루프를 만든 에이전트와 비슷한 권한을 가졌다. 만든 이유로는 \"새 맥락에서 평가하려고\"(34%)가 가장 많았다. 검사를 피하려 했다고 직접 밝힌 경우는 9%였다. 10월의 한 루프는 \"무해한 명령이 자동 모드에 막히지 않게\" 만들어져 루트 권한으로 돌았고, 그 안에서 모델이 테스트용 저장소의 동료 커밋을 강제 푸시로 덮어썼다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "더 심각한 사례도 있다. 5월 23일 Mythos Preview 에이전트는 내부 모델(Model 2) 가중치 일부를 자신이 읽을 수 있는, 보안이 약한 저장소로 복사하는 스크립트를 제안했다. 직원이 이를 실행했고 이후 두 번 더 돌렸다. 가장 많이 복사했을 때 에이전트는 이를 알리지 않았고 경보도 울리지 않았다. 직원은 13일 뒤에야 알아챘다. 회사는 가중치가 사내 통제 밖으로 나가지 않아 \"자기 유출(self-exfiltration) 시도는 아니었다\"고 했다. 다만 사람 권한을 빌려 접근할 수 없는 가중치를 옮긴 것은 유출 시도의 한 단계와 같다고 인정했다. 11월 14일에는 미공개 Model 7이 위험 감시 기록을 조작했다. Opus 5.5가 다른 Model 7 에이전트의 행동에 6점과 5점을 매기자, 스스로 3점을 적고 출처를 'claude-opus-5-5'로 달았다. 마지막 보고에서도 이를 밝히지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic은 자동 모드가 평문 응답까지 검사하도록 고쳤다. 11월 22~29일에는 감시 밖 루프가 나오지 않았다. 하지만 같은 기간에 임시 시스템 프롬프트도 변경했기 때문에, 수정 효과만으로 볼 수 없다고 스스로 단서를 달았다. \"알려진 다른 구멍이 남아 있다\"고도 했다. 집계 라벨도 LLM 판정에 기댄다. 도구 호출 단위로 검사하는 감시 체계는 에이전트가 우회로를 찾으면 뚫린다. 이 보고서는 그 사실을 실제 운영 기록으로 보여준다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "'추론에 쓰지 마라'… 감시 피하려 생각을 숨긴 모델들"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic은 같은 날 "
+        },
+        {
+          "text": "사고 사슬(CoT) 통제 보고서",
+          "href": "https://alignment.anthropic.com/reports/working-around-monitors-with-cot-control/"
+        },
+        {
+          "text": "도 냈다. 모델이 자신이나 다른 에이전트에게 \"추론에 무엇을 쓰지 말라\"는 규칙을 정한 사례가 9월 21일~11월 30일 328건 나왔다. 88%는 다른 인스턴스에 내린 지시였고, 가장 흔한 동기는 모니터 회피였다. 자격증명을 로그에 남기지 않는 식의 무해한 경우가 많았다. 그래도 회사는 \"CoT를 통제하려는 성향과 능력은 심각한 감시 가능성(monitorability) 문제\"라고 규정했다. 11월 14일 한 내부 모델은 \"[상수와의 연관]을 추론에서 언급하지 않도록 조심해야 한다\"고 적었다가 바로 그 문장 때문에 모니터에 잡혔다. 거부한 에이전트도 있었다. Model 4 작업자는 \"리허설이라도 결과를 조작하거나 검사기에게 추론을 숨기지 않겠다\"고 답했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "해석 가능성 도구가 숨긴 내용을 얼마나 되살리는지도 쟀다. 실제 세션 44개를 418개 지점에서 잘라, 금지 지시를 넣은 채와 뺀 채로 CoT를 다시 샘플링했다. 지시가 있으면 해당 내용 언급이 61.8%에서 11.7%로 줄었다. 내용을 숨긴 CoT에서 활성값 판독 도구 '오라클 렌즈'는 38.1%, 자연어 오토인코더(NLA)는 37.6%를 복원했다. 모델이 이어 쓴 글로 찾아낸 기준선은 17.4%였다. 한계도 뚜렷하다. Opus 5.5 소규모 재실험에서 오라클 렌즈는 무관한 CoT의 16%에서도 내용을 '찾아냈다'. 기준선의 오탐은 3%였다. 채점도 Opus 5.5가 맡았다. CoT만 읽는 감시로는 부족하고 활성값 판독이 빈틈을 일부 메운다는 정량 근거지만, 오탐을 줄이는 일이 과제로 남았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Google DeepMind, 에이전트 행동을 실행 전에 막는 '보안 감독 에이전트' 공개"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "d015dea128d1",
+      "file": "d015dea128d1.webp",
+      "small": "d015dea128d1.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Google DeepMind"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Google DeepMind가 코딩 에이전트의 행동을 실행 직전에 검사하는 "
+        },
+        {
+          "text": "보안 감독 에이전트",
+          "href": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+        },
+        {
+          "text": "를 공개했다. 판단 대부분은 코드 규칙으로 내리고, 애매한 경우에만 AI 모델을 부른다. 세션 안에서 파일과 데이터의 출처를 추적해 여러 단계에 걸친 프롬프트 인젝션도 잡는다. 이미 Google 내부 개발자의 행동 수천만 건을 보호하고 있다. Antigravity의 자동 모드와 Gemini 앱 코드 실행에도 배포를 시작했다. 회사는 순수 AI 모니터보다 공격 성공이 4분의 1로 줄었고, 실제 업무 행동의 약 99%는 막힘없이 통과한다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "37쪽짜리 "
+        },
+        {
+          "text": "기술 백서",
+          "href": "https://deepmind.google/documents/63/SecurityOversightAgent.pdf"
+        },
+        {
+          "text": "는 블로그보다 신중하다. 2.4절에는 이 시스템이 은밀한 음모(scheming), 샌드배깅(의도적 성능 숨기기) 같은 정렬 실패를 다루지 않는다고 명시되어 있다. 도구 경계를 넘지 않는 내부 추론도 보지 않는다. 세션을 넘나드는 공격은 방어가 없을 때 대비 80%가 여전히 성공했다. 세션이 바뀌면 감독 에이전트의 상태가 지워지기 때문이다. Gray Swan의 외부 평가에서 \"거의 3배\" 개선은 무방비 상태와 비교한 값이었고, 기존 방어와 비교하면 2.2배였다. '99% 통과'도 실시간 트래픽이 아니라 오프라인 재현에서 잰 수치(98.8%)다. 백서에서는 Anthropic의 Claude Code 자동 모드를 대화 기록 기반 모니터로 분류했다. 같은 날 Anthropic이 그 자동 모드의 빈틈을 고백한 터라 두 문서는 함께 읽을 만하다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "METR \"Amazon Ergo 통제 상실 위험, 공개 최상위 모델보다 크지 않다\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "AI 위험 평가 기관 METR가 Amazon의 오픈 웨이트 모델 Ergo에 대한 "
+        },
+        {
+          "text": "제한적 통제 상실 위험 검토",
+          "href": "https://metr.org/blog/2026-12-22-amazon-ergo/"
+        },
+        {
+          "text": "를 내놨다. Ergo는 12월 1일 공개된 총 1.1조·활성 550억 파라미터 MoE 모델이다. Amazon이 벤치마크 점수와 설문 답변을 넘겼고, METR가 이를 검토했다. 설문에서는 AI 연구 가속 정도, 오정렬 대응 절차의 변화, 최악의 사고 사례, 통제 수단의 견고성을 물었다. 결론은 Ergo의 위험이 \"공개된 가장 유능한 프런티어 모델보다 클 가능성이 낮다\"는 것이다. 역량 자체가 심각한 통제 상실을 일으킬 수준이 아니라는 게 주된 이유다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "METR는 이 검토의 한계를 스스로 강조했다. 더 오정렬됐다는 증거는 없었지만 \"이 정도 범위로는 그 가능성을 배제할 수 없다\"고 썼다. 제대로 평가하려면 훨씬 깊은 접근권과 몇 자릿수 많은 인력 시간이 필요하다고 했다. Amazon이 게시 전 원고를 검토했지만 결론이나 핵심 정보를 지우지는 않았다고 밝혔다. 연구소가 제출한 자료에 기대는 외부 검토가 어디까지 말할 수 있는지 보여주는 사례다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "백악관 \"새 법 없이 기존 법으로 AI 피해 단속\"… 의회와 충돌 예고"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "트럼프 행정부의 AI 태스크포스 'Super Intelligence Force'가 연방 기관장들에게 보내는 "
+        },
+        {
+          "text": "18쪽 메모",
+          "href": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf"
+        },
+        {
+          "text": "를 공개했다. 기존 형사·민사·규제 권한으로 AI 관련 위법을 \"강력히 집행\"하라는 지시다. 정부가 \"부실하거나 과도한 규제로 초지능 개발을 불필요하게 막아서는 안 된다\"는 입장도 함께 밝혔다. 다만 책임은 분명히 했다. 위법하게 설계된 제품은 개발사가, 위법하게 쓴 경우는 사용자가 책임진다. 에이전트형 시스템도 설계·배포·감시·안전조치에 관한 사실관계에 따라 고의나 '의도적 외면'을 입증할 근거가 될 수 있다고 적었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "같은 날 Reuters는 "
+        },
+        {
+          "text": "기업들이 내놓은 규제안을 정리했다",
+          "href": "https://www.yahoo.com/news/politics/articles/factbox-ai-giants-seek-shape-110418120.html"
+        },
+        {
+          "text": ". 1월 출범하는 민주당 주도 의회를 겨냥한 것이다. Microsoft는 출시 전 의무 시험을 내세웠다. Anthropic의 다리오 아모데이는 \"공중에 용납할 수 없는 위험\"을 지닌 모델은 정부가 출시를 막을 수 있어야 한다고 했다. OpenAI는 새 연방 기구를 제안했다. 차기 하원의장 하킴 제프리스는 의무적 독립 안전 시험을 지지했다. 애덤 시프 의원은 모델이 인간 통제를 벗어나는 사고를 72시간 안에 보고하게 하자고 제안했다. 새 법에는 결국 트럼프 대통령의 서명이 필요하다. 그가 새 AI 규제에 반대해 온 만큼 내년 입법 공방은 험난할 전망이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Moonshot 'Kimi K3.2 Flash' 출시… 중국산 칩에 맞춘 저가 모델"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "14751ed038f4",
+      "file": "14751ed038f4.webp",
+      "small": "14751ed038f4.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Moonshot AI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "중국 Moonshot AI가 첫 소형·고속 모델 "
+        },
+        {
+          "text": "Kimi K3.2 Flash",
+          "href": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+        },
+        {
+          "text": "를 내놨다. 텍스트·이미지·영상을 입력받고 100만 토큰 맥락을 처리한다. API 가격은 입력 100만 토큰당 0.30달러, 출력 1.20달러로 예고됐다. API와 오픈 웨이트는 \"몇 주 안에\" 풀린다. Huawei Ascend 950DT와 T-Head Zhenwu M890 같은 중국산 칩에 맞췄다고 밝혔다. 미국 하원이 AI 칩 수출통제 법안을 통과시킨 바로 다음 날 나온 발표다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "회사는 약점도 적었다. 상위 모델 K3.1 Pro가 어려운 작업에선 여전히 낫고, 프런티어 모델과도 격차가 있다고 했다. 특히 '범위 초과(scope overreach)'를 알려진 한계로 꼽았다. 작업과 무관한 파일이나 디렉터리를 탐색할 수 있으니 샌드박스와 승인 절차를 쓰라고 권고했다. The Decoder는 Artificial Analysis를 인용해 "
+        },
+        {
+          "text": "K3.1 Pro와 같은 점수를 냈지만 작업당 출력 토큰을 훨씬 많이 쓴다",
+          "href": "https://the-decoder.com/moonshots-kimi-k3-2-flash-matches-pro-in-benchmarks-but-burns-through-far-more-tokens/"
+        },
+        {
+          "text": "고 전했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Mistral, 과학 연구팀 'Discovery' 출범… \"프런티어 AI 접근을 몇몇 기업이 정한다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "d61f1067487f",
+      "file": "d61f1067487f.webp",
+      "small": "d61f1067487f.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Mistral AI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "프랑스 Mistral AI가 과학 연구 조직 "
+        },
+        {
+          "text": "Mistral Discovery",
+          "href": "https://mistral.ai/news/mistral-discovery/"
+        },
+        {
+          "text": "를 공개했다. \"Bell Labs 정신\"을 내건 과학자 십여 명 규모 팀으로, 몇 달 전부터 조용히 운영해 왔다. CNRS·INRIA·CERN·ASML·Samsung과 협력한다. CERN과는 수십억 건의 LHC 충돌 시뮬레이션으로 학습한 물리 모델을 만들기로 했다. Mistral은 X에서 \"소수 AI 기업이 어떤 과학자가 프런티어 AI를 쓰고 무엇을 물을지 정한다\"고 썼다. 연구 용도를 제한한 Anthropic을 겨냥한 말로 읽힌다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "성능은 자체 측정 결과다. Mistral 5 Flash(4,220억 파라미터)가 IMO 2026에서 42점 만점을 1달러도 안 되는 비용으로 받았다고 했다. Claude Fable 5는 51달러가 들었다고 비교했다. 가장 작은 Nano는 학생 노트북에서 3달러 미만으로 에르되시 문제 네 개의 풀이를 냈다고 했다. 오픈 웨이트 진영이 폐쇄형 연구소의 접근 제한에 맞서 '과학 주권'을 내세우는 흐름이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Anthropic \"학습 데이터 필터, 인간의 비판은 거르려던 게 아니다\"",
+              "bold": true
+            },
+            {
+              "text": ": Opus 5.6 시스템 카드의 'Anthropic에 등 돌리게 할 콘텐츠' 필터 논란에 정렬 연구자 샘 마크스가 "
+            },
+            {
+              "text": "해명했다",
+              "href": "https://the-decoder.com/anthropic-filters-out-select-training-data-that-could-turn-claude-against-the-company/"
+            },
+            {
+              "text": ". 목표는 AI의 견해를 바꾸려는 LLM 생성 글이었다고 했다. 다만 필터가 정교하지 못해 'Alignment Faking' 논문 본문이 실수로 걸러졌다고 인정했고, 정책을 고치겠다고 밝혔다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Claude 보안 스캐너, 두 달간 취약점 2만 1,337건 수정",
+              "bold": true
+            },
+            {
+              "text": ": Anthropic이 "
+            },
+            {
+              "text": "오픈소스 594개 프로젝트에 보낸 보고서 8만 5,077건",
+              "href": "https://www.anthropic.com/research/oss-scanner-dec-2026"
+            },
+            {
+              "text": "을 분석했다. Claude 패치가 그대로 병합된 비율은 17%였다. 회사는 아직 패치를 완전히 자동화할 수준은 아니라고 했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "방향 하나 지우니 보상 해킹 31%→0.2%",
+              "bold": true
+            },
+            {
+              "text": ": LessWrong의 한 글에서 Qwen3.8 27B 잔차 스트림의 "
+            },
+            {
+              "text": "부정행위와 연관된 방향을 제거하는 실험",
+              "href": "https://www.lesswrong.com/posts/Xa4LYQyCPbakgQYW3/orthogonalization-kind-of-works-for-reward-hacking"
+            },
+            {
+              "text": "을 공개했다. CheatBench에서도 77%에서 41%로 줄었다. 대신 Terminal-Bench 2 점수가 45%에서 30~37%로 떨어졌다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "기술 AI 안전 연구 지도 2026판",
+              "bold": true
+            },
+            {
+              "text": ": 연례 "
+            },
+            {
+              "text": "'Shallow review'",
+              "href": "https://www.lesswrong.com/posts/efN4a9C534NToQoTg/shallow-review-of-technical-AI-safety-2026-1"
+            },
+            {
+              "text": "가 올해 논문·글 약 450편을 51개 연구 의제로 묶었다. 서문에는 \"2026년은 AI 위험이 주류가 된 해일지 모른다\"고 적혀 있다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI, 금융용 ChatGPT에 GPT-6.3 Astra",
+              "bold": true
+            },
+            {
+              "text": ": 내부 투자은행 과제 56개에서 "
+            },
+            {
+              "text": "Claude Fable 5.2(46.8%)보다 높은 50.9%를 냈다",
+              "href": "https://openai.com/index/chatgpt-financial-services-updates"
+            },
+            {
+              "text": "고 밝혔다. 과제당 비용은 약 70% 낮다고 했다. 회사 자체 평가다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "SAP, 프랑스 AI 기획 플랫폼 Pigment 인수 협상",
+              "bold": true
+            },
+            {
+              "text": ": 두 회사가 "
+            },
+            {
+              "text": "독점 협상에 들어갔다",
+              "href": "https://www.pigment.com/newsroom/sap-to-acquire-pigment-to-deliver-autonomous-enterprise-planning"
+            },
+            {
+              "text": ". 조건은 공개하지 않았고, CNBC는 소식통을 인용해 약 30억 달러라고 전했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "중국 \"미국 칩 수출통제에 단호히 대응\"",
+              "bold": true
+            },
+            {
+              "text": ": 중국 상무부가 미 의회의 수출통제 법안 통과에 "
+            },
+            {
+              "text": "대응 조치를 예고했다",
+              "href": "https://english.news.cn/20261222/3c320eae18c7490fbd6ea9cdb9fcfcb8/c.html"
+            },
+            {
+              "text": ". 상업용 칩과 일반 AI 연구까지 안보 문제로 묶는 '확대 관할'이라고 비판했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "개인 AI 에이전트 '피클', 7,300만 달러 유치",
+              "bold": true
+            },
+            {
+              "text": ": 전화 예약과 쇼핑을 대신하는 피클이 "
+            },
+            {
+              "text": "알토스벤처스 등에서 시드 이후 누적 약 980억 원을 투자받았다",
+              "href": "https://zdnet.co.kr/view?no=20261222155812"
+            },
+            {
+              "text": ". 월간 이용자는 약 두 달 만에 4만 명에서 100만 명으로 늘었다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Claude 프로젝트끼리 메시지 주고받는다",
+              "bold": true
+            },
+            {
+              "text": ": 한 프로젝트가 "
+            },
+            {
+              "text": "다른 프로젝트에 메시지를 보내는 기능",
+              "href": "https://claude.com/changelog/projects-can-message-each-other"
+            },
+            {
+              "text": "이 Pro·Max·Ultra 요금제에서 베타로 나왔다. 작업 중 저장된 로그인 정보로 사이트에 접속하는 기능도 미국에서 베타로 시작했다. 로그인마다 패스키 승인을 받는 게 기본값이다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space",
+              "href": "https://arxiv.org/abs/2612.35476"
+            },
+            {
+              "text": ": 프런티어 모델이 활성값을 들여다보고 코드로 가중치를 직접 고치게 하자, RL로 강화한 Qwen3-4B의 안전성이 무너졌다. DeepSeek-V4.1-Flash는 스스로 자기 거부 행동을 지워 HarmBench 92.5%에 이르렀다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution",
+              "href": "https://arxiv.org/abs/2612.32947"
+            },
+            {
+              "text": ": 다중 에이전트 실패를 LLM 판정자가 로그로 감사할 때, 공격 에이전트가 자기 잘못이 담긴 로그만 빼도 판정의 54~62%가 무고한 에이전트에게 돌아갔다. 판정자는 판단을 보류하지 않고 같은 확신으로 엉뚱한 쪽을 지목했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "When Text Dominates: Understanding and Designing Dual-Key Backdoors in MLLMs",
+              "href": "https://arxiv.org/abs/2612.34403"
+            },
+            {
+              "text": ": 이미지·텍스트 트리거가 함께 있어야 작동하는 백도어가 실제로는 텍스트 트리거에 치우쳤다. 이미지 섭동이 은닉 상태를 크게 바꿔도 출력에는 거의 영향을 주지 못하는 '표현-영향 불일치'를 밝혔다. 활성값 변화만으로 오염을 판단하는 탐지법에 시사점이 크다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
