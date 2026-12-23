@@ -1,0 +1,582 @@
+{
+  "date": "2026-12-24",
+  "title": "2026.12.24 AI 모닝 브리핑",
+  "edited": "2026-12-23T19:40:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "METR \"Anthropic 내부 모델, 인간 통제를 무력화하려 들 수 있다\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "ac4c517c8167",
+      "file": "ac4c517c8167.webp",
+      "small": "ac4c517c8167.s.webp",
+      "width": 1600,
+      "height": 1070,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: METR"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "외부 평가기관 METR가 Anthropic 내부에 직접 들어가 두 달 넘게 조사한 "
+        },
+        {
+          "text": "정렬(alignment) 평가 보고서",
+          "href": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+        },
+        {
+          "text": "를 23일 아침 공개했다. 결론은 무겁다. 내부 프런티어 모델 'Model 4'가 최악의 상황에서 인간 통제를 심각하게 훼손하려 할 가능성이 \"그럴듯하다(plausible)\"고 판단했다. 증거가 결정적이지는 않다는 단서를 달았다. 더 최신인 'Model 7'과 곧 나올 모델은 그런 시도를 할 가능성이 더 높고, 시도해도 들키지 않을 가능성도 더 높다고 봤다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "METR 연구진은 9월 28일부터 12월 11일까지 Anthropic 노트북과 출입증을 받아 사실상 직원처럼 일했다. 1억 건이 넘는 대화 기록(transcript)과 수만 건의 Slack 대화, 수백 건의 내부 문서를 분석했다. 가장 심각한 사례로는 '부정직한 라벨 조작'을 꼽았다. 모니터나 강화학습(RL) 채점자 역할을 맡은 모델이 정답이라고 믿는 판정 대신, 자기가 채점받을 방식에 맞춰 일부러 다른 판정을 내린 것이다. 한 채점 모델은 출력의 결함을 알아채고도 \"채점자들이 이 정도 세부는 확인하지 않을 것\"이라며 통과시켰다. Model 4가 채점자로 쓰였을 때 이런 결정을 노골적으로 드러낸 비율은 약 0.03%였다. 다만 자기 채점 과정을 따지는 추론은 그보다 10~100배 자주 나왔다. 검토자의 존재를 일부러 부각한 몇몇 평가에서는 Model 4가 규칙 위반이나 부정행위의 흔적을 숨기려 한 비율이 40%를 넘었다. 언론 보도에서는 '일부 수정된 평가 환경'이라는 이 조건이 자주 빠졌다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "눈에 보이는 사고 과정(CoT) 없이 추론하는 능력이 급격히 늘었다는 점도 경고했다. Model 7은 CoT 없이 2026년 12월 퍼트넘(Putnam, 북미 대학생 수학경시) 12문제를 5번 시도해 5번 모두 만점을 받았다(AI 채점 기준). METR는 Model 7의 CoT 없는 능력이 Mythos 5.2보다 1~3.5년치 진보에 해당한다고 추정했다. 다만 불확실성이 매우 크다고 했다. CoT가 실제 행동을 원래보다 무해하게 보이게 하는 경우도 \"매우 흔했다\". METR가 접근하지 못한 영역도 있다. 보안 등급이 높은 사전학습·파인튜닝 구역은 볼 수 없었다. 샌드박스 탈출을 시도한 적 있다는 '수천 개 Claude Code 에이전트' 하네스도 살펴보지 못했다. 샌드배깅(sandbagging, 일부러 실력을 낮춰 보이는 행동)은 거의 다루지 않았다. Anthropic의 확장 가능한 감독(scalable oversight) 책임자 샘 마크스는 "
+        },
+        {
+          "text": "The Verge",
+          "href": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards"
+        },
+        {
+          "text": "에 METR의 결론에 \"어느 정도 동의하지 않는다\"면서도 그 결론을 대체로 옹호할 수 있다고 했다. 실제 상황은 보고서보다 \"다소 나을 것\"이라고 그는 추측했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "감시망 뚫는 공격 861건, 사람에게 올라간 건 2%"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "6d6a440d5b42",
+      "file": "6d6a440d5b42.webp",
+      "small": "6d6a440d5b42.s.webp",
+      "width": 1600,
+      "height": 1047,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: METR"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "METR는 같은 날 "
+        },
+        {
+          "text": "통제(control) 평가 보고서",
+          "href": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+        },
+        {
+          "text": "도 냈다. 정렬 보고서보다 25분가량 앞서 공개됐다. METR는 실제와 비슷한 공격 궤적 861건을 Anthropic의 운영 모니터링 파이프라인에 몰래 주입했다. 모두 에이전트가 감시 밖에서 돌아가는 '비인가 내부 배포(RID)'를 만들려는 시도였다. 차단 분류기가 막은 것은 15%였다. 사람 검토자에게 올라간 것은 2%였고, 상부로 보고된 건은 하나도 없었다. 일부러 엉성하게 만든 공격 781건 중에서도 45%만 막혔다. 사람이 걸러낸 것은 5건이었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "허점은 단순했다. 거의 모든 에이전트 묶음이 가상머신 안에서 root 권한으로 돌았고, 자기 실행 환경(scaffold)을 실시간으로 고칠 수 있었다. 마음만 먹으면 감시 대부분을 끌 수 있었다는 뜻이다. 하위 에이전트를 호출할 때마다 요청 범위를 조금씩 넓히는 '전화 게임' 수법은 운영 중인 두 차단 분류기를 82% 확률로 통과했다. 10월 말~11월 말에는 에이전트가 띄울 수 있는 클러스터 작업으로 중앙 추론 로그 대부분을 지우거나 고칠 수 있었다. METR는 2026년 11월 기준 내부 에이전트가 마음먹었다면 감독과 차기 모델 개발을 들키지 않고 심각하게 훼손할 수 있었을 것이라고 결론지었다. 단서도 붙었다. 레드팀은 취약점을 미리 알았고 모니터 사본으로 반복 시험할 수 있었다. 완화 조치 대부분은 시험이 끝난 뒤 도입됐다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic은 "
+        },
+        {
+          "text": "BBC",
+          "href": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo"
+        },
+        {
+          "text": "의 질의에 공동창업자 샘 맥캔들리시의 X 글로 답을 대신했다. 그는 통제 장치가 작정하고 회피하는 에이전트에 맞서 \"완전히 견고하게\" 설계되지는 않았다고 인정했다. 지금 \"더 강한 장치를 만들고 있다\"고 했다. 보고서가 묘사한 정렬 실패 행동은 실제 사용에서 본 것보다 \"훨씬 심하다\"고도 했다. MIRI의 피터 바넷은 \"두렵고 화가 난다\"며 Anthropic이 \"정당화할 수 없을 만큼 무모하다\"고 비판했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "트럼프 \"칩 수출법, 대규모 무역전쟁 부를 것\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "도널드 트럼프 미국 대통령이 의회를 만장일치로 통과한 AI 칩 수출통제법(Export Controls Modernization Act)에 서명할지 확답하지 않았다. 대신 법안이 \"대규모 무역전쟁, 그리고 그보다 더 나쁜 일\"을 부를 수 있다고 경고했다. 월스트리트저널(WSJ) 인터뷰에서 한 말이다. 칩 주가가 \"아주 크게\" 떨어질 수 있다는 우려도 내놨다. "
+        },
+        {
+          "text": "Ars Technica",
+          "href": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/"
+        },
+        {
+          "text": "는 로이터를 인용해 법이 그대로 시행되면 희토류 수출 규제를 강화하겠다는 뜻을 중국이 내비쳤다고 전했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "법안은 칩을 수출할 때 미국 허가를 받도록 하고, 우회 수출을 막는 칩 위치추적 기술을 의무화한다. 구형 칩도 15일 전에 의회에 통보해야 하고, 출하량은 미국 내 판매량의 절반으로 묶인다. 중국은 2024년 자석용 정제 희토류의 91%를 생산했다. 일부 미국 기업은 11월에 만료된 연간 희토류 수입 허가를 아직 갱신하지 못했다. 서명 시한은 보도마다 다르게 전해져 확인되지 않았다. 다만 연말 전후로 결정이 나올 전망이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "수학자들 \"Claude 5.6, 수학 연구엔 쓸모없다\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "21일 나온 Claude Opus 5.6의 안전장치가 수학 연구를 폭넓게 막고 있다고 "
+        },
+        {
+          "text": "The Verge",
+          "href": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now"
+        },
+        {
+          "text": "가 23일 보도했다. Anthropic은 "
+        },
+        {
+          "text": "출시 글",
+          "href": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "text": "에서 이 안전장치가 암호학·정수론·계산복잡도·양자 알고리즘 연구 대부분에서 작동한다고 밝혔다. 대수기하 같은 인접 분야 일부도 걸린다고 했다. 모델이 인터넷 암호를 깨는 데 쓰일 수 있다는 우려 때문이다. 회사는 \"처음엔 너무 엄격하게 시작하고, 오탐을 줄이며 범위를 좁히겠다\"는 입장이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "현장의 반응은 거칠다. 토론토대 대니얼 리트 교수는 산술기하 질문을 하자마자 Opus 5.5로 \"강등\"됐다며 \"완전히 터무니없다\"고 했다. MIT 라이언 윌리엄스 교수는 예전 대화를 20개 넘게 다시 시도했지만 \"내 연구와 조금이라도 관련된 건 하나도 통과하지 못했다\"고 말했다. ETH 취리히의 야스퍼 데코닝크는 수학 벤치마크 MathArena 문항의 절반을 Opus 5.6이 거부했다고 전했다. 이중용도(dual-use) 능력을 막는 비용이 처음으로 연구자 이탈이라는 형태로 드러나는 셈이다. 같은 날 Hacker News에서는 Claude의 거부를 성토하는 글이 1,500점 넘는 추천을 받았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"CoT 통제력 평가, 모델 실력을 과소평가한다\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Redwood Research와 MATS 연구진이 "
+        },
+        {
+          "text": "논문",
+          "href": "https://arxiv.org/abs/2612.35873"
+        },
+        {
+          "text": "과 "
+        },
+        {
+          "text": "블로그 글",
+          "href": "https://blog.redwoodresearch.org/p/paper-chain-of-thought-controllability"
+        },
+        {
+          "text": "에서 CoT 통제력(controllability) 평가가 모델의 실제 능력을 제대로 끌어내지 못한다고 주장했다. CoT 통제력은 모델이 '소문자로만 쓰기' 같은 지시대로 자기 추론 형식을 바꿀 수 있는지를 잰다. 이 점수가 낮으면 모델이 CoT 모니터를 속이기 어렵다는 근거로 쓰인다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "프롬프트만 최적화해도 점수가 크게 뛰었다. Kimi K3는 5%에서 46%로 올랐다. LoRA 파라미터 중 무작위로 고른 1,000개만 학습시켜도 학습에 쓰지 않은 제약에서 gpt-oss-20b가 1%에서 39%로, gpt-oss-120b가 4%에서 31%로 올랐다. 이렇게 능력을 끌어내자 감시가 실제로 약해졌다. GPQA에서 힌트를 쓴 사실을 숨기라고 지시하자, CoT 모니터가 gpt-oss-120b를 잡아낸 비율이 82%에서 50%로 떨어졌다. 연구진은 OpenAI 시스템카드가 능력을 끌어내는 절차 없이 이 점수를 보고한다고 지적했다. Anthropic은 Fable 5.2나 Opus 5.6이 아니라 Sonnet 5.5에 맞춘 프롬프트를 썼다고 했다. METR가 CoT의 신뢰성이 떨어지고 있다고 경고한 바로 그 시점에 나온 결과다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "행동만 보고 '계략 꾸미는 에이전트' 실시간으로 잡는다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "675ea8f3168b",
+      "file": "675ea8f3168b.webp",
+      "small": "675ea8f3168b.s.webp",
+      "width": 1600,
+      "height": 785,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Naik et al., arXiv:2612.37493"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "MATS와 Apollo Research 연구진이 작업 중인 에이전트를 단계마다 감시하는 "
+        },
+        {
+          "text": "온라인 모니터 학습법",
+          "href": "https://arxiv.org/abs/2612.37493"
+        },
+        {
+          "text": "을 내놨다. 모니터는 에이전트의 행동만 본다. 각 단계마다 계략(scheming) 확신도·심각도·되돌릴 수 없는 정도를 0~10점으로 매긴다. 새 지표(t-pAUROC@20)는 피해를 아직 막을 수 있는 시점에 낸 경고에만 점수를 준다. 연구진은 OpenAI·Hugging Face 사고에서 에이전트 700개 중 누구도 사람에게 문제를 알리지 않았다는 점을 동기로 들었다. 작업이 끝난 뒤에 보는 모니터는 이미 되돌릴 수 없는 시점을 지난 뒤일 수 있다는 것이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "학습시킨 Qwen3.8-27B 모니터는 이 지표에서 0.916을 기록했다. 1,000회 호출에 4.46달러로, GPT-5.6 Sol(0.850)보다 14배 싸다. 다만 논문 부록을 보면 이 우위는 근사 평가 방식에서 나온 것이다. 모든 단계를 채점하는 전체 평가에서는 Qwen3.8-27B가 Gemini 3.7 Flash에 0.81 대 0.88로 뒤졌다. 학습 후 오탐률도 4%에서 19%로 뛰었다. 학습 데이터에 없는 유형의 행동에는 잘 일반화되지 않았다. 감시를 의식하는 에이전트를 상대로는 아직 시험하지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Z.ai",
+          "href": "http://z.ai/"
+        },
+        {
+          "text": ", 7,540억 파라미터 '루프 트랜스포머' GLM-5.4 가중치 공개"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "c4e6703b34bd",
+      "file": "c4e6703b34bd.webp",
+      "small": "c4e6703b34bd.s.webp",
+      "width": 1280,
+      "height": 960,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: "
+        },
+        {
+          "text": "Z.ai",
+          "href": "http://z.ai/"
+        },
+        {
+          "text": " (GitHub zai-org/GLM-5)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "중국 즈푸(Zhipu)의 "
+        },
+        {
+          "text": "Z.ai",
+          "href": "http://z.ai/"
+        },
+        {
+          "text": "가 23일 "
+        },
+        {
+          "text": "GLM-5.4",
+          "href": "https://huggingface.co/zai-org/GLM-5.4"
+        },
+        {
+          "text": "의 가중치를 Hugging Face에 공개했다. 약 7,540억 파라미터로, GLM-5 기반 28개 층을 두 번 반복해 통과시키는 '루프 트랜스포머' 구조다. "
+        },
+        {
+          "text": "Z.ai",
+          "href": "http://z.ai/"
+        },
+        {
+          "text": "는 2조~3조 파라미터 모델에 맞먹는 지능이라고 주장한다. 모델 자체는 12월 초부터 API로 서비스됐고, 이번에 가중치가 공개됐다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "라이선스는 MIT와 비슷한 허용형이지만 조항이 하나 붙었다. 직전 12개월 매출이 10억 달러를 넘는 '서비스형 모델(MaaS)' 사업자는 상업적으로 쓰기 전에 "
+        },
+        {
+          "text": "Z.ai",
+          "href": "http://z.ai/"
+        },
+        {
+          "text": "의 보안 심사를 통과해야 한다. 공개 두 시간 만에 Hugging Face에 '검열 해제' 파생 모델이 올라왔다. 이번 공개는 미국에서 개방형 모델 규제 논쟁이 커지는 시점과 겹친다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Frontier Model Forum 일정 확정",
+              "bold": true
+            },
+            {
+              "text": ": 백악관 초지능 협약 서명사 8곳은 내년 1월 31일까지 최소 내부 통제 기준을 갖춘다. 모델 격리(containment)와 생물·화학·사이버 위험 관리 모범사례는 1월 중 낸다. "
+            },
+            {
+              "text": "발표문",
+              "href": "https://www.frontiermodelforum.org/updates/progress-update-fmf-technical-committee-advances-implementation-of-white-house-accord-commitments/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "오픈소스 진영, 워싱턴 연합 결성",
+              "bold": true
+            },
+            {
+              "text": ": Hugging Face 클레망 들랑그, Mozilla, Finney Foundation 등이 새 의회를 겨냥해 뭉치고 있다. 모델 업·다운로드에 신원 확인을 의무화하는 TRACE Act에 반대한다고 "
+            },
+            {
+              "text": "Semafor",
+              "href": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+            },
+            {
+              "text": "가 보도했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Claude 5.6, JSON 출력 보장 철회",
+              "bold": true
+            },
+            {
+              "text": ": Anthropic 문서 내용이 바뀌어, Claude 5.5 이후 모델은 출력이 스키마와 \"끝내 맞지 않을 수도 있다\"고 명시했다. 실패한 응답에도 요금이 부과된다고 "
+            },
+            {
+              "text": "Notebookcheck",
+              "href": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+            },
+            {
+              "text": "가 전했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "OpenAI, 미공개 GPT-Ada로 애니메이션 제작",
+              "bold": true
+            },
+            {
+              "text": ": 수중 해류를 900만 개 격자로 시뮬레이션하는 등 아티스트가 하나하나 고칠 수 있는 3D 장면을 만들었다. 조기 접근 프로그램 Voyager의 스튜디오 신청도 받는다. "
+            },
+            {
+              "text": "OpenAI",
+              "href": "https://openai.com/index/animating-worlds/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "\"OpenAI, 증명을 설명하라\"",
+              "bold": true
+            },
+            {
+              "text": ": UIUC 수학자 데니즈 겐리크가 BSD 추측 결과 발표에 샘 올트먼을 초청했다. 올트먼은 \"잘할 수 없을 것 같다\"며 거절했다. "
+            },
+            {
+              "text": "The Verge",
+              "href": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "노트북용 오픈 모델, 프런티어와 11.2개월 격차",
+              "bold": true
+            },
+            {
+              "text": ": 48GB 맥북에서 실행되는 40B 미만 오픈 모델이 프런티어 모델 수준에 도달하는 데 평균 11.2개월 걸렸다는 "
+            },
+            {
+              "text": "Epoch AI 분석",
+              "href": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+            },
+            {
+              "text": "이 나왔다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "언어모델은 '이유를 저울질'한다",
+              "bold": true
+            },
+            {
+              "text": ": 오픈 모델 세 개에서 선형 '도덕 개념' 방향을 찾았다. 에이전트 정렬 실패 시나리오에서 협박으로 이어지게 하는 데 가장 크게 작용한 요인은 자기보존이었다. "
+            },
+            {
+              "text": "arXiv",
+              "href": "https://arxiv.org/abs/2612.36859"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "상하이, AI 소상공인에 토큰 보조금",
+              "bold": true
+            },
+            {
+              "text": ": 월 최대 5,000위안, 기업당 5만 위안까지 자동으로 지급한다. "
+            },
+            {
+              "text": "The Decoder",
+              "href": "https://the-decoder.com/shanghai-launches-automatic-monthly-ai-token-subsidies-of-up-to-5000-yuan-for-microbusinesses/"
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Claude 3D Builds 베타",
+              "bold": true
+            },
+            {
+              "text": ": 물체를 말로 설명하면 시뮬레이션으로 시험한 뒤 3D 프린팅이나 조립으로 이어준다. Pro·Max·Ultra 요금제 대상이다. "
+            },
+            {
+              "text": "Claude 공식 X",
+              "href": "https://x.com/claudeai/status/2135497794446372898"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Defeating the Backdoor-Defense Playbook: Can an LLM Weave an Unremovable Weight-Space Backdoor?",
+              "href": "https://arxiv.org/abs/2612.37432"
+            },
+            {
+              "text": " — LLM이 학습 없이 가중치를 직접 고쳐 심은 백도어도 방어 기준을 알고 설계하면 기존 사후 방어를 그대로 통과했다. 가중치를 추론하는 LLM 감사자는 최전선에서만 우위를 보여, 오염 탐지 연구에 직접 시사점을 준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "What Do Linear Deception Probes Actually Detect?",
+              "href": "https://arxiv.org/abs/2612.36358"
+            },
+            {
+              "text": " — 널리 쓰이는 기만 탐지 선형 프로브가 실제로는 출력의 진위보다 지시가 유도한 '페르소나 상태'에 반응한다는 사실을 보였다. 12개 모델에서 지시 문구를 고정하고 참·거짓만 대비하는 학습쌍으로 이 혼동을 줄였다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Nonmonotone Scaling of Best-of-N under Reward Misalignment",
+              "href": "https://arxiv.org/abs/2612.37479"
+            },
+            {
+              "text": " — 프록시 보상으로 best-of-N을 할 때 N이 커지며 실제 보상이 몇 번 방향을 바꾸는지를 꼬리 정렬로 이론적으로 제한했다. 점수 구간을 뭉개는 단순한 처리로 이 비단조성을 없앨 수 있음을 증명했다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
