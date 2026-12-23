@@ -1,7 +1,7 @@
 {
   "date": "2026-12-23",
   "title": "2026.12.23 AI 모닝 브리핑",
-  "edited": "2026-12-22T19:37:00.000Z",
+  "edited": "2026-12-23T02:02:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -554,6 +554,124 @@
             }
           ],
           "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "HF Daily Papers: Daily papers of 22 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Self-Managing Agent Teams Achieve Collective Intelligence",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.34628"
+            },
+            {
+              "text": " (180 ▲): 스스로 관리하는 멀티 에이전트 팀이 집단 지성을 달성하는 주제의 논문으로 오늘 최다 추천을 받았어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.18102"
+            },
+            {
+              "text": " (166 ▲): 리포지토리 단위의 에이전트 기반 취약점 탐지 성능을 평가하는 통제 가능한 벤치마크."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.33656"
+            },
+            {
+              "text": " (76 ▲): 코드 검색 벤치마크가 '숨겨진 정답(Hidden Positives)' 때문에 모델 품질을 실제보다 낮게 평가하는 이유를 다룬 논문."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Ichnia: From General to Medical Deep Research",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.34550"
+            },
+            {
+              "text": " (45 ▲) · "
+            },
+            {
+              "text": "Intellect-4",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.35428"
+            },
+            {
+              "text": " (29 ▲): 범용 딥 리서치를 의료 분야로 확장한 Ichnia와 Intellect-4 논문도 오늘 목록에 올라왔어."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안/해석가능성",
+          "bold": true
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "CyberPlayground",
+          "href": "https://huggingface.co/papers/2612.18102"
+        },
+        {
+          "text": "가 리포지토리 수준의 에이전트 취약점 자동 탐지를 다루는 벤치마크로 166표를 받아 보안 쪽에서 눈에 띄어."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "원문 목록: "
+        },
+        {
+          "text": "Hugging Face Daily Papers",
+          "href": "https://huggingface.co/papers"
+        },
+        {
+          "text": " (전체 55편)"
         }
       ]
     }

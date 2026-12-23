@@ -440,6 +440,98 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "31c2cf8c47d3b53a",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletter"
+          }
+        ],
+        [
+          {
+            "text": "HF Daily Papers: Daily papers of 22 Dec 2026"
+          }
+        ],
+        [
+          {
+            "text": "Self-Managing Agent Teams Achieve Collective Intelligence",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.34628"
+          },
+          {
+            "text": " (180 ▲): A paper on self-managing multi-agent teams achieving collective intelligence, and the most upvoted of the day."
+          }
+        ],
+        [
+          {
+            "text": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.18102"
+          },
+          {
+            "text": " (166 ▲): A controllable benchmark that evaluates agent-based vulnerability discovery at the repository level."
+          }
+        ],
+        [
+          {
+            "text": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.33656"
+          },
+          {
+            "text": " (76 ▲): A paper on why code retrieval benchmarks rate model quality lower than it really is because of 'hidden positives'."
+          }
+        ],
+        [
+          {
+            "text": "Ichnia: From General to Medical Deep Research",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.34550"
+          },
+          {
+            "text": " (45 ▲) · "
+          },
+          {
+            "text": "Intellect-4",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.35428"
+          },
+          {
+            "text": " (29 ▲): Ichnia, which extends general-purpose deep research to the medical domain, and the Intellect-4 paper also made today's list."
+          }
+        ],
+        [
+          {
+            "text": "Security/interpretability",
+            "bold": true
+          },
+          {
+            "text": ": "
+          },
+          {
+            "text": "CyberPlayground",
+            "href": "https://huggingface.co/papers/2612.18102"
+          },
+          {
+            "text": ", a benchmark covering automated agentic vulnerability discovery at the repository level, received 166 votes and stands out on the security side."
+          }
+        ],
+        [
+          {
+            "text": "Original list: "
+          },
+          {
+            "text": "Hugging Face Daily Papers",
+            "href": "https://huggingface.co/papers"
+          },
+          {
+            "text": " (55 papers in total)"
+          }
+        ]
+      ]
     }
   ]
 }
