@@ -1,9 +1,12 @@
 ---
 import "@fontsource-variable/sofia-sans";
 import "@fontsource-variable/sofia-sans-extra-condensed";
+import "../styles/hangul.css";
 import "../styles/global.css";
 import ContactSheet from "../components/ContactSheet.astro";
 import Lightbox from "../components/Lightbox.astro";
+import hangulBold from "../assets/fonts/kakao-big-sans/kakao-big-sans-700.woff2?url";
+import hangulRegular from "../assets/fonts/kakao-big-sans/kakao-big-sans-400.woff2?url";
 import { site } from "../data/site";
 
 interface Props {
@@ -14,9 +17,11 @@ interface Props {
   /** The id of an element the page is not shown without: its first frame waits until that much has come in.
       Every page waits for its name (DottedName). */
   awaits?: string;
+  /** The page opens on Korean text, so the Korean type is asked for ahead of it. */
+  korean?: boolean;
 }
 
-const { title = site.brand, description = site.bio, contact = true, awaits = "named" } = Astro.props;
+const { title = site.brand, description = site.bio, contact = true, awaits = "named", korean = false } = Astro.props;
 
 const nav = [
   { href: "/about/", label: "About" },
@@ -149,6 +154,21 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
         if (viewTransition && next && section(next) !== section(location.href)) document.documentElement.classList.add("is-left");
       });
     </script>
+    {
+      korean && (
+        <script is:inline define:vars={{ type: [hangulRegular, hangulBold] }}>
+          // Ask for the Korean type now and not when the text is laid out: the first
+          // frame then has it. A visitor who reads in English does without it.
+          if (document.documentElement.dataset.dailyLang !== "en") {
+            for (const href of type) {
+              document.head.append(
+                Object.assign(document.createElement("link"), { rel: "preload", as: "font", type: "font/woff2", crossOrigin: "", href }),
+              );
+            }
+          }
+        </script>
+      )
+    }
   </head>
   <body>
     <header class="topbar">

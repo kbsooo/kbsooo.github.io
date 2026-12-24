@@ -26,8 +26,8 @@
   --columns: minmax(0, 2.5fr) minmax(0, 1fr);
 
   /* Sofia Sans for reading; its extra condensed cut for the very large lines
-     and the figures. */
-  --font: "Sofia Sans Variable", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+     and the figures. Korean is set in Kakao Big Sans (see hangul.css). */
+  --font: "Sofia Sans Variable", "Kakao Big Sans", "Kakao Big Sans Rest", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-narrow: "Sofia Sans Extra Condensed Variable", var(--font);
 
   color-scheme: light;
