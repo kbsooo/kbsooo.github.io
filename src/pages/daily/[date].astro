@@ -15,6 +15,6 @@ interface Props {
 const { day } = Astro.props;
 ---
 
-<BaseLayout title={`Daily ${shortDate(day.date)} | ${site.brand}`} description={leadOf(day)} contact={false}>
+<BaseLayout title={`Daily ${shortDate(day.date)} | ${site.brand}`} description={leadOf(day)} contact={false} awaits="day">
   <DailyView day={day} />
 </BaseLayout>

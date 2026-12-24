@@ -1,0 +1,197 @@
+---
+// Every day there is, a month at a time: the calendar of the month the open day
+// is in, and beside it the months as figures, a year to a line. A month that is
+// pressed changes the calendar where it hangs.
+//
+// A page carries only its own month. The calendar of another one is on the page
+// of its last briefing: its figure is a link to that page, and the script takes
+// the calendar from there.
+import DailyWeek from "./DailyWeek.astro";
+import { monthOf, years } from "../lib/daily";
+
+interface Props {
+  /** The day the page shows. */
+  date: string;
+}
+
+const { date } = Astro.props;
+const index = years();
+const shown = index.flatMap(({ months }) => months).find(({ key }) => date.startsWith(key))!;
+---
+
+<section class="sheet" data-sheet data-tone="wall" aria-label="Every day">
+  <div class="month">
+    <div class="month__index">
+      {
+        index.map(({ year, months }) => (
+          <span>{year}</span>
+          <nav aria-label={`Months of ${year}`} data-months>
+            {months.map(({ key, figure, name, href }) => (
+              <a href={href} aria-label={`${figure}, ${name}`} aria-current={key === shown.key ? "true" : undefined}>
+                {figure}
+              </a>
+            ))}
+          </nav>
+        ))
+      }
+      <p aria-live="polite" data-month-told>
+        <span class="visually-hidden">{shown.name}: </span>{shown.count} {shown.count === 1 ? "day" : "days"}
+      </p>
+    </div>
+    <div class="month__days" data-month-days><DailyWeek dates={monthOf(date)} open={date} size="month" /></div>
+  </div>
+</section>
+
+<style>
+  .month {
+    display: grid;
+    grid-template-columns: var(--columns);
+    align-items: start;
+    gap: 1rem var(--gutter);
+  }
+
+  .month__index {
+    display: grid;
+    grid-row: 1;
+    grid-column: 2;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+  }
+
+  .month__days {
+    grid-column: 1;
+  }
+
+  p {
+    grid-column: 1 / -1;
+  }
+
+  /* The figures stand in even places, so none of them moves when one turns
+     heavy. Each is a larger target than it looks. */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  a {
+    width: 1.05em;
+    padding-block: 0.12em;
+    font-family: var(--font-narrow);
+    font-size: clamp(1.625rem, 3vw, 2.875rem);
+    font-weight: 200;
+    line-height: 1;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* As with the days: heavy under the pointer, and for the month that is shown.
+     To a finger that is the answer, and the browser lays no field over it. */
+  a:hover,
+  a:active,
+  a:focus-visible,
+  a[aria-current] {
+    font-weight: 900;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a {
+      transition: font-weight 0.25s ease;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .month {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .month__index,
+    .month__days {
+      grid-row: auto;
+      grid-column: 1;
+    }
+
+    a {
+      width: 1.4em;
+      padding-block: 0.3em;
+    }
+  }
+</style>
+
+<script>
+  import { say } from "../lib/said";
+
+  const days = document.querySelector<HTMLElement>("[data-month-days]");
+  const told = document.querySelector<HTMLElement>("[data-month-told]");
+  const figures = [...document.querySelectorAll<HTMLAnchorElement>("[data-months] a")];
+
+  if (days && told) {
+    interface Calendar {
+      days: Node[];
+      told: Node[];
+    }
+    const contents = (from: Element, words: Element): Calendar => ({ days: [...from.childNodes], told: [...words.childNodes] });
+
+    // The calendars that have been asked for, by the page they are on. The one
+    // of this page is here from the first.
+    const calendars = new Map<string, Promise<Calendar>>();
+    const own = figures.find((figure) => figure.hasAttribute("aria-current"));
+    if (own) calendars.set(own.href, Promise.resolve(contents(days, told)));
+
+    const ask = ({ href }: HTMLAnchorElement) => {
+      const known = calendars.get(href);
+      if (known) return known;
+      const calendar = (async () => {
+        const answer = await fetch(href);
+        const page = new DOMParser().parseFromString(await answer.text(), "text/html");
+        const from = page.querySelector("[data-month-days]");
+        const words = page.querySelector("[data-month-told]");
+        if (!answer.ok || !from || !words) throw new Error("no calendar");
+        // The day that is open there is not open here.
+        for (const cell of from.querySelectorAll(".is-marked")) cell.classList.remove("is-open", "is-marked");
+        for (const link of from.querySelectorAll("[aria-current]")) link.removeAttribute("aria-current");
+        return contents(from, words);
+      })();
+      calendars.set(href, calendar);
+      calendar.catch(() => calendars.delete(href));
+      return calendar;
+    };
+
+    let last = own;
+    const show = async (figure: HTMLAnchorElement) => {
+      last = figure;
+      let calendar: Calendar;
+      try {
+        calendar = await ask(figure);
+      } catch {
+        // Without the calendar the page it is on is opened.
+        window.location.href = figure.href;
+        return;
+      }
+      if (last !== figure) return;
+      const change = () => {
+        // A month may be a week shorter than the one before: the page is not
+        // drawn up by it under the visitor's hand.
+        days.style.minHeight = `${days.getBoundingClientRect().height}px`;
+        days.replaceChildren(...calendar.days);
+        told.replaceChildren(...calendar.told);
+        say(days);
+        for (const other of figures) other.toggleAttribute("aria-current", false);
+        figure.setAttribute("aria-current", "true");
+      };
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if ("startViewTransition" in document && !still) document.startViewTransition(change);
+      else change();
+    };
+
+    for (const figure of figures) {
+      // It is asked for as the pointer comes near, to be there when it is pressed.
+      for (const near of ["pointerenter", "focus"]) figure.addEventListener(near, () => void ask(figure).catch(() => {}));
+      figure.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (last !== figure) void show(figure);
+      });
+    }
+  }
+</script>

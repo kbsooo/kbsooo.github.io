@@ -11,9 +11,12 @@ interface Props {
   description?: string;
   /** Close the page with the red sheet of contact links. */
   contact?: boolean;
+  /** The id of an element the page is not shown without: its first frame waits until that much has come in.
+      Every page waits for its name (DottedName). */
+  awaits?: string;
 }
 
-const { title = site.brand, description = site.bio, contact = true } = Astro.props;
+const { title = site.brand, description = site.bio, contact = true, awaits = "named" } = Astro.props;
 
 const nav = [
   { href: "/about/", label: "About" },
@@ -39,6 +42,16 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
     <meta property="og:description" content={description} />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <title>{title}</title>
+    <style is:inline>
+      /* Moving between pages: the bar holds still and the page below it
+         changes (see the script below). The browser has to know of it before
+         the first frame, and a stylesheet can come too late for that, so it
+         stands in the page. */
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <link rel="expect" href={`#${awaits}`} blocking="render" />
     <script is:inline>
       // Set the theme before the first paint: the visitor's saved choice, or the system's.
       (() => {
@@ -53,6 +66,88 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
       try {
         if (localStorage.getItem("daily-lang") === "en") document.documentElement.dataset.dailyLang = "en";
       } catch {}
+      // How a page is opened. By itself it fades in over the last one. It can
+      // also open out of a part of the window: it is then laid over the last
+      // page, cut to that part, and the cut grows until it is all there is (see
+      // global.css). And it can stand where the last page stood. All of this has
+      // to be settled before the page is first shown, so the script stands here.
+
+      /**
+       * Open the page out of a part of the window, given by its four sides. What
+       * lies above "end" is left as it was. "words" is how far down the words
+       * beside the last page's name begin, if they go out by themselves: the cut
+       * goes through them too.
+       */
+      function openFrom(film, [top, right, bottom, left], end = 0, words = 0) {
+        const root = document.documentElement;
+        const cut = (above) => {
+          const from = `${top + above}px calc(100% - ${right}px) calc(100% - ${bottom + above}px) ${left}px`;
+          root.style.setProperty("--opening-from", from);
+          root.style.setProperty("--opening-to", `${end > 0 ? end + above : 0}px 0px 0px`);
+        };
+        root.classList.add("is-opening");
+        cut(0);
+        root.style.setProperty("--words-from", `${bottom - words}px`);
+        root.style.setProperty("--words-to", `${innerHeight - words}px`);
+        // On a phone the pictures of the two pages reach up behind the browser's
+        // own bar. How far is told by where the bar of the site lies in them.
+        film.ready
+          .then(() => {
+            const { transform } = getComputedStyle(root, "::view-transition-group(topbar)");
+            if (!transform.startsWith("matrix")) return;
+            const above = new DOMMatrixReadOnly(transform).f - document.querySelector(".topbar").getBoundingClientRect().top;
+            if (above > 0.5) cut(above);
+          })
+          .catch(() => {});
+        film.finished.finally(() => {
+          root.classList.remove("is-opening", "is-elsewhere");
+          for (const name of ["--opening-from", "--opening-to", "--words-from", "--words-to"]) root.style.removeProperty(name);
+        });
+      }
+
+      /** Show the page where the last one stood. */
+      function standAt(place) {
+        const root = document.documentElement;
+        // While the rest of the page and its type come in, it is kept long
+        // enough for that place and is not moved.
+        const loading = document.readyState === "loading";
+        const settle = () =>
+          document.fonts.ready.then(() => {
+            root.style.removeProperty("min-height");
+            root.style.removeProperty("overflow-anchor");
+          });
+        if (loading) root.style.minHeight = `${Math.ceil(place + innerHeight)}px`;
+        root.style.setProperty("overflow-anchor", "none");
+        scrollTo({ top: place, behavior: "instant" });
+        if (loading) addEventListener("DOMContentLoaded", settle);
+        else settle();
+      }
+
+      // A page opened by pressing a day (DailyWeek) opens out of the small sheet
+      // that was pressed.
+      addEventListener("pagereveal", ({ viewTransition }) => {
+        document.documentElement.classList.remove("is-left");
+        let opening = null;
+        try {
+          opening = JSON.parse(sessionStorage.getItem("day-opening"));
+          sessionStorage.removeItem("day-opening");
+        } catch {}
+        if (opening?.href !== location.href) return;
+        const { place, cell } = opening;
+        if (place > 0) standAt(place);
+        if (!viewTransition) return;
+        document.documentElement.classList.toggle("is-elsewhere", place === null);
+        // What stands above the week is the same on both pages, and is left alone.
+        openFrom(viewTransition, cell, place === null ? 0 : cell[0]);
+      });
+
+      // What a page says beside its name goes out by itself when its section is
+      // left: the pages of the days all say the same.
+      addEventListener("pageswap", ({ viewTransition, activation }) => {
+        const section = (address) => new URL(address).pathname.split("/")[1];
+        const next = activation?.entry?.url;
+        if (viewTransition && next && section(next) !== section(location.href)) document.documentElement.classList.add("is-left");
+      });
     </script>
   </head>
   <body>
@@ -95,14 +190,109 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
     <Lightbox />
     <script>
       const root = document.documentElement;
-      document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
-        const next = root.dataset.theme === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
+      const stillness = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const toggle = document.querySelector<HTMLElement>("[data-theme-toggle]");
+
+      const setTheme = (theme: string) => {
+        root.dataset.theme = theme;
         try {
-          localStorage.setItem("theme", next);
+          localStorage.setItem("theme", theme);
         } catch {
           // Private windows may refuse storage; the choice then lasts for this page only.
         }
+      };
+
+      // The dot is a drop of ink. Pressed, it runs out over the wall until the
+      // wall is black; pressed again, the black runs back into it: the same
+      // film, played backwards. The sheets lie on the wall and stay as they
+      // are. The film is of two pictures of the page, one in each theme: the
+      // dark one lies on top and is cut to a circle around the dot (see
+      // global.css).
+      let film: ViewTransition | undefined;
+      let ink: Animation[] = [];
+      let turned = false;
+
+      const spill = async (before: string, after: string) => {
+        turned = false;
+        root.classList.add("is-inking");
+        const own = document.startViewTransition(() => setTheme(after));
+        film = own;
+        try {
+          await own.ready;
+          // Where the dot lies in the pictures: on a phone they are larger than
+          // the window, and reach under the browser's own bars.
+          const whole = getComputedStyle(root, "::view-transition");
+          const dot = getComputedStyle(root, "::view-transition-group(ink)");
+          const place = new DOMMatrixReadOnly(dot.transform);
+          const drop = parseFloat(dot.width) / 2;
+          const [x, y] = [place.e + drop, place.f + drop];
+          const flood = Math.hypot(Math.max(x, parseFloat(whole.width) - x), Math.max(y, parseFloat(whole.height) - y));
+          // Where the browser does not tell, the theme changes at once.
+          if (!(flood > 0) || turned) return;
+
+          const side = after === "dark" ? "new" : "old";
+          const timing: KeyframeAnimationOptions = {
+            duration: 680,
+            direction: after === "dark" ? "normal" : "reverse",
+            fill: "both",
+          };
+          ink = [
+            root.animate(
+              { clipPath: [drop, flood].map((radius) => `circle(${radius}px at ${x}px ${y}px)`) },
+              { ...timing, easing: "cubic-bezier(0.5, 0, 0.7, 0.7)", pseudoElement: `::view-transition-${side}(root)` },
+            ),
+            // The white dot opens in the black once the ink has left its place.
+            root.animate(
+              [
+                { transform: "scale(0)" },
+                { transform: "scale(0)", offset: 0.25, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
+                { transform: "scale(1)", offset: 0.7 },
+                { transform: "scale(1)" },
+              ],
+              { ...timing, pseudoElement: `::view-transition-${side}(ink)` },
+            ),
+          ];
+          await Promise.race([own.finished, Promise.all(ink.map(({ finished }) => finished))]);
+        } catch {
+          // The film was cut short as it began, by leaving the page: the theme has changed all the same.
+        } finally {
+          // Turned round on its way, the ink is back where it was, and so is the theme.
+          if (turned) setTheme(before);
+          own.skipTransition();
+          for (const animation of ink) animation.cancel();
+          ink = [];
+          film = undefined;
+          root.classList.remove("is-inking");
+        }
+      };
+
+      toggle?.addEventListener("click", () => {
+        const [before, after] = root.dataset.theme === "dark" ? ["dark", "light"] : ["light", "dark"];
+        // Pressed while the ink is on its way, the ink turns round.
+        if (film) {
+          turned = !turned;
+          for (const animation of ink) animation.reverse();
+        } else if ("startViewTransition" in document && !stillness.matches) void spill(before, after);
+        else setTheme(after);
+      });
+
+      // A page takes no presses while it is filmed, here or as it is opened:
+      // they all fall on the root. One on the dot is passed to the dot; any
+      // other ends the film, and is passed to what it was meant for.
+      root.addEventListener("click", ({ target, clientX: x, clientY: y }) => {
+        // Not every browser tells of the film that is running; there the press is lost, as it always was.
+        const running = film ?? (document as { activeViewTransition?: ViewTransition | null }).activeViewTransition;
+        if (!running || target !== root) return;
+        const dot = toggle?.getBoundingClientRect();
+        if (film && dot && x >= dot.left && x <= dot.right && y >= dot.top && y <= dot.bottom) {
+          toggle?.click();
+          return;
+        }
+        running.skipTransition();
+        requestAnimationFrame(() => {
+          const meant = document.elementFromPoint(x, y);
+          if (meant instanceof HTMLElement) meant.click();
+        });
       });
 
       // On a phone the pages in the bar are folded to their first letters. A
@@ -112,7 +302,6 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
       const pages = document.querySelector<HTMLElement>(".topbar__nav");
       if (pages) {
         const folded = window.matchMedia("(max-width: 29.99rem)");
-        const still = window.matchMedia("(prefers-reduced-motion: reduce)");
         const names = [...pages.querySelectorAll<HTMLAnchorElement>("a")];
 
         // How wide the rest of each word is, so that it unfolds to exactly
@@ -156,7 +345,7 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
             () => {
               window.location.href = name.href;
             },
-            still.matches ? 200 : 380,
+            stillness.matches ? 200 : 380,
           );
         });
       }
@@ -170,7 +359,7 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
       // window does not hold at all: its last rows would be covered as soon as
       // they came into view.
       const sheets = [...document.querySelectorAll<HTMLElement>(".sheet")];
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!stillness.matches) {
         const pin = () => {
           const last = sheets.at(-1);
           const height = window.innerHeight;

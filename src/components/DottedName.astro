@@ -4,6 +4,11 @@
 // keeps its text and its type: a canvas is laid over it, and each dot is as
 // large as the letters cover its place. Until the dots are drawn, and if they
 // cannot be drawn, the heading stands in type.
+//
+// The headings of all the pages lie in one place and in one size, so they share
+// one field of dots. A page that is opened from the head of another one begins
+// with the dots that stood there, and they swell or shrink where they are until
+// they print its own heading. Meanwhile its sheets come down from under it.
 interface Props {
   text: string;
 }
@@ -43,40 +48,84 @@ const { text } = Astro.props;
     }
   }
 
-  /* The letters give way to the dots, once. The ink of the canvas itself must
+  /* The letters give way to the dots, once; not at all where the dots of the
+     last page stood there from the first. The ink of the canvas itself must
      change at once with the theme: the dots are drawn in it as it is read. */
   @media (prefers-reduced-motion: no-preference) {
-    .dotted {
+    .dotted:not(.is-kept) {
       transition: color 0.25s ease;
     }
 
-    .dotted :global(canvas) {
+    .dotted:not(.is-kept) :global(canvas) {
       transition: opacity 0.25s ease;
     }
+
   }
 </style>
 
-<script>
-  const heading = document.querySelector<HTMLElement>("[data-dotted]");
-
-  if (heading) {
+<script is:inline id="named">
+  // This stands in the page itself, right behind the heading: the dots the last
+  // page left have to be there when this one is first shown (see BaseLayout).
+  (() => {
+    const heading = document.currentScript.previousElementSibling;
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
     const samples = document.createElement("canvas");
 
-    /** The distance between two dots: a thirty-first of the type's size, but never so small that a dot stops being one, nor so large that the letters fall apart. */
-    const pitchFor = (fontSize: number) => Math.min(6.2, Math.max(2.4, fontSize / 31));
-    /** The largest dot, as a share of the distance between two dots. */
+    // The distance between two dots: a thirty-first of the type's size, but never
+    // so small that a dot stops being one, nor so large that the letters fall apart.
+    const pitchFor = (type) => Math.min(6.2, Math.max(2.4, type / 31));
+    // The largest dot, as a share of the distance between two dots.
     const largest = 0.96;
-    /** A place the letters cover less than this stays empty. */
+    // A place the letters cover less than this stays empty.
     const least = 0.06;
-    /** Samples along each side of a dot's place. */
+    // Samples along each side of a dot's place.
     const fine = 4;
 
-    const draw = async () => {
-      const text = heading.textContent ?? "";
+    // What the canvas shows: where the field of dots lies from the heading's
+    // corner, how many places it has, and how wide the dot of each place is.
+    let shown = null;
+
+    const paint = (field) => {
+      const { left, top, pitch, columns, rows, sizes } = field;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("no canvas");
+      const scale = Math.min(3, window.devicePixelRatio || 1);
+      const width = Math.ceil(columns * pitch * scale);
+      const height = Math.ceil(rows * pitch * scale);
+      if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
+      // It is shown exactly as large as it is drawn: a dot must not shift when
+      // the field gets more places.
+      Object.assign(canvas.style, {
+        left: `${left}px`,
+        top: `${top}px`,
+        width: `${width / scale}px`,
+        height: `${height / scale}px`,
+      });
+      if (!canvas.isConnected) heading.append(canvas);
+
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      context.clearRect(0, 0, columns * pitch, rows * pitch);
+      context.fillStyle = getComputedStyle(canvas).color;
+      context.beginPath();
+      for (let place = 0; place < sizes.length; place++) {
+        const radius = 0.5 * pitch * sizes[place];
+        if (radius < 0.05) continue;
+        const x = ((place % columns) + 0.5) * pitch;
+        const y = (Math.floor(place / columns) + 0.5) * pitch;
+        context.moveTo(x + radius, y);
+        context.arc(x, y, radius, 0, Math.PI * 2);
+      }
+      context.fill();
+      heading.classList.add("is-dotted");
+      shown = field;
+    };
+
+    // The field of dots that prints the heading as the page has laid it out.
+    const measure = async () => {
+      const text = heading.textContent;
       const style = getComputedStyle(heading);
-      const fontSize = parseFloat(style.fontSize);
+      const type = parseFloat(style.fontSize);
       const font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
 
       // The canvas must draw with the very face the page has laid out, or the
@@ -86,9 +135,9 @@ const { text } = Astro.props;
       // Where the page put each letter, measured from the heading's corner.
       const origin = heading.getBoundingClientRect();
       const range = document.createRange();
-      const letters: { letter: string; x: number; y: number; width: number; height: number }[] = [];
+      const letters = [];
       for (const node of heading.childNodes) {
-        if (!(node instanceof Text)) continue;
+        if (node.nodeType !== Node.TEXT_NODE) continue;
         for (let index = 0; index < node.length; index++) {
           const letter = node.data[index];
           if (!letter.trim()) continue;
@@ -98,7 +147,7 @@ const { text } = Astro.props;
           letters.push({ letter, x: box.left - origin.left, y: box.top - origin.top, width: box.width, height: box.height });
         }
       }
-      if (letters.length === 0 || !(fontSize > 0)) throw new Error("nothing to draw");
+      if (letters.length === 0 || !(type > 0)) throw new Error("nothing to draw");
 
       // The letters reach above and below the heading's own box, so the field
       // of dots is measured from the letters.
@@ -106,7 +155,7 @@ const { text } = Astro.props;
       const right = Math.max(...letters.map(({ x, width }) => x + width));
       const top = Math.min(...letters.map(({ y }) => y));
       const bottom = Math.max(...letters.map(({ y, height }) => y + height));
-      const pitch = pitchFor(fontSize);
+      const pitch = pitchFor(type);
       const columns = Math.ceil((right - left) / pitch);
       const rows = Math.ceil((bottom - top) / pitch);
 
@@ -115,10 +164,8 @@ const { text } = Astro.props;
       samples.width = columns * fine;
       samples.height = rows * fine;
       const sampler = samples.getContext("2d", { willReadFrequently: true });
-      const context = canvas.getContext("2d");
-      if (!sampler || !context) throw new Error("no canvas");
+      if (!sampler) throw new Error("no canvas");
       sampler.setTransform(fine / pitch, 0, 0, fine / pitch, 0, 0);
-      sampler.clearRect(0, 0, columns * pitch, rows * pitch);
       sampler.font = font;
       sampler.textBaseline = "alphabetic";
       sampler.fillStyle = "#000";
@@ -131,59 +178,188 @@ const { text } = Astro.props;
       for (const { letter, x, y } of letters) sampler.fillText(letter, x - left, y - top + ascent);
       const pixels = sampler.getImageData(0, 0, samples.width, samples.height).data;
 
-      const scale = Math.min(3, window.devicePixelRatio || 1);
-      canvas.width = Math.round(columns * pitch * scale);
-      canvas.height = Math.round(rows * pitch * scale);
-      canvas.style.left = `${left}px`;
-      canvas.style.top = `${top}px`;
-      canvas.style.width = `${columns * pitch}px`;
-      canvas.style.height = `${rows * pitch}px`;
-      if (!canvas.isConnected) heading.append(canvas);
-
-      context.setTransform(scale, 0, 0, scale, 0, 0);
-      context.clearRect(0, 0, columns * pitch, rows * pitch);
-      context.fillStyle = getComputedStyle(canvas).color;
-      context.beginPath();
-      let dots = 0;
-      for (let row = 0; row < rows; row++) {
-        for (let column = 0; column < columns; column++) {
-          let covered = 0;
-          for (let j = 0; j < fine; j++) {
-            for (let i = 0; i < fine; i++) {
-              covered += pixels[((row * fine + j) * samples.width + column * fine + i) * 4 + 3];
-            }
+      const sizes = new Float32Array(columns * rows);
+      for (let place = 0; place < sizes.length; place++) {
+        const [column, row] = [place % columns, Math.floor(place / columns)];
+        let covered = 0;
+        for (let j = 0; j < fine; j++) {
+          for (let i = 0; i < fine; i++) {
+            covered += pixels[((row * fine + j) * samples.width + column * fine + i) * 4 + 3];
           }
-          const cover = covered / (255 * fine * fine);
-          if (cover < least) continue;
-          // The area of the dot, not its width, follows the cover.
-          const radius = 0.5 * pitch * largest * Math.sqrt(cover);
-          const x = (column + 0.5) * pitch;
-          const y = (row + 0.5) * pitch;
-          context.moveTo(x + radius, y);
-          context.arc(x, y, radius, 0, Math.PI * 2);
-          dots++;
         }
+        const cover = covered / (255 * fine * fine);
+        // The area of the dot, not its width, follows the cover.
+        if (cover >= least) sizes[place] = largest * Math.sqrt(cover);
       }
       // Letters that left no dots were not drawn: they are not to be hidden.
-      if (dots === 0) throw new Error("no dots");
-      context.fill();
-      heading.classList.add("is-dotted");
+      if (!sizes.some((size) => size > 0)) throw new Error("no dots");
+      return { left, top, pitch, columns, rows, sizes, size: sizeNow() };
     };
 
-    // Draw again when the heading changes size or the theme changes the ink.
+    // Only the last drawing that was asked for is carried out.
+    let asked = 0;
+    // The size of the heading that its own dots were drawn for: none as long as
+    // they are waited for or still turn into it.
+    const sizeNow = () => `${heading.clientWidth} ${heading.clientHeight}`;
+    let drawnFor = null;
+
+    /** The heading stands in its own dots. */
+    const finish = (field) => {
+      paint(field);
+      document.documentElement.classList.remove("is-renamed");
+      drawnFor = field.size;
+      follow();
+    };
+
     // If drawing fails, the name goes back to type.
-    let waiting = 0;
-    const redraw = () => {
-      cancelAnimationFrame(waiting);
-      waiting = requestAnimationFrame(() => {
-        draw().catch(() => {
-          heading.classList.remove("is-dotted");
-          canvas.remove();
-        });
+    const giveUp = () => {
+      heading.classList.remove("is-dotted");
+      document.documentElement.classList.remove("is-renamed");
+      canvas.remove();
+      shown = null;
+      drawnFor = sizeNow();
+    };
+
+    // Draw again when the heading has changed its size.
+    const follow = () => {
+      if (drawnFor === null || drawnFor === sizeNow()) return;
+      drawnFor = null;
+      const mine = ++asked;
+      requestAnimationFrame(() => {
+        if (mine === asked) measure().then((field) => mine === asked && finish(field)).catch(giveUp);
       });
     };
+    new ResizeObserver(follow).observe(heading);
 
-    new ResizeObserver(redraw).observe(heading);
-    new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  }
+    /** Let the dots that are shown grow or shrink, each in its place, into another field. */
+    const turnInto = (next, mine) => {
+      const columns = Math.max(shown.columns, next.columns);
+      const rows = Math.max(shown.rows, next.rows);
+      const laidOut = (field) => {
+        const sizes = new Float32Array(columns * rows);
+        for (let row = 0; row < field.rows; row++) {
+          sizes.set(field.sizes.subarray(row * field.columns, (row + 1) * field.columns), row * columns);
+        }
+        return sizes;
+      };
+      const [before, after] = [laidOut(shown), laidOut(next)];
+      const sizes = new Float32Array(before.length);
+      // Each dot takes this long, and the last column begins this much later than the first.
+      const [each, later] = [320, 240];
+      let start;
+      const step = (now) => {
+        if (mine !== asked) return;
+        start ??= now;
+        for (let place = 0; place < sizes.length; place++) {
+          const share = Math.min(1, Math.max(0, (now - start - (later * (place % columns)) / columns) / each));
+          sizes[place] = before[place] + (after[place] - before[place]) * share * share * (3 - 2 * share);
+        }
+        if (now - start < each + later) {
+          paint({ ...next, columns, rows, sizes });
+          requestAnimationFrame(step);
+          return;
+        }
+        finish(next);
+      };
+      requestAnimationFrame(step);
+    };
+
+    // The theme changes the ink alone. The dots that stand there take it at
+    // once, before the page is shown again: when the wall changes its colour
+    // before the visitor's eyes (BaseLayout), the name changes with it.
+    new MutationObserver(() => {
+      if (shown) paint(shown);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    // The dots are left for the next page, each as one figure of thirty-six, with
+    // how far down this page stood and where in the window its head ends and the
+    // words beside the name begin.
+    // A page that is shown again by the Back button can be there before this one is
+    // hidden, so the note is written as this one begins to go.
+    const head = heading.parentElement;
+    addEventListener("onpageswap" in window ? "pageswap" : "pagehide", () => {
+      if (!shown) return;
+      const sizes = Array.from(shown.sizes, (width) => Math.round(width * 35).toString(36)).join("");
+      const end = head.getBoundingClientRect().bottom;
+      const words = head.querySelector(".head__text")?.getBoundingClientRect().top;
+      const left = { ...shown, sizes, word: heading.textContent, window: innerWidth, place: scrollY, end, words, at: Date.now() };
+      try {
+        sessionStorage.setItem("last-name", JSON.stringify(left));
+      } catch {
+        // Without storage the next page prints its name afresh.
+      }
+    });
+
+    /** Print the name, beginning with the dots of the page that was left if they can become its own. */
+    const begin = (anew) => {
+      const mine = ++asked;
+      drawnFor = null;
+      let last = null;
+      let day = null;
+      try {
+        last = JSON.parse(sessionStorage.getItem("last-name"));
+        sessionStorage.removeItem("last-name");
+        day = sessionStorage.getItem("day-opening");
+      } catch {}
+      // The page was left a moment ago, and its name was as large.
+      const alike =
+        last !== null &&
+        Date.now() - last.at < 4000 &&
+        last.window === innerWidth &&
+        last.pitch === pitchFor(parseFloat(getComputedStyle(heading).fontSize));
+      const same = last?.word === heading.textContent;
+      // It was left from its head, by anything but the press on a day, which opens in its own way.
+      const passes =
+        alike &&
+        day === null &&
+        last.place < document.querySelector(".topbar").offsetHeight &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const takeOver = () => {
+        heading.classList.add("is-kept");
+        paint({ ...last, sizes: Float32Array.from(last.sizes, (figure) => parseInt(figure, 36) / 35) });
+      };
+      // The same name needs no change: it stands in its dots from the first.
+      if (alike && same) takeOver();
+
+      // Another name is taken over only where the browser lets one page pass into
+      // the next. It does not where it has shown the way itself, as when a page is
+      // swiped back on a phone: there the name is its own from the first.
+      let turns = false;
+      const comesIn = new Promise((go) => {
+        if (!passes || !("onpagereveal" in window)) return go();
+        addEventListener(
+          "pagereveal",
+          ({ viewTransition }) => {
+            if (!viewTransition) return go();
+            if (anew && last.place > 0 && !location.hash) standAt(last.place);
+            if (Math.abs(scrollY - last.place) > 1) return go();
+            if (!same) {
+              turns = true;
+              takeOver();
+              document.documentElement.classList.add("is-renamed");
+            }
+            const line = Math.floor(Math.min(last.end, head.getBoundingClientRect().bottom));
+            openFrom(viewTransition, [0, innerWidth, line, 0], 0, last.words);
+            // The dots begin to turn as the page begins to come in.
+            viewTransition.ready.then(go, go);
+          },
+          { once: true },
+        );
+      });
+      Promise.all([measure(), comesIn])
+        .then(([field]) => {
+          if (mine !== asked) return;
+          if (turns && Math.abs(last.left - field.left) < 1 && Math.abs(last.top - field.top) < 1) turnInto(field, mine);
+          else finish(field);
+        })
+        .catch(giveUp);
+    };
+
+    begin(performance.getEntriesByType("navigation")[0]?.type === "navigate");
+    // Shown again by the Back button, the page is still here, with its name.
+    addEventListener("pageshow", ({ persisted }) => {
+      if (persisted) begin(false);
+    });
+  })();
 </script>

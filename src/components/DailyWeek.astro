@@ -146,3 +146,27 @@ const cells = dates.map((date) => {
     }
   }
 </style>
+
+<script>
+  // A day that is pressed opens from where it hangs: the next page is told, as
+  // this one is left, where in the window that was (see the head of BaseLayout).
+  let pressed: HTMLAnchorElement | null = null;
+
+  document.addEventListener("click", (event) => {
+    pressed = (event.target as Element).closest<HTMLAnchorElement>(".week a");
+  });
+
+  window.addEventListener("pagehide", () => {
+    if (!pressed) return;
+    const { top, right, bottom, left } = pressed.getBoundingClientRect();
+    // The week above a briefing is on the next page too, so the day changes
+    // where the visitor stands. From anywhere else the page opens at its top.
+    const place = pressed.closest(".this-week") ? window.scrollY : null;
+    try {
+      sessionStorage.setItem("day-opening", JSON.stringify({ href: pressed.href, place, cell: [top, right, bottom, left] }));
+    } catch {
+      // Without storage the next page is not told, and comes in like any other.
+    }
+    pressed = null;
+  });
+</script>
