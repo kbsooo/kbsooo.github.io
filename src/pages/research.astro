@@ -83,6 +83,11 @@ const works = research.map((item) => ({ item, series: seriesFor(item.slug) }));
     max-width: 64ch;
   }
 
+  /* A Korean title is broken between its words, not inside them. */
+  .label [lang="ko"] {
+    word-break: keep-all;
+  }
+
   .label__summary {
     margin-top: 0.9rem;
   }

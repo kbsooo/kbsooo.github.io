@@ -10,16 +10,26 @@ interface Props {
 
 const { runs } = Astro.props;
 const web = (href?: string) => (href && /^https?:\/\//i.test(href) ? href : undefined);
+
+// A particle stays with its word: "47%는", "(34%)가". After such a sign a line may
+// end, `keep-all` or not, so the sign and the syllable after it are held together.
+// Where the sign ends a link and the particle is outside it, a word joiner stands
+// between them.
+const joint = /([%°℃)\]」』》〉’”?!][가-힣])/;
+const parted = (run: Run, next?: Run) => next !== undefined && joint.test(run.text.slice(-1) + next.text.slice(0, 1));
 ---
 
 {
-  runs.map((run) => {
-    const text = run.code ? <code>{run.text}</code> : run.text;
+  runs.map((run, i) => {
+    // Cut at the joints, every second piece is one.
+    const pieces = run.text.split(joint).map((piece, n) => (n % 2 ? <span class="held">{piece}</span> : piece));
+    const text = run.code ? <code>{run.text}</code> : pieces;
     const bold = run.bold ? <strong>{text}</strong> : text;
     const italic = run.italic ? <em>{bold}</em> : bold;
     const struck = run.strike ? <s>{italic}</s> : italic;
     const href = web(run.href);
     // prettier-ignore
-    return href ? <a href={href} target="_blank" rel="noreferrer">{struck}</a> : struck;
+    const set = href ? <a href={href} target="_blank" rel="noreferrer">{struck}</a> : struck;
+    return parted(run, runs[i + 1]) ? [set, "\u2060"] : set;
   })
 }

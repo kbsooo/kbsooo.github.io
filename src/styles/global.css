@@ -161,6 +161,11 @@ button {
   white-space: nowrap;
 }
 
+/* Two characters that stay on one line (DailyText). */
+.held {
+  white-space: nowrap;
+}
+
 /* A daily briefing is set in Korean and, where it has been put into English,
    in English beside it. One of the two is shown: Korean, until the visitor
    asks for English (DailyLang). What has no English is not marked and stays. */
