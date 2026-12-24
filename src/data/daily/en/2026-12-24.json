@@ -458,6 +458,94 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "153299bfa70912ce",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletter"
+          }
+        ],
+        [
+          {
+            "text": "Hugging Face Daily Papers: Daily papers of 23 Dec 2026"
+          }
+        ],
+        [
+          {
+            "text": "WorkX",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.36899"
+          },
+          {
+            "text": " (95 ▲): a paper on an AI assistant that puts privacy first while also keeping costs down."
+          }
+        ],
+        [
+          {
+            "text": "MiniSkydive",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.35593"
+          },
+          {
+            "text": " (84 ▲): covers an open-source full-duplex agent for real-time computer use and interaction."
+          }
+        ],
+        [
+          {
+            "text": "Nested-MoE",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.37744"
+          },
+          {
+            "text": " (38 ▲): a method for training a family of models suited to various memory budgets from a single pretrained MoE model."
+          }
+        ],
+        [
+          {
+            "text": "Looping Can Improve LLM Self-Assessment",
+            "bold": true,
+            "href": "https://huggingface.co/papers/2612.36998"
+          },
+          {
+            "text": " (36 ▲): research showing that a looping architecture can improve LLMs' self-assessment ability."
+          }
+        ],
+        [
+          {
+            "text": "Security/interpretability",
+            "bold": true
+          },
+          {
+            "text": ": there were no papers directly on backdoor or contamination detection or on mechanistic interpretability; the privacy-focused assistant ("
+          },
+          {
+            "text": "WorkX",
+            "href": "https://huggingface.co/papers/2612.36899"
+          },
+          {
+            "text": ") and LLM self-assessment ("
+          },
+          {
+            "text": "Looping Can Improve LLM Self-Assessment",
+            "href": "https://huggingface.co/papers/2612.36998"
+          },
+          {
+            "text": ") are about the only ones worth a look from a safety and reliability angle."
+          }
+        ],
+        [
+          {
+            "text": "Original list: "
+          },
+          {
+            "text": "Hugging Face Daily Papers (2026-12-23)",
+            "href": "https://huggingface.co/papers"
+          }
+        ]
+      ]
     }
   ]
 }
