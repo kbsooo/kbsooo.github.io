@@ -269,14 +269,40 @@ export function leadOf(day: Day, language: Language = "ko") {
   return (language === "en" && lead?.en?.title) || lead?.title || "";
 }
 
-/** The months that have a day, newest first, each as whole weeks of dates: a blank where the month has no such day. */
-export function months() {
-  const keys = [...new Set(days.map(({ date }) => date.slice(0, 7)))];
-  return keys.map((key) => {
-    const first = `${key}-01`;
-    const cells: (string | null)[] = Array.from({ length: weekday(first) }, () => null);
-    for (let date = first; date.startsWith(key); date = addDays(date, 1)) cells.push(date);
-    while (cells.length % 7 !== 0) cells.push(null);
-    return { key, label: key.replace("-", "."), count: days.filter(({ date }) => date.startsWith(key)).length, cells };
-  });
+/** The month of a date as whole weeks of dates, Sunday first: a blank where the month has no such day. */
+export function monthOf(date: string) {
+  const key = date.slice(0, 7);
+  const first = `${key}-01`;
+  const cells: (string | null)[] = Array.from({ length: weekday(first) }, () => null);
+  for (let next = first; next.startsWith(key); next = addDays(next, 1)) cells.push(next);
+  while (cells.length % 7 !== 0) cells.push(null);
+  return cells;
+}
+
+export interface Month {
+  /** YYYY-MM */
+  key: string;
+  figure: string;
+  name: string;
+  /** How many of its days have a briefing. */
+  count: number;
+  /** The page of its last briefing. */
+  href: string;
+}
+
+/** The months that have a briefing, by year, newest first. */
+export function years() {
+  const found: { year: string; months: Month[] }[] = [];
+  for (const { date } of days) {
+    const [year, month] = date.split("-");
+    if (found.at(-1)?.year !== year) found.push({ year, months: [] });
+    const { months } = found.at(-1)!;
+    const key = `${year}-${month}`;
+    if (months.at(-1)?.key !== key) {
+      const name = `${monthNames[Number(month) - 1]} ${year}`;
+      months.push({ key, figure: String(Number(month)), name, count: 0, href: hrefOf(date) });
+    }
+    months.at(-1)!.count += 1;
+  }
+  return found;
 }

@@ -169,9 +169,129 @@ button {
   display: none;
 }
 
-/* Moving between pages: the bar holds still, the page below it cross-fades. */
-@view-transition {
-  navigation: auto;
+/* The theme changing (BaseLayout): the page is filmed in both themes, and the
+   dark picture lies on top, cut to a circle around the dot. For this film the
+   bar is a part of the page like the rest, and the dot a picture of its own. */
+.is-inking .topbar {
+  view-transition-name: none;
+}
+
+.is-inking .topbar__dot {
+  view-transition-name: ink;
+}
+
+.is-inking::view-transition-old(*),
+.is-inking::view-transition-new(*) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+.is-inking[data-theme="dark"]::view-transition-new(root) {
+  clip-path: circle(0);
+}
+
+.is-inking[data-theme="light"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+/* Of the two dots only the white one is shown. The black one is the ink. */
+.is-inking[data-theme="dark"]::view-transition-old(ink),
+.is-inking[data-theme="light"]::view-transition-new(ink) {
+  opacity: 0;
+}
+
+.is-inking[data-theme="dark"]::view-transition-new(ink) {
+  transform: scale(0);
+}
+
+/* A page opening out of a part of the window (BaseLayout): the new page is laid
+   over the old one, cut to that part, and the cut grows from there to the window.
+   Nothing that is written moves, on either page: only the edge between them.
+   A day opens out of the small sheet that was pressed (DailyWeek), a page of the
+   bar from under its name (DottedName). */
+@media (prefers-reduced-motion: no-preference) {
+  .is-opening::view-transition-old(root) {
+    animation: none;
+  }
+
+  .is-opening::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: 0.56s cubic-bezier(0.45, 0, 0.15, 1) both page-opening;
+  }
+
+  /* Opened from far down another page, the bar comes with the rest of the page. */
+  .is-elsewhere .topbar {
+    view-transition-name: none;
+  }
+
+  /* When the name changes, the words beside it change with it: those of the last
+     page go out by themselves and the new ones come in. On a phone the words
+     stand under the name and can reach lower than the next page's head: there its
+     sheet covers them like the rest of the page. */
+  .is-left .head__text {
+    view-transition-name: last-words;
+  }
+
+  .is-renamed::view-transition-old(last-words) {
+    animation:
+      0.25s ease both words-go,
+      0.56s cubic-bezier(0.45, 0, 0.15, 1) both words-covered;
+  }
+
+  .is-opening:not(.is-renamed)::view-transition-old(last-words) {
+    display: none;
+  }
+
+  .is-renamed .head__text {
+    animation: 0.32s ease 0.24s both words-come;
+  }
+
+  /* The name stands in its dots by the time the cut comes to it. */
+  :root.is-opening [data-dotted],
+  :root.is-opening [data-dotted] canvas {
+    transition: none;
+  }
+}
+
+@keyframes words-come {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes words-go {
+  to {
+    opacity: 0;
+  }
+}
+
+/* The words without a strip of them, which grows as the cut comes down. */
+@keyframes words-covered {
+  from {
+    clip-path: polygon(
+      evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      0 var(--words-from), 100% var(--words-from), 100% var(--words-from), 0 var(--words-from), 0 var(--words-from)
+    );
+  }
+
+  to {
+    clip-path: polygon(
+      evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      0 var(--words-from), 100% var(--words-from), 100% var(--words-to), 0 var(--words-to), 0 var(--words-from)
+    );
+  }
+}
+
+@keyframes page-opening {
+  from {
+    clip-path: inset(var(--opening-from));
+  }
+
+  to {
+    clip-path: inset(var(--opening-to));
+  }
 }
 
 /* ── Type ── */
@@ -353,10 +473,13 @@ main > .sheet:last-child {
     gap: var(--between);
   }
 
+  /* That the word unfolds is answer enough to a touch: the browser lays no
+     field of its own over it. */
   .topbar__nav a {
     margin: -0.75rem calc(var(--between) / -2);
     padding: 0.75rem calc(var(--between) / 2);
     white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .topbar__nav a:hover {

@@ -1,10 +1,11 @@
 ---
 // The page of one day: the week it is in, hung on the wall; the briefing, on a
-// sheet in the colour of its day; and under it every day there is, by month.
+// sheet in the colour of its day; and under it the calendar of every day there is.
 // A story is set like the lines of the Activity sheet: its text in the wide
 // column and its picture hung beside it in the narrow one.
 import DailyBlocks from "./DailyBlocks.astro";
 import DailyLang from "./DailyLang.astro";
+import DailyMonths from "./DailyMonths.astro";
 import DailyText from "./DailyText.astro";
 import DailyWeek from "./DailyWeek.astro";
 import DottedName from "./DottedName.astro";
@@ -13,7 +14,6 @@ import {
   englishName,
   inEnglish,
   longDate,
-  months,
   nameOf,
   partsOf,
   pictureUrl,
@@ -53,7 +53,7 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
 </nav>
 
 <article class="sheet briefing" data-sheet data-tone={toneOf(day.date)}>
-  <div class="sheet__head">
+  <div class="sheet__head" id="day">
     <div class="sheet__id">
       <span class="numeral" aria-hidden="true">{shortDate(day.date)}</span>
       <div>
@@ -165,21 +165,7 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
   </script>
 </article>
 
-<section class="sheet" data-sheet data-tone="wall" aria-label="Every day">
-  <div class="months">
-    {
-      months().map((month) => (
-        <div class="month">
-          <p class="month__label">
-            <span class="month__figures">{month.label}</span>
-            {month.count} {month.count === 1 ? "day" : "days"}
-          </p>
-          <DailyWeek dates={month.cells} open={day.date} size="month" />
-        </div>
-      ))
-    }
-  </div>
-</section>
+<DailyMonths date={day.date} />
 
 <style>
   /* The week hangs on the wall just above the briefing. */
@@ -326,43 +312,14 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
     line-height: 1.4;
   }
 
-  /* Every day there is: a calendar for each month, its label beside it. */
-  .months {
-    display: grid;
-    gap: clamp(1.75rem, 3.5vw, 3.25rem);
-  }
-
-  .month {
-    display: grid;
-    grid-template-columns: var(--columns);
-    align-items: start;
-    gap: 0.75rem var(--gutter);
-  }
-
-  .month__label {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .month__figures {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-family: var(--font-narrow);
-    font-size: clamp(1.625rem, 3vw, 2.875rem);
-    font-weight: 200;
-    line-height: 1;
-  }
-
   @media (max-width: 47.99rem) {
-    .part,
-    .month {
+    .part {
       grid-template-columns: minmax(0, 1fr);
     }
 
     .part__title,
     .part__text,
-    .part__pictures,
-    .month__label {
+    .part__pictures {
       grid-column: 1;
       grid-row: auto;
     }

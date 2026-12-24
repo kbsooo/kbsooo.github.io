@@ -8,7 +8,7 @@
 // first paint from the visitor's saved choice: an element marked data-l="ko"
 // or data-l="en" is shown only in its language (see global.css). Words that
 // are said in an attribute, such as the name of a picture, are given in both
-// languages in data-said and set here.
+// languages in data-said and set by lib/said.
 ---
 
 <div class="lang" role="group" aria-label="Language of the briefing" data-lang-switch>
@@ -42,6 +42,8 @@
 </style>
 
 <script>
+  import { say } from "../lib/said";
+
   type Language = "ko" | "en";
   const root = document.documentElement;
 
@@ -52,14 +54,7 @@
     for (const button of document.querySelectorAll<HTMLElement>("[data-lang-switch] [data-lang]")) {
       button.setAttribute("aria-pressed", String(button.dataset.lang === language));
     }
-    for (const element of document.querySelectorAll<HTMLElement>("[data-said]")) {
-      try {
-        const said: Record<string, string> = JSON.parse(element.dataset.said ?? "{}")[language] ?? {};
-        for (const [name, value] of Object.entries(said)) element.setAttribute(name, value);
-      } catch {
-        // The attribute keeps what it says.
-      }
-    }
+    say(document);
   };
 
   show(root.dataset.dailyLang === "en" ? "en" : "ko");
