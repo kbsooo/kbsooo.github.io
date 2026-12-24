@@ -2,6 +2,7 @@
 // The newest briefing on the first page: its date, its headlines, and the week
 // it is in. It is written on the wall, between the sheets.
 import DailyLang from "./DailyLang.astro";
+import DailyText from "./DailyText.astro";
 import DailyWeek from "./DailyWeek.astro";
 import { countLine, englishName, inEnglish, latest, longDate, nameOf, partsOf, shortDate, weekOf } from "../lib/daily";
 
@@ -40,9 +41,7 @@ const english = latest ? inEnglish(latest) : false;
         {stories.map((story) => (
           <li>
             <a href={`/daily/#${story.id}`}>
-              <span lang="ko" data-l={story.en?.title ? "ko" : undefined}>
-                {story.title}
-              </span>
+              <span lang="ko" data-l={story.en?.title ? "ko" : undefined}><DailyText runs={[{ text: story.title }]} /></span>
               {story.en?.title && <span data-l="en">{story.en.title}</span>}
             </a>
           </li>
