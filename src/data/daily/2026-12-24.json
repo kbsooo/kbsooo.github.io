@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
   "title": "2026.12.24 AI 모닝 브리핑",
-  "edited": "2026-12-23T19:40:00.000Z",
+  "edited": "2026-12-24T02:02:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -575,6 +575,120 @@
             }
           ],
           "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face Daily Papers: Daily papers of 23 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "WorkX",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.36899"
+            },
+            {
+              "text": " (95 ▲): 프라이버시를 최우선으로 두면서 비용 효율성까지 챙긴 AI 어시스턴트 논문."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "MiniSkydive",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.35593"
+            },
+            {
+              "text": " (84 ▲): 실시간 computer-use와 인터랙션을 위한 오픈소스 full-duplex 에이전트를 다뤘어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Nested-MoE",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.37744"
+            },
+            {
+              "text": " (38 ▲): 사전학습된 MoE 모델 하나로 다양한 메모리 예산에 맞는 모델 패밀리를 학습하는 방법."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Looping Can Improve LLM Self-Assessment",
+              "bold": true,
+              "href": "https://huggingface.co/papers/2612.36998"
+            },
+            {
+              "text": " (36 ▲): 루핑(looping) 구조가 LLM의 자기 평가(self-assessment) 능력을 개선할 수 있다는 연구."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안/해석가능성",
+          "bold": true
+        },
+        {
+          "text": ": 백도어·오염 탐지나 기계적 해석가능성 직격 논문은 없었고, 프라이버시 중심 어시스턴트("
+        },
+        {
+          "text": "WorkX",
+          "href": "https://huggingface.co/papers/2612.36899"
+        },
+        {
+          "text": ")와 LLM 자기 평가("
+        },
+        {
+          "text": "Looping Can Improve LLM Self-Assessment",
+          "href": "https://huggingface.co/papers/2612.36998"
+        },
+        {
+          "text": ") 정도가 안전·신뢰성 쪽으로 볼 만해."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "원문 목록: "
+        },
+        {
+          "text": "Hugging Face Daily Papers (2026-12-23)",
+          "href": "https://huggingface.co/papers"
         }
       ]
     }
