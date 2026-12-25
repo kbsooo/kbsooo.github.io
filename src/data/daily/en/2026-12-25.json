@@ -399,6 +399,83 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "42385eef18fc6e31",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletter"
+          }
+        ],
+        [
+          {
+            "text": "Hugging Face Daily Papers: Daily papers of 24 Dec 2026"
+          }
+        ],
+        [
+          {
+            "text": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+            "href": "https://huggingface.co/papers/2612.39766"
+          },
+          {
+            "text": " (199 ▲) — A benchmark that evaluates whether AI agents can rebuild websites through browser exploration alone."
+          }
+        ],
+        [
+          {
+            "text": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+            "href": "https://huggingface.co/papers/2612.37536"
+          },
+          {
+            "text": " (185 ▲) — Proposes dedicated memory writers that learn what information long-running AI agents should remember."
+          }
+        ],
+        [
+          {
+            "text": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+            "href": "https://huggingface.co/papers/2612.32044"
+          },
+          {
+            "text": " (61 ▲) — Building on the observation that forgetting worsens in continual multimodal learning when gradients concentrate in particular directions, it covers a method that reduces this through dominant-direction projection."
+          }
+        ],
+        [
+          {
+            "text": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+            "href": "https://huggingface.co/papers/2612.39625"
+          },
+          {
+            "text": " (54 ▲) — Research that pushes forward the frontier of both capability and safety in efficient agent models."
+          }
+        ],
+        [
+          {
+            "text": "Security/interpretability",
+            "bold": true
+          },
+          {
+            "text": ": "
+          },
+          {
+            "text": "Agent-Venus",
+            "href": "https://huggingface.co/papers/2612.39625"
+          },
+          {
+            "text": " is worth watching because it directly addresses the capability-safety trade-off (capability-safety frontier) in agentic intelligence."
+          }
+        ],
+        [
+          {
+            "text": "Full original list: "
+          },
+          {
+            "text": "Hugging Face Daily Papers",
+            "href": "https://huggingface.co/papers"
+          }
+        ]
+      ]
     }
   ]
 }
