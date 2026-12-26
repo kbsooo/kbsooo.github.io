@@ -393,6 +393,88 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "1c841cae6bda5c3a",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletter"
+          }
+        ],
+        [
+          {
+            "text": "Hugging Face Daily Papers: Daily papers of 25 Dec 2026"
+          }
+        ],
+        [
+          {
+            "text": "Leaving out RSIBench (101▲) and 3DGameAgentBench (97▲), already covered in today's briefing, here are just four new papers worth a look."
+          }
+        ],
+        [
+          {
+            "text": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+            "href": "https://huggingface.co/papers/2612.31967"
+          },
+          {
+            "text": " (78▲) — A paper on the concept of AGI at the level of self-evolving organizations, going beyond individual autonomous agents."
+          }
+        ],
+        [
+          {
+            "text": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+            "href": "https://huggingface.co/papers/2612.32186"
+          },
+          {
+            "text": " (72▲) — A study examining why attention sinks break when the recurrent state is retained in hybrid LLMs."
+          }
+        ],
+        [
+          {
+            "text": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+            "href": "https://huggingface.co/papers/2612.39353"
+          },
+          {
+            "text": " (47▲) — A paper attempting general recursive self-improvement (RSI) with a unified loop-and-gate structure. Worth reading together with today's RSIBench and "
+          },
+          {
+            "text": "RSI-Galaxy",
+            "href": "https://huggingface.co/papers/2612.41368"
+          },
+          {
+            "text": " (30▲) as part of the trend towards agent self-improvement."
+          }
+        ],
+        [
+          {
+            "text": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+            "href": "https://huggingface.co/papers/2612.38897"
+          },
+          {
+            "text": " (31▲) — LLaVA-OneVision 2.5, which targets understanding of full-frame-rate streaming video with a codec-native approach."
+          }
+        ],
+        [
+          {
+            "text": "Security/interpretability",
+            "bold": true
+          },
+          {
+            "text": ": ReSink is an interpretability paper on the mechanism by which the recurrent state and attention sinks clash inside hybrid LLMs."
+          }
+        ],
+        [
+          {
+            "text": "Full list: "
+          },
+          {
+            "text": "Hugging Face Daily Papers (2026-12-25)",
+            "href": "https://huggingface.co/papers"
+          }
+        ]
+      ]
     }
   ]
 }

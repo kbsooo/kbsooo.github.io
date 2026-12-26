@@ -1,7 +1,7 @@
 {
   "date": "2026-12-26",
   "title": "2026.12.26 AI 모닝 브리핑",
-  "edited": "2026-12-25T19:33:00.000Z",
+  "edited": "2026-12-26T02:02:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -509,6 +509,117 @@
             }
           ],
           "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face Daily Papers: Daily papers of 25 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "오늘 브리핑에 이미 다룬 RSIBench(101▲)·3DGameAgentBench(97▲) 빼고 새로 볼 만한 논문 4편만 골랐어."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+              "href": "https://huggingface.co/papers/2612.31967"
+            },
+            {
+              "text": " (78▲) — 개별 자율 에이전트 수준을 넘어, 스스로 진화하는 조직 단위의 AGI 개념을 다루는 논문."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+              "href": "https://huggingface.co/papers/2612.32186"
+            },
+            {
+              "text": " (72▲) — 하이브리드 LLM에서 순환 상태(recurrent state)를 유지할 때 왜 어텐션 싱크(attention sink)가 깨지는지 짚은 연구."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+              "href": "https://huggingface.co/papers/2612.39353"
+            },
+            {
+              "text": " (47▲) — 통합 루프와 게이트 구조로 범용 재귀적 자기개선(RSI)을 시도한 논문. 오늘 브리핑의 RSIBench, "
+            },
+            {
+              "text": "RSI-Galaxy",
+              "href": "https://huggingface.co/papers/2612.41368"
+            },
+            {
+              "text": "(30▲)와 함께 에이전트 자기개선 흐름으로 묶어 볼 만해."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+              "href": "https://huggingface.co/papers/2612.38897"
+            },
+            {
+              "text": " (31▲) — 코덱 네이티브 방식으로 풀 프레임 레이트 스트리밍 영상 이해를 겨냥한 LLaVA-OneVision 2.5."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안/해석가능성",
+          "bold": true
+        },
+        {
+          "text": ": ReSink는 하이브리드 LLM 내부에서 순환 상태와 어텐션 싱크가 충돌하는 메커니즘을 다루는 해석가능성 쪽 논문이야."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "전체 목록: "
+        },
+        {
+          "text": "Hugging Face Daily Papers (2026-12-25)",
+          "href": "https://huggingface.co/papers"
         }
       ]
     }
