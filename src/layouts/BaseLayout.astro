@@ -71,6 +71,10 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
       try {
         if (localStorage.getItem("daily-lang") === "en") document.documentElement.dataset.dailyLang = "en";
       } catch {}
+      // Safari on an iPhone lays its bars over the page, which is seen behind
+      // them up to the edges of the screen (see global.css). Only there is this
+      // property known.
+      if (CSS.supports("-webkit-touch-callout", "none")) document.documentElement.classList.add("under-bars");
       // How a page is opened. By itself it fades in over the last one. It can
       // also open out of a part of the window: it is then laid over the last
       // page, cut to that part, and the cut grows until it is all there is (see
@@ -86,9 +90,8 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
       function openFrom(film, [top, right, bottom, left], end = 0, words = 0) {
         const root = document.documentElement;
         const cut = (above) => {
-          const from = `${top + above}px calc(100% - ${right}px) calc(100% - ${bottom + above}px) ${left}px`;
-          root.style.setProperty("--opening-from", from);
-          root.style.setProperty("--opening-to", `${end > 0 ? end + above : 0}px 0px 0px`);
+          const sides = { top: top + above, right, bottom: bottom + above, left, end: end > 0 ? end + above : 0 };
+          for (const side in sides) root.style.setProperty(`--opening-${side}`, `${sides[side]}px`);
         };
         root.classList.add("is-opening");
         cut(0);
@@ -106,7 +109,8 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
           .catch(() => {});
         film.finished.finally(() => {
           root.classList.remove("is-opening", "is-elsewhere");
-          for (const name of ["--opening-from", "--opening-to", "--words-from", "--words-to"]) root.style.removeProperty(name);
+          for (const side of ["top", "right", "bottom", "left", "end"]) root.style.removeProperty(`--opening-${side}`);
+          for (const name of ["--words-from", "--words-to"]) root.style.removeProperty(name);
         });
       }
 
@@ -131,7 +135,12 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
       // A page opened by pressing a day (DailyWeek) opens out of the small sheet
       // that was pressed.
       addEventListener("pagereveal", ({ viewTransition }) => {
-        document.documentElement.classList.remove("is-left");
+        const { classList } = document.documentElement;
+        classList.remove("is-left");
+        if (viewTransition && classList.contains("under-bars")) {
+          classList.add("is-unfilmed");
+          viewTransition.finished.finally(() => classList.remove("is-unfilmed"));
+        }
         let opening = null;
         try {
           opening = JSON.parse(sessionStorage.getItem("day-opening"));
@@ -235,7 +244,11 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
       const spill = async (before: string, after: string) => {
         turned = false;
         root.classList.add("is-inking");
-        const own = document.startViewTransition(() => setTheme(after));
+        const unfilmed = root.classList.contains("under-bars");
+        const own = document.startViewTransition(() => {
+          setTheme(after);
+          root.classList.toggle("is-unfilmed", unfilmed);
+        });
         film = own;
         try {
           await own.ready;
@@ -246,11 +259,19 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
           const place = new DOMMatrixReadOnly(dot.transform);
           const drop = parseFloat(dot.width) / 2;
           const [x, y] = [place.e + drop, place.f + drop];
-          const flood = Math.hypot(Math.max(x, parseFloat(whole.width) - x), Math.max(y, parseFloat(whole.height) - y));
+          const [width, height] = [parseFloat(whole.width), parseFloat(whole.height)];
+          const flood = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
           // Where the browser does not tell, the theme changes at once.
           if (!(flood > 0) || turned) return;
 
           const side = after === "dark" ? "new" : "old";
+          const circle = (radius: number) => `circle(${radius}px at ${x}px ${y}px)`;
+          // Where the new page is not filmed, the dark one is seen through a round hole in the picture of the light one.
+          const hole = (radius: number) => {
+            const half = `a${radius} ${radius} 0 1 0`;
+            return `path(evenodd, "M0 0H${width}V${height}H0ZM${x - radius} ${y}${half} ${2 * radius} 0${half} ${-2 * radius} 0Z")`;
+          };
+          const [cut, page] = unfilmed && after === "dark" ? [hole, "old"] : [circle, side];
           const timing: KeyframeAnimationOptions = {
             duration: 680,
             direction: after === "dark" ? "normal" : "reverse",
@@ -258,8 +279,8 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
           };
           ink = [
             root.animate(
-              { clipPath: [drop, flood].map((radius) => `circle(${radius}px at ${x}px ${y}px)`) },
-              { ...timing, easing: "cubic-bezier(0.5, 0, 0.7, 0.7)", pseudoElement: `::view-transition-${side}(root)` },
+              { clipPath: [drop, flood].map(cut) },
+              { ...timing, easing: "cubic-bezier(0.5, 0, 0.7, 0.7)", pseudoElement: `::view-transition-${page}(root)` },
             ),
             // The white dot opens in the black once the ink has left its place.
             root.animate(
@@ -282,7 +303,7 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
           for (const animation of ink) animation.cancel();
           ink = [];
           film = undefined;
-          root.classList.remove("is-inking");
+          root.classList.remove("is-inking", "is-unfilmed");
         }
       };
 
@@ -379,7 +400,34 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
       // window does not hold at all: its last rows would be covered as soon as
       // they came into view.
       const sheets = [...document.querySelectorAll<HTMLElement>(".sheet")];
-      if (!stillness.matches) {
+      if (root.classList.contains("under-bars")) {
+        // What holds its place is not seen behind the browser's bars, so here
+        // the sheets pass by. The ground under the page (see global.css) is what
+        // the upper bar fades into, so it has the colour of the sheet that lies
+        // there. Past the end of the page the ground is all there is: when the end
+        // comes near, it takes the colour of the last sheet.
+        const sideways = window.matchMedia("(orientation: landscape) and (max-height: 500px)");
+        let ground = "";
+        const lay = () => {
+          const above = sheets.find((sheet) => {
+            const { top, bottom } = sheet.getBoundingClientRect();
+            return top < -40 && bottom > -40;
+          });
+          const rest = root.scrollHeight - window.innerHeight - window.scrollY;
+          // On a phone held sideways the ground is seen beside the page as well:
+          // there it stays the wall until the end.
+          const sheet = above && rest < 100 ? sheets.at(-1) : sideways.matches ? undefined : above;
+          const colour = sheet ? `var(--${sheet.dataset.tone})` : "";
+          if (colour === ground) return;
+          ground = colour;
+          document.body.style.background = colour;
+        };
+        const watcher = new ResizeObserver(lay);
+        for (const sheet of sheets) watcher.observe(sheet);
+        window.addEventListener("scroll", lay, { passive: true });
+        window.addEventListener("resize", lay);
+        lay();
+      } else if (!stillness.matches) {
         const pin = () => {
           const last = sheets.at(-1);
           const height = window.innerHeight;

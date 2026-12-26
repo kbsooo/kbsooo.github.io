@@ -35,6 +35,29 @@ const { closing = false } = Astro.props;
     min-height: 100vh;
   }
 
+  /* Where the page is seen behind the browser's bars (global.css), the sheet
+     reaches up behind the upper one before the end of the page shows behind the
+     lower one. Its links stand as far below the bar as elsewhere. */
+  :global(.under-bars) .contact[data-closing] {
+    --more: 6.25rem;
+
+    min-height: calc(100vh + var(--more));
+  }
+
+  :global(.under-bars) .contact[data-closing] .contact__head {
+    margin-top: var(--more);
+  }
+
+  /* The page of the contacts is hardly longer than the window: there the sheet
+     goes on below its scene as far as the edge of the screen. */
+  @media (max-width: 47.99rem) {
+    :global(.under-bars) .contact:not([data-closing])::after {
+      content: "";
+      flex: 1 0 0;
+      max-height: 4rem;
+    }
+  }
+
   /* The links stand in the wide column. The scene is not labelled on the
      sheet: its licence is named in a comment of the page and served by the site. */
   .contact__head {

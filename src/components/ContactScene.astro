@@ -28,6 +28,15 @@ import { scene } from "../data/scene";
     container-type: inline-size;
   }
 
+  /* At the end of the page of the contacts its head is still in sight, so the
+     ground stays the wall. Below that end Safari on an iPhone carries on the
+     colour of what could hold its place (global.css): the scene, which never
+     does. */
+  :global(.under-bars .contact:not([data-closing])) .scene {
+    position: sticky;
+    background: var(--field);
+  }
+
   /* The whole scene is as wide as the sheet, or wider where it has to keep a
      height: an upright screen then crops its sides. The window shows at most
      two thirds of the screen's height of it, and its top fades into the sheet. */

@@ -174,6 +174,14 @@ button {
   display: none;
 }
 
+/* A film is no larger than the window. On an iPhone the page is seen behind the
+   browser's bars too (see under Sheet), and there it has to be the new one from
+   the first. So the new page is not filmed but lies under the picture of the last
+   one, and what is cut is that picture. It looks the same. */
+.is-unfilmed {
+  view-transition-name: none;
+}
+
 /* The theme changing (BaseLayout): the page is filmed in both themes, and the
    dark picture lies on top, cut to a circle around the dot. For this film the
    bar is a part of the page like the rest, and the dot a picture of its own. */
@@ -222,6 +230,10 @@ button {
   .is-opening::view-transition-new(root) {
     mix-blend-mode: normal;
     animation: 0.56s cubic-bezier(0.45, 0, 0.15, 1) both page-opening;
+  }
+
+  .is-opening.is-unfilmed::view-transition-old(root) {
+    animation: 0.56s cubic-bezier(0.45, 0, 0.15, 1) both page-uncovered;
   }
 
   /* Opened from far down another page, the bar comes with the rest of the page. */
@@ -291,11 +303,34 @@ button {
 
 @keyframes page-opening {
   from {
-    clip-path: inset(var(--opening-from));
+    clip-path: inset(
+      var(--opening-top) calc(100% - var(--opening-right)) calc(100% - var(--opening-bottom)) var(--opening-left)
+    );
   }
 
   to {
-    clip-path: inset(var(--opening-to));
+    clip-path: inset(var(--opening-end) 0px 0px);
+  }
+}
+
+/* The same cut, made in the page that lies on top. */
+@keyframes page-uncovered {
+  from {
+    clip-path: polygon(
+      evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      var(--opening-left) var(--opening-top), var(--opening-right) var(--opening-top),
+      var(--opening-right) var(--opening-bottom), var(--opening-left) var(--opening-bottom),
+      var(--opening-left) var(--opening-top)
+    );
+  }
+
+  to {
+    clip-path: polygon(
+      evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      0 var(--opening-end), 100% var(--opening-end), 100% 100%, 0 100%, 0 var(--opening-end)
+    );
   }
 }
 
@@ -435,6 +470,30 @@ main {
 .stacks .sheet {
   position: sticky;
   top: 0;
+}
+
+/* Safari on an iPhone lays its bars over the page, and what lies behind them is
+   seen up to the edges of the screen; only what holds its place is cut off
+   where the bars begin. There the sheets do not stack, and the page lies on a
+   ground that takes the colour of the sheet behind the upper bar (BaseLayout).
+   The ground is the background of the body, so the wall hangs in front of it. */
+.under-bars body {
+  position: relative;
+}
+
+.under-bars body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--wall);
+}
+
+/* No page ends above the lower edge of an upright phone. */
+@media (max-width: 47.99rem) {
+  .under-bars body {
+    min-height: calc(100vh + 4rem);
+  }
 }
 
 /* The last sheet of a page runs down to the bottom edge of the window. */
