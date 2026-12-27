@@ -75,6 +75,32 @@
   --on-field: var(--ink);
 }
 
+/* Text that is marked: on the wall it lies in the red of the sheets, on a sheet
+   in a paler tone of that sheet. The red is not quite opaque, or Chrome and
+   Safari would thin it out, and it would be dark on a black wall. */
+:root {
+  --mark: rgb(249 125 129 / 99%);
+}
+
+[data-tone]:not([data-tone="wall"]) {
+  --mark: rgb(255 255 255 / 58%);
+}
+
+::selection {
+  background: var(--mark);
+  color: #000;
+}
+
+/* A picture between marked lines is veiled, not covered. */
+img::selection {
+  background: rgb(255 255 255 / 30%);
+}
+
+/* The dots of a heading and the scene stay as they are. */
+canvas::selection {
+  background: transparent;
+}
+
 /* ── Base ── */
 
 *,

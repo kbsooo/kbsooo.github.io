@@ -32,7 +32,8 @@ const { text } = Astro.props;
     pointer-events: none;
   }
 
-  .dotted:global(.is-dotted) {
+  .dotted:global(.is-dotted),
+  .dotted:global(.is-dotted)::selection {
     color: transparent;
   }
 
