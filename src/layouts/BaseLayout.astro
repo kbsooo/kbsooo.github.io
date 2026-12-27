@@ -414,9 +414,10 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
             return top < -40 && bottom > -40;
           });
           const rest = root.scrollHeight - window.innerHeight - window.scrollY;
+          const last = rest < 100 ? sheets.at(-1) : undefined;
           // On a phone held sideways the ground is seen beside the page as well:
           // there it stays the wall until the end.
-          const sheet = above && rest < 100 ? sheets.at(-1) : sideways.matches ? undefined : above;
+          const sheet = sideways.matches ? last : above && (last ?? above);
           const colour = sheet ? `var(--${sheet.dataset.tone})` : "";
           if (colour === ground) return;
           ground = colour;
@@ -427,6 +428,26 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
         window.addEventListener("scroll", lay, { passive: true });
         window.addEventListener("resize", lay);
         lay();
+
+        // The page of the contacts is one screen (see .is-one-screen). Where its
+        // words do not all stand in the window it moves as any other, and so it
+        // does while it is zoomed in on.
+        const words = document.querySelector<HTMLElement>(".contact:not([data-closing]) .contact__head");
+        if (words) {
+          const upright = window.matchMedia("(max-width: 47.99rem)");
+          const hold = () => {
+            const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
+            root.style.touchAction = zoomed ? "auto" : "";
+            if (zoomed) return;
+            const fits = upright.matches && words.getBoundingClientRect().bottom + window.scrollY <= window.innerHeight;
+            root.classList.toggle("is-one-screen", fits);
+            history.scrollRestoration = fits ? "manual" : "auto";
+            if (fits) window.scrollTo(0, 0);
+          };
+          for (const type of ["pageshow", "resize"]) window.addEventListener(type, hold);
+          window.visualViewport?.addEventListener("resize", hold);
+          hold();
+        }
       } else if (!stillness.matches) {
         const pin = () => {
           const last = sheets.at(-1);
