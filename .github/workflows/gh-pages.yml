@@ -13,7 +13,9 @@ on:
     # a little after 04:00 and is often revised late in the morning. None is on
     # the hour, when GitHub may start a run late or not at all (06:00 made no
     # run on 17 December 2026); 07:07 is a second try for the morning, and a
-    # run that finds nothing new in Notion asks for no English.
+    # run that finds nothing new in Notion asks for no English. These are what
+    # is left if the clock (clock.yml) stands still: it starts this workflow on
+    # time, and more often.
     - cron: "7 21 * * *"
     - cron: "7 22 * * *"
     - cron: "40 2 * * *"
@@ -74,10 +76,21 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/translate-daily.mjs
 
+      # What stands on the backs of the days' sheets. It is locked before it is
+      # written down, and the key is not here. If this step fails, the site
+      # goes up as it is, and the next run tries again.
+      - name: Lock the backs of the daily sheets
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: node scripts/sync-back.mjs
+
       - name: Commit the daily briefings
         if: github.event_name != 'push'
         run: |
-          git add -- src/data/daily public/media/daily
+          git add -- src/data/daily public/media/daily src/data/back public/back
           if git diff --cached --quiet; then
             echo "Nothing new in Notion."
             exit 0

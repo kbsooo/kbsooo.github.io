@@ -472,12 +472,13 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
         }
       } else if (!stillness.matches) {
         const pin = () => {
-          const last = sheets.at(-1);
+          const shown = sheets.filter((sheet) => sheet.offsetHeight > 0 && sheet.style.position !== "absolute");
+          const last = shown.at(-1);
           const height = window.innerHeight;
-          sheets.forEach((sheet, index) => {
+          shown.forEach((sheet, index) => {
             // The part of the window this sheet holds in.
             let room = height;
-            if (last !== undefined && sheets[index + 1] === last) {
+            if (last !== undefined && shown[index + 1] === last) {
               if (last.offsetHeight < height) room = height - last.offsetHeight;
               else if (last.hasAttribute("data-closing") && sheet.offsetHeight > height) room = 0;
             }

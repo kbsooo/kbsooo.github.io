@@ -9,6 +9,8 @@ import DailyMonths from "./DailyMonths.astro";
 import DailyText from "./DailyText.astro";
 import DailyWeek from "./DailyWeek.astro";
 import DottedName from "./DottedName.astro";
+import Loose from "./Loose.astro";
+import Turn from "./Turn.astro";
 import {
   countLine,
   englishName,
@@ -30,6 +32,9 @@ interface Props {
 
 const { day } = Astro.props;
 const parts = partsOf(day);
+// Whether the sheet has something on its back (scripts/sync-back.mjs). Then the
+// first word of the briefing's name comes loose (lib/turn.ts).
+const turns = `../data/back/${day.date}.json` in import.meta.glob("../data/back/*.json");
 // A part that has its English is set twice, each telling marked with its
 // language; a part that has none is set once, in Korean, and shown as it is.
 const english = inEnglish(day);
@@ -41,10 +46,21 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
   JSON.stringify({ ko: korean, en: inEnglish });
 ---
 
+{/* A sheet whose back was being read stays turned from day to day. */}
+{
+  turns && (
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem("side") === "back") document.documentElement.dataset.side = "back";
+      } catch {}
+    </script>
+  )
+}
+
 <section class="head">
   <DottedName text="Daily" />
   <div class="head__text">
-    <p>AI news, briefed each morning.</p>
+    <p><span data-kind>AI news</span>, briefed each morning.</p>
   </div>
 </section>
 
@@ -52,14 +68,14 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
   <DailyWeek dates={weekOf(day.date)} open={day.date} />
 </nav>
 
-<article class="sheet briefing" data-sheet data-tone={toneOf(day.date)}>
+<article class="sheet briefing" data-sheet data-side-of={turns ? "front" : undefined} data-tone={toneOf(day.date)}>
   <div class="sheet__head" id="day">
     <div class="sheet__id">
       <span class="numeral" aria-hidden="true">{shortDate(day.date)}</span>
       <div>
         <h2 class="title">
-          <span lang="ko" data-l={english ? "ko" : undefined}>{nameOf(day)}</span>
-          {english && <span data-l="en">{englishName}</span>}
+          <span lang="ko" data-l={english ? "ko" : undefined}><Loose name={nameOf(day)} on={turns} /></span>
+          {english && <span data-l="en"><Loose name={englishName} on={turns} /></span>}
         </h2>
         <p><time datetime={day.date}>{longDate(day.date)}</time></p>
       </div>
@@ -69,6 +85,41 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
       {english && <DailyLang />}
     </div>
   </div>
+
+  {/* The back: a sheet like this one, with the same head less that word. What stands on it is drawn by lib/back.ts. */}
+  {
+    turns && (
+      <script is:inline>
+        {
+          const here = document.currentScript;
+          const back = here.parentElement.cloneNode(false);
+          const head = here.previousElementSibling.cloneNode(true);
+          const title = head.querySelector(".title");
+          const make = (tag, name, ...children) => {
+            const element = Object.assign(document.createElement(tag), { className: name });
+            element.append(...children);
+            return element;
+          };
+          const letters = [...title.querySelector(".word").textContent].map((letter) => make("span", "letter", letter));
+          for (const letter of letters) letter.ariaHidden = "true";
+          for (const word of title.querySelectorAll(".word")) {
+            word.nextSibling.data = word.nextSibling.data.trim();
+            word.remove();
+          }
+          title.replaceChildren(make("button", "", ...letters, make("span", "rest", ...title.children)));
+          title.firstChild.type = "button";
+          head.removeAttribute("id");
+          head.querySelector(".briefing__aside").replaceChildren();
+          back.classList.add("back");
+          back.dataset.sideOf = "back";
+          delete back.dataset.sheet;
+          back.append(head);
+          here.parentElement.after(back);
+          if (document.documentElement.dataset.side) document.querySelector("[data-kind]").textContent = "News";
+        }
+      </script>
+    )
+  }
 
   <div class="parts">
     {
@@ -164,6 +215,8 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
     }
   </script>
 </article>
+
+{turns && <Turn />}
 
 <DailyMonths date={day.date} />
 

@@ -5,9 +5,9 @@
 // behind the wait timer of the "clock" environment, and when it wakes it does
 // two things here:
 //
-//   1. it starts the GitHub Pages workflow when the briefing is due: once
-//      after 06:00 and once after 11:40 in Korea, again an hour later while a
-//      run failed or the page of the day is not in Notion yet;
+//   1. it starts the GitHub Pages workflow when Notion is to be read: once
+//      after each of the times below, again an hour later while a run failed
+//      or the page of the day is not in Notion yet;
 //   2. it starts the next run of the Clock workflow, so the chain goes on.
 //
 //   node scripts/clock.mjs tick     a run that has waited behind the timer
@@ -30,9 +30,14 @@ export const settings = {
   publisher: "gh-pages.yml",
   clock: "clock.yml",
   branch: "main",
-  /** The two times of the Korean day after which the briefing is published. */
-  morning: 6 * hour,
-  midday: 11 * hour + 40 * minute,
+  /**
+   * The times of the Korean day after which Notion is read. The day's page is
+   * written a little after 04:00 and often revised late in the morning; what
+   * else belongs to the day is added to at about 06:20, 12:15 and 18:15. The
+   * clock wakes just after the hour, so it reads at about 06:02, 07:02, 12:02,
+   * 13:02 and 19:02.
+   */
+  times: ["06:00", "06:40", "11:40", "12:40", "18:40"],
   /** The minute of the hour at which the next run is started, so a run wakes just after the hour. */
   mark: 3 * minute,
   /** A run that wakes this long after the mark does not wait for the next one. */
@@ -40,7 +45,7 @@ export const settings = {
   /** Only a run that waited about an hour keeps to the mark; a short timer is a test. */
   hourly: 50 * minute,
   /** Runs of the publisher that this clock and the schedule may start in a day. */
-  startsADay: 8,
+  startsADay: 14,
   /** Of those, how many may be spent on asking again for a page that is not there. */
   startsForAMissingPage: 5,
   /** A run that has not finished after this long is taken to be stuck. */
@@ -64,6 +69,12 @@ export function koreanDayStart(now) {
   return Math.floor((now + korea) / day) * day - korea;
 }
 
+/** How long after midnight a time of the day like "06:40" is, in ms. */
+function sinceMidnight(time) {
+  const [hours, minutes] = time.split(":").map(Number);
+  return hours * hour + minutes * minute;
+}
+
 /** The Korean date of `now`, as YYYY-MM-DD. */
 export function koreanDate(now) {
   return new Date(now + korea).toISOString().slice(0, 10);
@@ -82,20 +93,18 @@ function koreanTime(now) {
  */
 export function publishDue(now, runs, hasToday) {
   const start = koreanDayStart(now);
-  const morning = start + settings.morning;
-  const midday = start + settings.midday;
-  if (now < morning) return null;
+  const last = settings.times.findLast((time) => now >= start + sinceMidnight(time));
+  if (!last) return null;
 
   const reading = runs.filter((run) => run.event !== "push");
   // A run that is on its way will do the work.
   if (reading.some((run) => run.status !== "completed" && now - run.created < settings.stuck)) return null;
 
-  const today = reading.filter((run) => run.created >= morning);
+  const today = reading.filter((run) => run.created >= start + sinceMidnight(settings.times[0]));
   if (today.length >= settings.startsADay) return null;
 
-  const since = now >= midday ? midday : morning;
-  const done = today.some((run) => run.created >= since && run.status === "completed" && run.conclusion === "success");
-  if (!done) return now >= midday ? "it is past 11:40 in Korea" : "it is past 06:00 in Korea";
+  const done = today.some((run) => run.created >= start + sinceMidnight(last) && run.status === "completed" && run.conclusion === "success");
+  if (!done) return `it is past ${last} in Korea`;
 
   if (!hasToday && today.length < settings.startsForAMissingPage) {
     const newest = Math.max(...today.map((run) => run.created));

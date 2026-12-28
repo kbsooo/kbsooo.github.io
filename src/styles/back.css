@@ -1,0 +1,318 @@
+/* The two sides of a day's sheet (lib/turn.ts) and what stands on the back
+   (lib/back.ts). The back is drawn in the browser, so nothing here is scoped. */
+
+:root:not([data-side="back"]) [data-side-of="back"],
+:root[data-side="back"] [data-side-of="front"],
+.back [hidden] {
+  display: none;
+}
+
+/* ── The word that comes loose ── */
+
+.word {
+  position: relative;
+}
+
+/* On its way the word is drawn on a canvas; here it leaves its place empty. */
+.word.is-away {
+  color: transparent;
+}
+
+.word canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+@media (hover: none) {
+  .word {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none;
+  }
+
+  /* A finger is larger than the word. */
+  .word::after {
+    content: "";
+    position: absolute;
+    inset: -0.7rem -0.35rem -0.7rem -0.9rem;
+  }
+}
+
+.is-holding,
+.is-holding * {
+  cursor: grabbing !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* ── The name on the back, on which the word is printed again ── */
+
+.back .title button {
+  position: relative;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A finger is larger than the name. */
+.back .title button::after {
+  content: "";
+  position: absolute;
+  inset: -0.8rem -1rem;
+}
+
+/* The letters of the word that is missing take no room; the rest of the name makes way for them. */
+.back .letter {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  opacity: 0;
+  transform-origin: 0.3em 62%;
+}
+
+.back .letter.is-printed {
+  opacity: 1;
+}
+
+.back .rest {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+/* ── Bare paper ── */
+
+/* It fills the window, as the front did. */
+.back:not(.is-written) {
+  min-height: 110vh;
+  min-height: 110lvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back__hand {
+  margin-top: clamp(1.75rem, 3.4vw, 3.25rem);
+}
+
+/* What is written on the paper: no field is seen, only the caret and the dots. */
+.back__hand input {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  caret-color: currentColor;
+  font: inherit;
+  /* The dots are as large as those the titles are printed in. */
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1;
+  transition: opacity 0.2s ease;
+}
+
+.back__hand.is-tried input {
+  opacity: 0.35;
+}
+
+/* A browser that fills it in would paint it in a colour of its own. */
+.back__hand input:autofill {
+  -webkit-text-fill-color: currentColor;
+  transition: background-color 99999s;
+}
+
+/* ── What stands on it ── */
+
+.back__names {
+  display: flex;
+  margin: -0.6rem -0.55rem;
+}
+
+.back__names button {
+  padding: 0.6rem 0.55rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.back__names button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.back__names button[aria-pressed="true"] {
+  font-weight: 900;
+}
+
+.back__paper {
+  margin-top: clamp(1.75rem, 3.4vw, 3.25rem);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.back__edition + .back__edition {
+  margin-top: clamp(3rem, 6vw, 6rem);
+}
+
+.back__time {
+  margin: 0 0 clamp(1.25rem, 2vw, 2rem);
+  font-family: var(--font-narrow);
+  font-size: clamp(3rem, 5.4vw, 5.25rem);
+  font-weight: 200;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+}
+
+.back__part + .back__part {
+  margin-top: clamp(2.5rem, 4.6vw, 4.5rem);
+}
+
+.back__name {
+  margin: 0 0 1.1rem;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.back__pieces {
+  display: grid;
+  gap: clamp(2.25rem, 4.6vw, 4.5rem);
+}
+
+/* The text takes the wide column and the pictures the narrow one, as on the front. */
+.back__pieces .back__piece {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: start;
+  gap: clamp(0.6rem, 0.9vw, 0.85rem) var(--gutter);
+}
+
+.back__title,
+.back__source,
+.back__text {
+  grid-column: 1;
+}
+
+.back__title {
+  max-width: 25em;
+  margin: 0;
+  font-size: clamp(1.3125rem, 2.15vw, 2.0625rem);
+  font-weight: 700;
+  line-height: 1.27;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.back__source {
+  font-size: 0.9375rem;
+}
+
+.back__pictures {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  gap: 1rem;
+}
+
+.back__text {
+  max-width: 41em;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.78;
+  white-space: pre-line;
+}
+
+.back__text > * + * {
+  margin-top: 0.95em;
+}
+
+.back__text li + li {
+  margin-top: 0.4em;
+}
+
+.back__text h6 {
+  margin-bottom: 0;
+  font-size: 1em;
+  font-weight: 800;
+}
+
+.back__text ol.numbered {
+  padding-left: 1.6em;
+  list-style: decimal;
+}
+
+.back__text blockquote {
+  margin-inline: 0;
+  padding-left: 1em;
+  border-left: 3px solid currentColor;
+}
+
+/* Short pieces stand side by side. */
+.back__side-by-side {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: clamp(2rem, 2.8vw, 2.75rem) var(--gutter);
+}
+
+.back__side-by-side .back__title {
+  margin-bottom: 0.45rem;
+  font-size: clamp(1.1875rem, 1.45vw, 1.375rem);
+  line-height: 1.32;
+}
+
+.back__side-by-side .back__text {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.back__pictures figure {
+  margin: 0;
+}
+
+/* A picture hangs like a plate, grey until it is lit. */
+.back__plate {
+  display: block;
+  width: 100%;
+  background: var(--paper);
+  filter: var(--plate-unlit);
+  transition: filter 0.45s ease;
+}
+
+.back__plate:hover,
+.back__plate:focus-visible,
+.back__plate.is-lit {
+  filter: none;
+}
+
+.back__plate:focus-visible {
+  outline: 3px solid var(--on-field);
+  outline-offset: 3px;
+}
+
+.back__plate img {
+  width: 100%;
+}
+
+.back__pictures figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 47.99rem) {
+  .back__pieces .back__piece {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .back__title,
+  .back__source,
+  .back__text,
+  .back__pictures {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .back__pieces {
+    gap: 4rem;
+  }
+}

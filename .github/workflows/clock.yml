@@ -10,7 +10,7 @@ name: Clock
 # A run of this workflow waits behind the wait timer of the "clock" environment
 # (59 minutes; it is set in the repository settings, not in this file). When it
 # wakes it starts the next run of this workflow, and it starts the GitHub Pages
-# workflow when the briefing is due: once after 06:00 and once after 11:40 in
+# workflow when Notion is to be read: five times a day, from 06:00 to 19:00 in
 # Korea. What is due is decided in scripts/clock.mjs.
 #
 # To stop it, disable this workflow: Actions, Clock, Disable workflow.

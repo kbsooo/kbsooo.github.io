@@ -1,7 +1,6 @@
 ---
-// A line of a briefing: runs of text with their marks. What is written here
-// comes from Notion unread, so it is set as text, and a link is followed only
-// to an ordinary web address.
+// A line of a briefing: runs of text with their marks, set as text (lib/line.ts).
+import { joint, parted, web } from "../lib/line";
 import type { Run } from "../lib/daily";
 
 interface Props {
@@ -9,14 +8,6 @@ interface Props {
 }
 
 const { runs } = Astro.props;
-const web = (href?: string) => (href && /^https?:\/\//i.test(href) ? href : undefined);
-
-// A particle stays with its word: "47%는", "(34%)가". After such a sign a line may
-// end, `keep-all` or not, so the sign and the syllable after it are held together.
-// Where the sign ends a link and the particle is outside it, a word joiner stands
-// between them.
-const joint = /([%°℃)\]」』》〉’”?!][가-힣])/;
-const parted = (run: Run, next?: Run) => next !== undefined && joint.test(run.text.slice(-1) + next.text.slice(0, 1));
 ---
 
 {

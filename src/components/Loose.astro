@@ -1,0 +1,13 @@
+---
+// A name whose first word comes loose from the sheet (lib/turn.ts).
+interface Props {
+  name: string;
+  on: boolean;
+}
+
+const { name, on } = Astro.props;
+const end = name.indexOf(" ");
+---
+
+{/* prettier-ignore */}
+{on ? <><span class="word">{name.slice(0, end)}</span>{name.slice(end)}</> : name}
