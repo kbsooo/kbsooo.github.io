@@ -86,7 +86,7 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
     </div>
   </div>
 
-  {/* The back: a sheet like this one, with the same head less that word. What stands on it is drawn by lib/back.ts. */}
+  {/* The back: a sheet like this one, with the same head; but the place of that word is empty, and a press on it leads back. What stands on it is drawn by lib/back.ts. */}
   {
     turns && (
       <script is:inline>
@@ -100,14 +100,9 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
             element.append(...children);
             return element;
           };
-          const letters = [...title.querySelector(".word").textContent].map((letter) => make("span", "letter", letter));
-          for (const letter of letters) letter.ariaHidden = "true";
           for (const word of title.querySelectorAll(".word")) {
-            word.nextSibling.data = word.nextSibling.data.trim();
-            word.remove();
+            word.replaceWith(Object.assign(make("button", "word is-away", word.textContent), { type: "button" }));
           }
-          title.replaceChildren(make("button", "", ...letters, make("span", "rest", ...title.children)));
-          title.firstChild.type = "button";
           head.removeAttribute("id");
           head.querySelector(".briefing__aside").replaceChildren();
           back.classList.add("back");

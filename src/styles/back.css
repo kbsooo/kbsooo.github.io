@@ -13,8 +13,10 @@
   position: relative;
 }
 
-/* On its way the word is drawn on a canvas; here it leaves its place empty. */
-.word.is-away {
+/* On its way the word is drawn on a canvas; here it leaves its place empty. On
+   the back that place is a button, and the word is drawn as it returns. */
+.word.is-away,
+.back .word {
   color: transparent;
 }
 
@@ -46,41 +48,14 @@
   user-select: none !important;
 }
 
-/* ── The name on the back, on which the word is printed again ── */
+/* ── Its empty place on the back ── */
 
-.back .title button {
-  position: relative;
-  font: inherit;
+.back .word {
   letter-spacing: inherit;
-  text-align: left;
-  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-}
-
-/* A finger is larger than the name. */
-.back .title button::after {
-  content: "";
-  position: absolute;
-  inset: -0.8rem -1rem;
-}
-
-/* The letters of the word that is missing take no room; the rest of the name makes way for them. */
-.back .letter {
-  position: relative;
-  display: inline-block;
-  width: 0;
-  opacity: 0;
-  transform-origin: 0.3em 62%;
-}
-
-.back .letter.is-printed {
-  opacity: 1;
-}
-
-.back .rest {
-  display: inline-block;
-  transition: transform 0.24s cubic-bezier(0.3, 1.7, 0.5, 1);
 }
 
 /* ── Bare paper ── */
