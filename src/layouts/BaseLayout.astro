@@ -19,9 +19,22 @@ interface Props {
   awaits?: string;
   /** The page opens on Korean text, so the Korean type is asked for ahead of it. */
   korean?: boolean;
+  /** The icon on the browser's tab: the name, unless the page has one of its own (see src/lib/icon.ts). */
+  icon?: string;
 }
 
-const { title = site.brand, description = site.bio, contact = true, awaits = "named", korean = false } = Astro.props;
+const {
+  title = site.brand,
+  description = site.bio,
+  contact = true,
+  awaits = "named",
+  korean = false,
+  icon = "/icons/kbsoo.ico",
+} = Astro.props;
+
+// Where the page and its picture are, in full: whoever shows a link to the page asks for them from elsewhere.
+const address = new URL(Astro.url.pathname, Astro.site).href;
+const picture = new URL("/shared-link.png", Astro.site).href;
 
 const nav = [
   { href: "/about/", label: "About" },
@@ -43,9 +56,18 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:url" content={address} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, over a steam train crossing a bridge, all in halftone dots.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/x-icon" href={icon} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
     <style is:inline>
       /* Moving between pages: the bar holds still and the page below it
