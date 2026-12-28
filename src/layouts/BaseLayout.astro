@@ -1,10 +1,12 @@
 ---
 import "@fontsource-variable/sofia-sans";
 import "@fontsource-variable/sofia-sans-extra-condensed";
+import "../styles/narrow.css";
 import "../styles/hangul.css";
 import "../styles/global.css";
 import ContactSheet from "../components/ContactSheet.astro";
 import Lightbox from "../components/Lightbox.astro";
+import latin from "@fontsource-variable/sofia-sans/files/sofia-sans-latin-wght-normal.woff2?url";
 import hangulBold from "../assets/fonts/kakao-big-sans/kakao-big-sans-700.woff2?url";
 import hangulRegular from "../assets/fonts/kakao-big-sans/kakao-big-sans-400.woff2?url";
 import { site } from "../data/site";
@@ -66,6 +68,8 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${site.name}, over a steam train crossing a bridge, all in halftone dots.`} />
     <meta name="twitter:card" content="summary_large_image" />
+    {/* The type of the bar and the text, asked for now and not when the text is laid out: the first frame then has it. */}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={latin} />
     <link rel="icon" type="image/x-icon" href={icon} />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>

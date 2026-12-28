@@ -1,0 +1,21 @@
+/*
+  Sofia Sans Extra Condensed, for the names of the pages, the days and the other
+  large figures: its letters and figures alone (cut with fontTools from
+  @fontsource-variable/sofia-sans-extra-condensed 5.3.0).
+
+  The cut is carried inside the style sheet, which a page is not shown without. A
+  file of its own can come later than the first frame, because a browser asks
+  after it anew ten minutes after it was fetched. Until the answer came, a day
+  that had been pressed opened in the system's heavy figures, which are twice as
+  wide. The full face stands next in --font-narrow and is fetched only for a
+  character that the cut lacks.
+
+  SIL Open Font License 1.1: see src/assets/fonts/sofia-sans-extra-condensed/OFL.txt.
+*/
+
+@font-face {
+  font-family: "Sofia Sans Extra Condensed Cut";
+  font-weight: 1 1000;
+  font-display: block;
+  src: url("../assets/fonts/sofia-sans-extra-condensed/sofia-sans-extra-condensed-cut.woff2?inline") format("woff2");
+}

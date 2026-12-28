@@ -131,7 +131,7 @@ const { text } = Astro.props;
 
       // The canvas must draw with the very face the page has laid out, or the
       // letters would not fall where the page put them.
-      await document.fonts.load(font, text);
+      await document.fonts.load(`${style.fontWeight} 1em ${style.fontFamily.split(",")[0]}`, text);
 
       // Where the page put each letter, measured from the heading's corner.
       const origin = heading.getBoundingClientRect();

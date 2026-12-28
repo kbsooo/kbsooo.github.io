@@ -28,7 +28,7 @@
   /* Sofia Sans for reading; its extra condensed cut for the very large lines
      and the figures. Korean is set in Kakao Big Sans (see hangul.css). */
   --font: "Sofia Sans Variable", "Kakao Big Sans", "Kakao Big Sans Rest", system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-narrow: "Sofia Sans Extra Condensed Variable", var(--font);
+  --font-narrow: "Sofia Sans Extra Condensed Cut", "Sofia Sans Extra Condensed Variable", var(--font);
 
   color-scheme: light;
 }
