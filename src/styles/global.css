@@ -96,7 +96,7 @@ img::selection {
   background: rgb(255 255 255 / 30%);
 }
 
-/* The dots of a heading and the scene stay as they are. */
+/* The dots of the scene stay as they are. */
 canvas::selection {
   background: transparent;
 }
@@ -288,12 +288,6 @@ button {
   .is-renamed .head__text {
     animation: 0.32s ease 0.24s both words-come;
   }
-
-  /* The name stands in its dots by the time the cut comes to it. */
-  :root.is-opening [data-dotted],
-  :root.is-opening [data-dotted] canvas {
-    transition: none;
-  }
 }
 
 @keyframes words-come {
@@ -462,9 +456,12 @@ button {
   }
 }
 
-/* ── Page head: one very large line on the wall, a short text beside it ── */
+/* ── Page head: one very large line on the wall, a short text beside it ──
+   While the heading of another page passes into this one (DottedName), it can
+   reach lower than this one: it lies under the text and ends at the sheet. */
 
 .head {
+  overflow: clip;
   display: grid;
   grid-template-columns: var(--columns);
   align-items: end;
@@ -473,6 +470,7 @@ button {
 }
 
 .head__text {
+  position: relative;
   max-width: 34ch;
 }
 
