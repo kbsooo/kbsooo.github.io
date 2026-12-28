@@ -38,8 +38,9 @@ const {
 const address = new URL(Astro.url.pathname, Astro.site).href;
 const picture = new URL("/shared-link.png", Astro.site).href;
 
+// The heading of a page is what the bar calls it, but on About it is the name.
 const nav = [
-  { href: "/about/", label: "About" },
+  { href: "/about/", label: "About", heading: site.name },
   { href: "/research/", label: "Research" },
   { href: "/daily/", label: "Daily" },
   { href: "/contact/", label: "Contact" },
@@ -207,14 +208,14 @@ const isCurrent = (href: string) => currentPath === trimSlash(href) || currentPa
   </head>
   <body>
     <header class="topbar">
-      <a class="topbar__brand" href="/">{site.brand}</a>
+      <a class="topbar__brand" href="/" data-heading={site.name}>{site.brand}</a>
       <nav class="topbar__nav" aria-label="Pages">
         {
           // A name is set as its first letter and the rest of the word: on a
           // phone the rest is folded away (see global.css).
-          nav.map(({ href, label }) => (
+          nav.map(({ href, label, heading = label }) => (
             // prettier-ignore
-            <a href={href} aria-label={label} aria-current={isCurrent(href) ? "page" : undefined}><span>{label.slice(0, 1)}</span><span class="topbar__rest">{label.slice(1)}</span></a>
+            <a href={href} data-heading={heading} aria-label={label} aria-current={isCurrent(href) ? "page" : undefined}><span>{label.slice(0, 1)}</span><span class="topbar__rest">{label.slice(1)}</span></a>
           ))
         }
         <button type="button" class="topbar__theme" data-theme-toggle>

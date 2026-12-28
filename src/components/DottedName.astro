@@ -1,14 +1,16 @@
 ---
 // The heading of a page: the name on the first page and About, the title on the
-// others. It stands in type. When a page is opened from the head of another one,
-// the heading of that one comes apart into dots, the dots swell or shrink where
-// they are until they print the new heading, and close into its letters.
-// Meanwhile the sheets of the new page come down from under it.
+// others. It stands in type. From one page to the next it changes as what stands
+// on a day's sheet does (lib/turn.ts): it sinks into dots, these become the dots
+// of the next heading, and out of them that one comes clear.
 //
-// The page that is opened plays the whole of it. The last heading stands in it
-// once more, just where it stood, and a canvas in the colour of the wall lies on
-// both headings. The dots are on the canvas, and the letters are seen through
-// round holes in it: so the film begins and ends with the type itself.
+// It sinks in the page that is left, as soon as another one is pressed in the
+// bar, and the page is left when all of it is in dots. The next page begins with
+// the same dots. A page that is opened in another way, as with the Back button,
+// lets the last heading stand in it once more, and sink there.
+//
+// A canvas lies on the letters. It holds the dots, and under them paper in the
+// colour of the wall, which comes and goes with them.
 interface Props {
   text: string;
 }
@@ -47,24 +49,47 @@ const { text } = Astro.props;
     const heading = document.currentScript.previousElementSibling;
     const name = heading.textContent;
     const head = heading.parentElement;
+    const bar = document.querySelector(".topbar");
     const root = document.documentElement;
 
-    // The film, in milliseconds. The letters come apart, their dots turn into the
-    // next ones, and these close. The last column of dots begins so much later
-    // than the first, and the places of one column not quite together. The dots
-    // turn for as long as both take, so that all of the last heading is in dots
-    // before the first of the next one closes.
-    const [APART, ALONG, UNEVEN, CLOSE] = [200, 170, 70, 220];
-    const TURN = ALONG + UNEVEN;
-    // The distance between two dots: a share of the type's size, but never so
-    // small that a dot stops being one, nor so large that the letters fall apart.
-    const pitchFor = (type) => Math.min(6.2, Math.max(3.2, type / 31));
-    // The largest dot, and a hole that shows the whole of a place, by that distance.
-    const [LARGEST, WHOLE] = [0.96, 1.5];
-    // A place the letters cover less than this gets no dot.
-    const LEAST = 0.06;
+    // The film, in milliseconds. A place of the heading sinks into its dot. Then
+    // the dot changes, and before it is done the place begins to come clear. The
+    // places have their turns: the last one begins so much later than the first.
+    const [SINKS, SINKING] = [120, 180];
+    const SUNK = SINKS + SINKING;
+    const [CHANGES, CHANGING, CLEARS, CLEARING] = [150, 200, 160, 250];
+    const OVER = SUNK + CHANGES + CLEARS + CLEARING;
+    // A page that has not come after this long will hardly come.
+    const PATIENCE = 6000;
+    // The distance between two dots, in sizes of the type: so far apart that the
+    // letters are lost in them. In finer dots the mixture of the two headings, on
+    // the way from one to the other, would be read as a word.
+    const PITCH = 0.1;
     // Samples along each side of a dot's place.
     const FINE = 4;
+
+    const eased = (share) => {
+      const part = Math.min(1, Math.max(0, share));
+      return part * part * (3 - 2 * part);
+    };
+    const mix = (one, other, share) => one + (other - one) * share;
+    // Each page has its own chance, and lends it to the next one.
+    const seed = Math.random();
+    /** When a place has its turn, from 0 to 1: in patches of about a letter. Given in sizes of the type. */
+    const turnOf = (x, y, seed) => {
+      const [left, top] = [Math.floor(x / 0.55), Math.floor(y / 0.55)];
+      const [across, down] = [eased(x / 0.55 - left), eased(y / 0.55 - top)];
+      const chance = (x, y) => {
+        const wild = Math.sin(x * 127.1 + y * 311.7 + seed * 1000) * 43758.5453;
+        return wild - Math.floor(wild);
+      };
+      const patch = mix(
+        mix(chance(left, top), chance(left + 1, top), across),
+        mix(chance(left, top + 1), chance(left + 1, top + 1), across),
+        down,
+      );
+      return Math.min(1, Math.max(0, 1.5 * patch - 0.25));
+    };
 
     /** Where the page has put a letter. */
     const boxOf = (text, index) => {
@@ -74,24 +99,45 @@ const { text } = Astro.props;
       return range.getBoundingClientRect();
     };
 
-    // What ends the film that is played now.
-    let stop = () => {};
+    /** Pass the weight in the bar to the page that is pressed, or back to this one. */
+    const weigh = (page = null) => {
+      bar.querySelector(".topbar__nav").classList.toggle("is-leaving", page !== null);
+      for (const name of bar.querySelectorAll(".topbar__nav a")) name.classList.toggle("is-open", name === page);
+    };
 
-    /** Let the heading of the last page pass into this one, as soon as "begins" has come. */
-    const pass = (last, begins) => {
-      const before = document.createElement("span");
+    /** Ends the film that is played now. */
+    let stop = null;
+    /** The page is being left, and for how long the heading has been sinking for the next one. */
+    let leaves = false;
+    let going = 0;
+
+    /**
+     * Let the heading of the last page change into this one, from where that page
+     * has left off, as soon as "begins" has come. Without a last page there is
+     * only this heading, which can sink.
+     */
+    const play = (last = null, begins = Promise.resolve()) => {
+      stop?.();
       const canvas = document.createElement("canvas");
-      let request = 0;
+      let before = last && document.createElement("span");
+      // A page of an earlier version, kept by the browser, does not tell how far.
+      let played = last ? (last.sunk ?? 0) : OVER;
+      let since, request, patience;
       stop = () => {
         cancelAnimationFrame(request);
-        before.remove();
+        clearTimeout(patience);
+        before?.remove();
         canvas.remove();
         heading.classList.remove("is-passing");
-        stop = () => {};
+        if (leaves) weigh();
+        stop = null;
+        leaves = false;
+        going = 0;
       };
 
       const { fontWeight, fontSize, fontFamily } = getComputedStyle(heading);
-      const pitch = pitchFor(parseFloat(fontSize));
+      const type = parseFloat(fontSize);
+      const pitch = PITCH * type;
       const scale = Math.min(3, window.devicePixelRatio || 1);
       const corner = heading.getBoundingClientRect();
       const lay = (element, left, top) => {
@@ -104,34 +150,41 @@ const { text } = Astro.props;
         Object.assign(canvas, { width: Math.ceil(width), height: Math.ceil(height) });
         return canvas.getContext("2d", options);
       };
-
-      before.textContent = last.lines;
-      lay(before, last.left, last.top);
-      heading.classList.add("is-passing");
+      if (before) {
+        before.textContent = last.lines;
+        lay(before, last.left, last.top);
+        heading.classList.add("is-passing");
+      }
 
       /** The letters of a heading, each with the line it stands on and the room its ink takes. */
       const pen = sheet(document.createElement("canvas"), 1, 1);
       const font = `${fontWeight} ${fontSize} ${fontFamily}`;
       pen.font = font;
-      const lettersOf = (text) =>
-        Array.from(text.data, (letter, index) => {
-          const { left, right, top } = boxOf(text, index);
+      const headings = [before ?? heading, heading].map(({ firstChild }) =>
+        Array.from(firstChild.data, (letter, index) => {
+          const { left, right, top } = boxOf(firstChild, index);
           const { fontBoundingBoxAscent, actualBoundingBoxAscent, actualBoundingBoxDescent } = pen.measureText(letter);
           const line = top + fontBoundingBoxAscent;
           return { letter, left, right, line, top: line - actualBoundingBoxAscent, bottom: line + actualBoundingBoxDescent };
-        }).filter(({ letter }) => letter.trim());
-      const headings = [before, heading].map(({ firstChild }) => lettersOf(firstChild));
+        }).filter(({ letter }) => letter.trim()),
+      );
 
-      // The field of dots: both headings and one place around them. It begins at
-      // a whole pixel of the screen, or the dots would be blurred.
+      // The field of dots: both headings and one place around them. Its places
+      // are counted from the corner of the last heading, so they are the same on
+      // both pages.
       const every = headings.flat();
-      const from = (side) => Math.floor((Math.min(...every.map((letter) => letter[side])) - pitch) * scale) / scale;
-      const to = (side) => Math.max(...every.map((letter) => letter[side])) + pitch;
-      const [left, top] = [from("left"), from("top")];
-      const columns = Math.ceil((to("right") - left) / pitch);
-      const rows = Math.ceil((to("bottom") - top) / pitch);
+      const from = (corner, side) => Math.floor((Math.min(...every.map((letter) => letter[side])) - corner) / pitch) - 1;
+      const to = (corner, side) => Math.ceil((Math.max(...every.map((letter) => letter[side])) - corner) / pitch) + 1;
+      const { left: x, top: y } = last ?? corner;
+      const [first, over] = [from(x, "left"), from(y, "top")];
+      const [columns, rows] = [to(x, "right") - first, to(y, "bottom") - over];
+      const [left, top] = [x + first * pitch, y + over * pitch];
+      const [width, height] = [columns * pitch, rows * pitch];
+      const turns = Float32Array.from({ length: columns * rows }, (_, place) =>
+        turnOf(((place % columns) + first) * PITCH, (Math.floor(place / columns) + over) * PITCH, last?.seed ?? seed),
+      );
 
-      /** The dot of each place. Its area, not its width, follows how much of the place the letters cover. */
+      /** How large the dot of each place is, by the distance of two dots. Its area, not its width, follows how much of the place the letters cover. */
       const dotsOf = (letters) => {
         // They are drawn small, a few samples to each place.
         const samples = sheet(document.createElement("canvas"), columns * FINE, rows * FINE, { willReadFrequently: true });
@@ -140,83 +193,128 @@ const { text } = Astro.props;
         samples.font = font;
         for (const { letter, left, line } of letters) samples.fillText(letter, left, line);
         const { data } = samples.getImageData(0, 0, columns * FINE, rows * FINE);
-        return Float32Array.from({ length: columns * rows }, (_, place) => {
+        return turns.map((_, place) => {
           const [x, y] = [(place % columns) * FINE, Math.floor(place / columns) * FINE];
           let covered = 0;
           for (let j = 0; j < FINE; j++) {
             for (let i = 0; i < FINE; i++) covered += data[((y + j) * columns * FINE + x + i) * 4 + 3];
           }
-          const cover = covered / (255 * FINE * FINE);
-          return cover < LEAST ? 0 : 0.5 * pitch * LARGEST * Math.sqrt(cover);
+          return Math.min(1, 2 * Math.sqrt(covered / 255 / FINE ** 2 / Math.PI));
         });
       };
       const [old, own] = headings.map(dotsOf);
 
-      const film = sheet(canvas, columns * pitch * scale, rows * pitch * scale);
+      // The canvas begins on a whole pixel of the screen, or it would be blurred.
+      const [edge, brim] = [left, top].map((side) => Math.floor(side * scale) / scale);
+      const film = sheet(canvas, (left - edge + width) * scale, (top - brim + height) * scale);
       canvas.style.width = `${canvas.width / scale}px`;
       canvas.style.height = `${canvas.height / scale}px`;
       film.scale(scale, scale);
+      film.translate(left - edge, top - brim);
+      // How much of the paper lies over each place. Drawn larger, it has soft edges.
+      const paper = sheet(document.createElement("canvas"), columns, rows);
+      const thickness = paper.createImageData(columns, rows);
 
-      // When each place begins, and how far it is in one part of the film.
-      const start = Float32Array.from(old, (_, place) => (ALONG * (place % columns)) / columns + UNEVEN * Math.random());
-      const shareOf = (now, place, from, long) => {
-        const share = Math.min(1, Math.max(0, (now - from - start[place]) / long));
-        return share * share * (3 - 2 * share);
-      };
-      const circle = (path, place, radius) => {
-        const x = ((place % columns) + 0.5) * pitch;
-        const y = (Math.floor(place / columns) + 0.5) * pitch;
-        path.moveTo(x + radius, y);
-        path.arc(x, y, radius, 0, Math.PI * 2);
-      };
-
-      const draw = (now) => {
-        const closing = now >= APART + TURN;
-        if (closing) {
+      const draw = () => {
+        if (before && played >= SUNK) {
           before.remove();
+          before = null;
           heading.classList.remove("is-passing");
         }
-        const holes = new Path2D();
         const dots = new Path2D();
-        for (let place = 0; place < start.length; place++) {
-          const dot = old[place] + (own[place] - old[place]) * shareOf(now, place, APART, TURN);
-          // A place opens from its dot to the whole of it, or closes down to the dot.
-          const open = closing ? shareOf(now, place, APART + TURN, CLOSE) : 1 - shareOf(now, place, 0, APART);
-          if (open > 0) circle(holes, place, dot + (0.5 * pitch * WHOLE - dot) * open);
-          if (open < 1 && dot > 0) circle(dots, place, dot * (1 - open));
+        for (let place = 0; place < turns.length; place++) {
+          const turn = turns[place];
+          const sunk = (time) => eased((time - turn * SINKS) / SINKING);
+          const changes = SUNK + turn * CHANGES;
+          const clear = eased((played - changes - CLEARS) / CLEARING);
+          // It can be sinking again before it has come clear.
+          const lies = Math.max(sunk(played) * (1 - clear), sunk(going));
+          thickness.data[place * 4 + 3] = 255 * lies;
+          const dot = 0.5 * pitch * lies * mix(old[place], own[place], eased((played - changes) / CHANGING));
+          if (dot < 0.1) continue;
+          const [x, y] = [((place % columns) + 0.5) * pitch, (Math.floor(place / columns) + 0.5) * pitch];
+          dots.moveTo(x + dot, y);
+          dots.arc(x, y, dot, 0, Math.PI * 2);
         }
+        paper.putImageData(thickness, 0, 0);
         // The colours are asked for each time: the theme can change meanwhile.
         const style = getComputedStyle(canvas);
-        film.clearRect(0, 0, columns * pitch + 1, rows * pitch + 1);
+        film.clearRect(-1, -1, width + 2, height + 2);
         film.fillStyle = style.getPropertyValue("--wall");
-        film.fillRect(0, 0, columns * pitch, rows * pitch);
-        film.globalCompositeOperation = "destination-out";
-        film.fill(holes);
+        film.fillRect(0, 0, width, height);
+        film.globalCompositeOperation = "destination-in";
+        film.drawImage(paper.canvas, 0, 0, width, height);
         film.globalCompositeOperation = "source-over";
         film.fillStyle = style.color;
         film.fill(dots);
       };
 
-      lay(canvas, left, top);
-      draw(0);
+      lay(canvas, edge, brim);
+      draw();
       const wide = heading.clientWidth;
-      let begun;
       const step = (now) => {
-        begun ??= now;
-        const over = now - begun >= APART + TURN + CLOSE + ALONG + UNEVEN;
-        if (over || heading.clientWidth !== wide) return stop();
-        draw(now - begun);
-        request = requestAnimationFrame(step);
+        // A frame that was long in coming does not make the film jump.
+        const gap = Math.min(40, now - (since ?? now));
+        since = now;
+        // The sheet of this page is opening already while the last heading still
+        // sinks here, so that goes twice as fast.
+        played = Math.min(OVER, played + (before ? 2 * gap : gap));
+        if (leaves) going = Math.min(SUNK, going + gap);
+        if (heading.clientWidth !== wide || (played === OVER && !leaves)) return stop?.();
+        draw();
+        if (played < OVER || going < SUNK) request = requestAnimationFrame(step);
+        else patience = setTimeout(() => stop?.(), PATIENCE);
       };
       const go = () => {
-        request = requestAnimationFrame(step);
+        if (canvas.isConnected) request = requestAnimationFrame(step);
       };
       begins.then(go, go);
     };
 
+    /**
+     * Whether one page passes into the next: from its head, if the visitor likes
+     * to see things move, and only where the browser lets pages do so. It does
+     * not where it has shown the way itself, as when a page is swiped back on a
+     * phone.
+     */
+    const passes = (place) =>
+      "onpagereveal" in window && place < bar.offsetHeight && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /** In the visitor's own colours the heading is left alone. */
+    const recoloured = () => matchMedia("(forced-colors: active)").matches;
+
+    // A page with another heading is pressed in the bar: this one sinks, and then
+    // the page is left. The next one is asked for at once, to be there by then,
+    // and in the bar the weight passes to it. Another one can be pressed
+    // meanwhile, and is opened instead.
+    let next;
+    let leaving = null;
+    const leave = () => {
+      leaving = null;
+      location.href = next;
+    };
+    bar.addEventListener("click", (event) => {
+      const page = event.target.closest("a");
+      if (!page || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      // On a phone the bar leaves the page by itself, once the word is unfolded.
+      const alone = !event.defaultPrevented;
+      if (!leaves) {
+        if (page.dataset.heading === name || !passes(scrollY) || recoloured()) return;
+        if (!stop) play();
+        leaves = true;
+        fetch(page.href).catch(() => {});
+        if (alone) leaving = setTimeout(leave, SUNK);
+      }
+      if (!alone) return;
+      weigh(page);
+      // Once the page is on its way out, the browser follows a press by itself.
+      if (leaving === null) return;
+      event.preventDefault();
+      next = page.href;
+    });
+
     // For the next page: the heading in its lines, where it stands in the window,
-    // how far down this page is, and where in the window its head ends and the
-    // words beside the name begin.
+    // for how long it has been sinking, how far down this page is, and where in
+    // the window its head ends and the words beside the name begin.
     // A page that is shown again by the Back button can be there before this one is
     // hidden, so the note is written as this one begins to go.
     addEventListener("onpageswap" in window ? "pageswap" : "pagehide", () => {
@@ -227,7 +325,7 @@ const { text } = Astro.props;
       const type = getComputedStyle(heading).fontSize;
       const end = head.getBoundingClientRect().bottom;
       const words = head.querySelector(".head__text")?.getBoundingClientRect().top;
-      const note = { name, lines, left, top, type, window: innerWidth, place: scrollY, end, words, at: Date.now() };
+      const note = { name, lines, left, top, type, sunk: going, seed, window: innerWidth, place: scrollY, end, words, at: Date.now() };
       try {
         sessionStorage.setItem("last-name", JSON.stringify(note));
       } catch {
@@ -235,9 +333,16 @@ const { text } = Astro.props;
       }
     });
 
+    // It is kept with its heading in type, as it is shown again.
+    addEventListener("pagehide", () => {
+      clearTimeout(leaving);
+      leaving = null;
+      stop?.();
+    });
+
     /** Open the page from under the heading, if it was opened from the head of the last one. */
     const begin = (anew) => {
-      stop();
+      stop?.();
       let last = null;
       let day = null;
       try {
@@ -247,17 +352,13 @@ const { text } = Astro.props;
       } catch {}
       // That page was left a moment ago, from its head, by anything but the press
       // on a day, which opens in its own way; and its heading was as large.
-      const passes =
+      const follows =
         last !== null &&
         day === null &&
         Date.now() - last.at < 4000 &&
         last.window === innerWidth &&
-        last.type === getComputedStyle(heading).fontSize &&
-        last.place < document.querySelector(".topbar").offsetHeight &&
-        !matchMedia("(prefers-reduced-motion: reduce)").matches;
-      // Only where the browser lets one page pass into the next. It does not where
-      // it has shown the way itself, as when a page is swiped back on a phone.
-      if (!passes || !("onpagereveal" in window)) return;
+        last.type === getComputedStyle(heading).fontSize;
+      if (!follows || !passes(last.place)) return;
 
       // The type is asked for now: the dots are read from it when the page is shown.
       const { fontWeight, fontFamily } = getComputedStyle(heading);
@@ -272,12 +373,12 @@ const { text } = Astro.props;
           if (last.name !== name) {
             root.classList.add("is-renamed");
             viewTransition.finished.finally(() => root.classList.remove("is-renamed"));
-            // Without the type, or in the visitor's own colours, the new heading
-            // stands there from the first, as it does if anything goes wrong.
+            // Without the type the new heading stands there from the first, as it
+            // does if anything goes wrong.
             try {
-              if (document.fonts.check(face, last.name) && !matchMedia("(forced-colors: active)").matches) pass(last, viewTransition.ready);
+              if (document.fonts.check(face, last.name) && !recoloured()) play(last, viewTransition.ready);
             } catch {
-              stop();
+              stop?.();
             }
           }
           const line = Math.floor(Math.min(last.end, head.getBoundingClientRect().bottom));

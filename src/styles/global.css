@@ -424,8 +424,14 @@ button {
   text-decoration: underline;
 }
 
+/* The page the visitor is on has the weight, until another one is pressed. */
+.topbar__nav a.is-open,
 .topbar__nav a[aria-current="page"] {
   font-weight: 800;
+}
+
+.topbar__nav.is-leaving a[aria-current="page"]:not(.is-open) {
+  font-weight: 500;
 }
 
 /* The switch of the theme is a dot of ink: black on the white wall, white on
@@ -451,6 +457,10 @@ button {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .topbar__nav a {
+    transition: font-weight 0.26s ease;
+  }
+
   .topbar__dot {
     transition: transform 0.2s ease;
   }
@@ -472,6 +482,14 @@ button {
 .head__text {
   position: relative;
   max-width: 34ch;
+}
+
+/* Words that are taller than the name beside them reach into the room above it
+   before they push it down: it stands at the same height on every page. */
+@media (min-width: 48rem) {
+  .head__text {
+    margin-top: -2.5rem;
+  }
 }
 
 /* ── Sheet: a full-width field of one colour that the plates hang on ── */
@@ -603,14 +621,6 @@ main > .sheet:last-child {
   .topbar__nav a:focus-visible .topbar__rest {
     max-width: var(--rest, 6em);
   }
-
-  .topbar__nav a.is-open {
-    font-weight: 800;
-  }
-
-  .topbar__nav.is-leaving a[aria-current="page"]:not(.is-open) {
-    font-weight: 500;
-  }
 }
 
 /* Under a pointer, in a narrow window, a letter shows its word. */
@@ -623,9 +633,5 @@ main > .sheet:last-child {
 @media (max-width: 29.99rem) and (prefers-reduced-motion: no-preference) {
   .topbar__rest {
     transition: max-width 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .topbar__nav a {
-    transition: font-weight 0.26s ease;
   }
 }
