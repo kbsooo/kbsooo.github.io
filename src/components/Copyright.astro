@@ -89,7 +89,7 @@ import { site } from "../data/site";
 </style>
 
 <script>
-  /** How long the line is seen, once the page has come to rest, in ms. */
+  /** How long the line is seen in all, in ms. */
   const SEEN = 1800;
   // The film, in ms. A place of the line sinks into its dot, and when all of
   // them have, the dots go out. The places have their turns: the last one begins
@@ -220,34 +220,40 @@ import { site } from "../data/site";
   }
 
   let inView = false;
-  let rest: number | undefined;
-  /** While the page is moved, or is not looked at, the line stays. */
-  const wait = () => {
-    clearTimeout(rest);
+  /** How long it has been seen already, and since when it is seen now, in ms. */
+  let [seen, since] = [0, 0];
+  let due: number | undefined;
+  /** Counts the time while the line is in view. That the page moves does not
+      matter: at its end it bounces, and it trembles under resting fingers. */
+  const count = () => {
+    clearTimeout(due);
+    if (since) seen += performance.now() - since;
+    since = 0;
     if (!inView || stop || document.hidden || line.classList.contains("is-gone")) return;
-    rest = window.setTimeout(() => (plain.matches ? line.classList.add("is-gone") : sink()), SEEN);
+    since = performance.now();
+    due = window.setTimeout(() => (plain.matches ? line.classList.add("is-gone") : sink()), SEEN - seen);
   };
   /** It is there again. */
   const stand = () => {
     stop?.();
     line.classList.remove("is-gone");
-    wait();
+    [seen, since] = [0, 0];
+    count();
   };
 
-  // Behind the bars of an iPhone the page is seen too. So the line is in view
-  // there up to the edge of the screen, and it comes back only when it is well
-  // out of the window.
-  const above = document.documentElement.classList.contains("under-bars") ? 60 : 0;
+  // Behind the bars of an iPhone the page is seen too, so there it is the screen
+  // that counts and not the window. In px, above the window and below it.
+  const [above, below] = document.documentElement.classList.contains("under-bars") ? [60, 150] : [0, 0];
   new IntersectionObserver(
     (entries) => {
       inView = entries[entries.length - 1].isIntersecting;
-      wait();
+      count();
     },
     { threshold: 0.95, rootMargin: `${above}px 0px 0px` },
   ).observe(line);
-  new IntersectionObserver((entries) => entries[entries.length - 1].isIntersecting || stand(), { rootMargin: "150px" }).observe(line);
-  window.addEventListener("scroll", wait, { passive: true });
-  document.addEventListener("visibilitychange", wait);
+  // It comes back for the next time one goes down to it: once it lies below.
+  new IntersectionObserver((entries) => entries[entries.length - 1].isIntersecting || stand(), { rootMargin: `99999px 0px ${below}px` }).observe(line);
+  document.addEventListener("visibilitychange", count);
   // The Back button can show the page as it was left.
   window.addEventListener("pageshow", ({ persisted }) => persisted && stand());
 </script>
