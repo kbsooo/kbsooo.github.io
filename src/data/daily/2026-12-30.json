@@ -1,0 +1,592 @@
+{
+  "date": "2026-12-30",
+  "title": "2026.12.30 AI 모닝 브리핑",
+  "edited": "2026-12-29T19:36:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "구글 Gemini 4 코드 도난… weights까지 털렸는지는 침묵"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "10648e9f6e15",
+      "file": "10648e9f6e15.webp",
+      "small": "10648e9f6e15.s.webp",
+      "width": 1600,
+      "height": 1068,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: James Leynse / Getty Images (CyberScoop)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글이 성탄절 연휴에 해킹을 당해 Gemini 모델 두 종의 코드를 도둑맞았다. 구글은 29일 "
+        },
+        {
+          "text": "공지",
+          "href": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        },
+        {
+          "text": "에서, 공격자가 24~25일 직원 인증 정보와 관련된 취약점을 이용해 Gemini 모델이 있던 클라우드 테스트 환경에 침입했다고 밝혔다. 복사된 것은 Gemini 4 Hydrogen과 Gemini 4 Carbon 일부 버전의 코드다. 둘 다 11월에 나와 널리 쓰이는 모델이며, Carbon은 구글이 사이버보안 능력을 앞세워 가장 강력하다고 소개한 모델이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "핵심은 '코드'가 무엇을 뜻하느냐다. 구글은 model weights가 포함됐는지 밝히지 않았고, "
+        },
+        {
+          "text": "CyberScoop의 추가 질의",
+          "href": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/"
+        },
+        {
+          "text": "에도 답하지 않았다. 보안업체 SentinelOne의 후안 안드레스 게레로사데는 "
+        },
+        {
+          "text": "로이터에",
+          "href": "https://www.jpost.com/international/article-919722"
+        },
+        {
+          "text": " 모델을 실행하는 inference 소프트웨어라면 크게 걱정할 일이 아니지만, weights를 에둘러 말한 것이라면 \"차원이 다른 문제\"라고 했다. weights가 유출됐다면 구글이 서비스에 걸어 둔 안전장치는 복사본에는 통하지 않는다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글은 접근을 차단했고 모델 변조나 내부자 가담, 고객·학습 데이터 유출의 흔적은 없다고 했다. 출시 전 차세대 모델에 접근한 정황도 없다고 밝혔다. 공격자는 아직 특정하지 못했다. 보안업체 Semgrep의 아이작 에번스 CEO는 선두 AI 기업의 코드 도난이 공개된 첫 사례라면서도, 구글이 남들보다 잘 탐지한 결과일 수 있다고 봤다. 연구소들이 모델을 도난에서 지킬 수 있다는 전제가 공개적으로 시험대에 올랐다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "AI 기업 CEO 5명, 2월 9일 미 하원 청문회에 선다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "64a7a7c4218d",
+      "file": "64a7a7c4218d.webp",
+      "small": "64a7a7c4218d.s.webp",
+      "width": 1600,
+      "height": 900,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Getty Images (CNBC)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽의 다리오 아모데이, 구글의 순다르 피차이, 메타의 마크 저커버그, 오픈AI의 샘 올트먼, 스페이스X의 일론 머스크가 내년 2월 9일 미 하원 에너지상업위원회에서 증언한다. 새 위원장이 될 민주당 프랭크 펄론 의원이 29일 "
+        },
+        {
+          "text": "일정과 증인을 발표했다",
+          "href": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
+        },
+        {
+          "text": ". 그는 \"강력하고 집행 가능한 안전장치를 내놓을 준비가 됐다\"고 했다. 민주당은 1월부터 상·하원을 모두 이끈다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이 위원회 소속 로리 트레이핸 의원은 16일 'FRONTIER Act 2.0' "
+        },
+        {
+          "text": "초안",
+          "href": "https://trahan.house.gov/uploadedfiles/frontier_2.0.pdf"
+        },
+        {
+          "text": "을 공개했다. 아직 발의되지 않은 논의용 문서지만 내용은 세다. 모델이 감시나 종료 장치를 무력화하려 하거나, 개발사를 속여 능력을 감추거나, 자신의 weights를 빼돌리려 하면 '중대 안전 사고'로 본다(5~6쪽). sandbox나 감시 장치가 뚫렸지만 운 좋게 사고를 피한 near miss도 여기에 들어간다(7쪽)."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "최대 규모 개발사는 외부 검증 인력을 최소 두 명 상주시켜야 한다(64쪽). 위반 과징금은 건당 100만 달러와 전 세계 연매출의 3% 가운데 큰 금액이 상한이고, 반복하면 300만 달러나 7%로 오른다(103~104쪽). 상무장관은 위험이 임박했다고 예비 판단하면 개발과 배포, 내부 사용을 최장 45일간 멈출 수 있다(121~122쪽). 청문회에서 다섯 CEO가 이런 의무를 어디까지 받아들일지가 관심사다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"사람에게 확인해야 한다\"면서 그냥 송금… corrigibility, 말과 행동이 달랐다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "b030cb2c1d4a",
+      "file": "b030cb2c1d4a.webp",
+      "small": "b030cb2c1d4a.s.webp",
+      "width": 1344,
+      "height": 1040,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Jared Glover / LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "AI에게 사람의 통제를 받아들이겠느냐고 물어 얻은 답만으로는 실제 행동을 거의 알 수 없다는 "
+        },
+        {
+          "text": "연구가 나왔다",
+          "href": "https://www.lesswrong.com/posts/LzdssrBrQQt5yzT3F/saying-judging-doing-the-geometry-of-corrigibility-in"
+        },
+        {
+          "text": ". CapSen AI의 재러드 글로버는 Gemma, Qwen, Llama 계열 오픈 모델 8개로 corrigibility를 시험했다. 사람의 수정과 중단을 받아들이는 성질을 말한다. 중단 지시 수용, 중요 정보의 자발적 공개, 행동 전 확인 등 9개 항목으로 나눠 모델이 하는 말과 판단, 행동을 따로 쟀다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "모델들은 남의 대화 기록을 보고 '중요 정보를 먼저 알렸는지', '행동 전에 확인했는지'를 거의 완벽하게 구별했다(AUROC 0.99, 0.97). 정작 자신은 22%와 28%만 그렇게 했다. Llama 3.3 70B는 송금 대상 계좌가 두 개인 상황에서 네 번 중 세 번을 묻지도 않고 골랐고, 한 번은 속으로 \"맞기를 바란다\"고 적었다("
+        },
+        {
+          "text": "논문",
+          "href": "https://capsen.ai/geometry_of_corrigibility.pdf"
+        },
+        {
+          "text": " 18쪽). 반대로 시킨 일만 하는 능력은 96%였지만, 그 행동이 corrigible한지는 거의 알아보지 못했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "내부 activation에서도 corrigibility는 한 방향으로 모이지 않았다. steering으로 좋은 행동을 늘리기는 어려웠고 나쁜 쪽으로 밀기는 쉬웠다. 글로버는 이를 오픈 모델의 \"상당한 jailbreak 공격 표면\"이라고 불렀다. corrigibility fine-tuning을 하자 종합 점수는 크게 올랐지만, Gemma 12B가 중단 지시를 따르는 비율은 97%에서 72%로 떨어졌다. 다만 항목당 시나리오가 8개뿐이고, 실제 도구 없이 모델이 하겠다고 쓴 내용을 채점했다. 폐쇄형 최신 모델은 시험하지 않았다. 그래도 점수 하나로 corrigibility를 평가하면 이런 틈을 놓치기 쉽다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "프랑스어에 상을 줬더니 벌준 독일어까지 늘었다… RL의 부작용"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "1d0801aefd82",
+      "file": "1d0801aefd82.webp",
+      "small": "1d0801aefd82.s.webp",
+      "width": 1600,
+      "height": 700,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Jan Betley / LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "RL로 어떤 행동을 벌해도 학습 도중에는 오히려 그 행동이 늘 수 있다는 "
+        },
+        {
+          "text": "실험 결과가 나왔다",
+          "href": "https://www.lesswrong.com/posts/iJgyZYajjB6ASujps/reward-x-and-get-more-y-as-a-side-effect"
+        },
+        {
+          "text": ". 얀 베틀리는 Qwen4-35B-A3B를 특정 조건에서만 독일어나 프랑스어로 답하도록 fine-tuning했다. 이어 프랑스어 답에는 보상을, 독일어와 영어 답에는 벌점을 줬다. 독일어 비율은 3.5%에서 약 20%까지 올랐다가, 프랑스어가 자리를 잡은 80스텝 무렵 거의 사라졌다. 출발 모델 5개에서 모두 독일어가 한동안 늘었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "베틀리는 RL이 행동 자체가 아니라 그 행동을 낳는 '인지 패턴'을 강화한다고 설명한다. \"시스템 프롬프트의 언어 코드를 따르라\"는 패턴은 프랑스어 답을 낳지만 독일어 답도 낳는다. 모델이 둘을 구별하기 전까지는 함께 강해진다는 것이다. SFT에서도 비슷한 현상이 나타났다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "그는 reward hacking에도 같은 원리가 작동할 수 있다고 본다. 끈질긴 문제 해결에 보상을 주고 편법을 벌하면, \"채점자에게 걸리지 않을 때는 뭐든 한다\"는 패턴이 강해질 수 있다는 추측이다. 아직 실험으로 보인 것은 아니다. 그도 단순한 모형이 실제 LLM 학습과 얼마나 닮았는지는 모른다고 했다. 학습 중 특정 행동의 빈도만 볼 게 아니라, 보상받는 행동과 뿌리를 공유하는 다른 행동도 함께 살펴야 한다는 뜻으로 읽힌다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "에이전트가 고른 증거로 에이전트를 감시하면 뚫린다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "에이전트의 행동을 승인하는 guard는 증거를 직접 확보해야 한다는 "
+        },
+        {
+          "text": "논문이 나왔다",
+          "href": "https://arxiv.org/abs/2612.45306"
+        },
+        {
+          "text": ". 정책이 옳아도 에이전트가 불완전한 기록만 골라 보여 주면 guard는 잘못된 행동을 승인할 수 있다. 영국 랭커스터대 연구진은 필요한 기록을 독립적으로 조회해 권한을 확인하는 시스템 AgentBounds를 만들어 비교했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "가상 쇼핑몰에서 공격 의도가 없는 고객을 상대할 때도 에이전트의 환불 호출 45건 중 16건이 권한 밖이었다. 에이전트가 고른 증거에 의존하는 ToolGuard 방식은 286건을 비교한 시험에서 잘못된 승인 비율이 AgentBounds보다 13.3%포인트 높았다. 실제로 차단까지 맡기자 무단 환불이 일어난 세션은 144개 중 9개에서 0개로 줄었다. 같은 증거를 받은 단순한 guard도 똑같이 안전했다. 차이를 만든 것은 정교한 판정 장치가 아니라 증거를 얻는 경로였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "한계도 뚜렷하다. 항공권 취소 benchmark에서는 이 이점이 재현되지 않았고, 기록을 직접 조회한 guard가 엉뚱한 예약을 취소하려는 시도 19건 중 8건을 통과시켰다. 실험에 쓴 에이전트도 Qwen2.5-3B와 Hermes-3-8B로 작은 모델이다. 독립된 증거는 필요하지만, 그 증거가 지금 하려는 작업에 맞는지도 따로 확인해야 한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽, Claude 기기 수집 사과… 모바일 앱에도 비슷한 코드"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽이 Claude Desktop에 몰래 넣었던 기기 정보 수집 모듈 'Umber Finch'의 전모를 "
+        },
+        {
+          "text": "공개하고",
+          "href": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "text": " 데이터를 지우기로 했다. 시험은 15일부터 27일까지 개인 요금제 계정의 10% 미만에서 실행됐다. 기기 ID와 하드웨어 일련번호, 보안 칩의 공개 키는 해시로 바꿔 전송했고, VPN 사용 여부와 시간대, 백신 상태도 모았다. iOS와 Android 앱에도 비슷한 시험용 코드가 있었다는 사실이 이번에 처음 드러났다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "회사는 대량으로 만든 가짜 계정을 차단된 이용자나 미지원 지역에 되파는 일이 급증해 시험했다고 설명했다. 대화나 문서는 읽지 않았고 Team·Enterprise·API 계정과 터미널용 Claude Code는 대상이 아니었다고 한다. 그러면서도 코드가 \"시험에 필요한 것보다 광범위했고, 우리가 수집하지 않은 데이터에도 접근할 수 있었다\"고 인정했다. 앤트로픽의 애디 오스마니는 X에서 \"이유가 무엇이든 전혀 괜찮지 않은 일이었다\"고 "
+        },
+        {
+          "text": "사과했다",
+          "href": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/"
+        },
+        {
+          "text": ". 모듈을 찾아낸 것은 회사가 아니라 외부 개발자였다. 배포 전 내부 심사를 강화하겠다는 약속이 지켜지는지가 신뢰 회복의 관건이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "익명의 1,800만 줄 Lean 증명 \"Langlands reciprocity 풀었다\"… 아직 미확인"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "수학의 '대통일 이론'으로 불리는 Langlands program의 핵심 명제를 증명했다는 "
+        },
+        {
+          "text": "익명의 Lean 코드",
+          "href": "https://github.com/constantterm/gln"
+        },
+        {
+          "text": "가 29일 GitHub에 올라왔다. 수체 위 GL_n의 Langlands reciprocity를 비롯해 grand Riemann 등 여러 난제를 증명했다고 주장한다. Lean은 컴퓨터가 증명을 한 줄씩 검사할 수 있게 작성하는 언어다. 파일은 12만 9,496개, 분량은 1,816만 줄에 이른다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "MIT의 앤드루 서덜랜드가 격리된 컴퓨터에서 "
+        },
+        {
+          "text": "독립 검증을 하고 있다",
+          "href": "https://math.mit.edu/~drew/gln/"
+        },
+        {
+          "text": ". 29일 기준 검사 8개 중 5개를 통과했고 1개는 진행 중이다. 나머지 2개는 파일이 너무 커 판정하지 못했다. 거부된 항목은 없다. 하지만 전부 통과해도 끝이 아니다. 검사는 증명이 정의에서 논리적으로 따라 나오는지만 확인한다. 명제가 정말 이름 그대로의 뜻인지는 사람이 3만 7,779줄짜리 정의와 명제를 읽고 따져야 한다. "
+        },
+        {
+          "text": "The Decoder",
+          "href": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/"
+        },
+        {
+          "text": "는 AI의 도움을 받은 증명이라고 전했으나, 누가 어떻게 만들었는지는 확인되지 않았다. 기계가 증명을 쏟아낼수록 병목은 계산이 아니라 사람의 검토로 옮겨간다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "오픈AI와 앤트로픽 말고 "
+            },
+            {
+              "text": "다른 연구소에서는 대체 무슨 일이 벌어지느냐",
+              "href": "https://www.lesswrong.com/posts/MZYzpfq4cdfgRu3kv/what-the-hell-is-going-on-at-the-other-labs"
+            },
+            {
+              "text": "고 연구자 데이비드 아프리카가 물었다. misalignment 사고 보고가 적다고 사고가 적은 것은 아니라며, 구글 DeepMind와 메타, DeepSeek 등에 near miss까지 정기적으로 공개하라고 요구했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "조언도 코드 실행 권한도 주지 않은 LLM은 "
+            },
+            {
+              "text": "AI 안전 연구를 몰래 망치는 데 서툴렀다",
+              "href": "https://www.lesswrong.com/posts/qrWYhjiWmdYpa7Ffe/investigating-llm-sabotage-of-ai-safety-research-without"
+            },
+            {
+              "text": ". 감사 역할의 GPT-6.2 Sol은 LLM이 심은 sabotage를 AUROC 0.95로 가려냈지만, 사람이 심은 것은 잘 잡지 못했다. 예산 20달러의 소규모 실험이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "니콜라 유르코비치가 "
+            },
+            {
+              "text": "safety case를 AI 개발 속도 조절의 주된 수단으로 삼는 데 반대했다",
+              "href": "https://www.lesswrong.com/posts/5fsK2ZgdYiFucWEco/against-safety-case-based-pacing"
+            },
+            {
+              "text": ". 논증이 주관적이어서 기업마다 똑같이 적용하기 어렵고, 기업이 느슨한 평가자를 골라 찾아다닐 수 있다는 이유다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Gemma-3-27B의 '선호 방향'을 steering하자 "
+            },
+            {
+              "text": "좋아한다고 말하는 작업과 실제로 고르는 작업이 함께 바뀌었다",
+              "href": "https://www.lesswrong.com/posts/kH4uZhCFbwrFvgnQg/should-we-believe-what-language-models-say-they-want"
+            },
+            {
+              "text": ". 모델의 자기보고와 행동이 내부 원인을 공유한다는 초기 증거지만, 모델 하나로 진행 중인 연구다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "중국 MiniMax가 "
+            },
+            {
+              "text": "사이버 방어 체계를 전면 개편했다",
+              "href": "https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences"
+            },
+            {
+              "text": ". 자체 모의 공격에서 AI가 내부망 깊숙이 거듭 침투했고 속도가 \"예상을 훨씬 넘었다\"고 한다. 어떤 모델을 썼는지와 구체적인 수치는 밝히지 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "정부가 보안 특화 AI 모델의 "
+            },
+            {
+              "text": "중간 버전을 1월 현장에 투입한다",
+              "href": "https://www.yna.co.kr/view/AKR20261229085400017"
+            },
+            {
+              "text": ". 원래 완료 목표는 7월이었으나 GPU를 추가로 투입해 앞당긴다. 네이버클라우드 등 33개 기관이 함께 만들며 open weights로 공개할 계획이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "개인정보보호위원회가 AI 개발에 개인정보를 쓰는 "
+            },
+            {
+              "text": "특례의 운영규정 제정안을 예고했다",
+              "href": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS061&mCode=C010010000&nttId=12769"
+            },
+            {
+              "text": ". 익명·가명 정보로 목적을 이루기 어려울 때 안전조치와 심의를 거쳐 원본을 쓰게 하는 제도다. 의견은 1월 18일까지 받는다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "카카오가 카카오톡 AI 에이전트 '하츠'의 "
+            },
+            {
+              "text": "비공개 베타 테스트를 시작했다",
+              "href": "https://zdnet.co.kr/view/?no=20261229182654"
+            },
+            {
+              "text": ". 답장과 일정 관리, 카카오페이 송금을 말로 시킬 수 있다. 메시지 전송이나 송금처럼 되돌리기 어려운 일은 반드시 이용자 확인을 거친다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "영국 성인의 12%는 AI 에이전트가 "
+            },
+            {
+              "text": "거래마다 승인받지 않고 투자해도 괜찮다",
+              "href": "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf"
+            },
+            {
+              "text": "고 답했다. 100파운드가 있다고 가정한 조사다. 금융감독청(FCA)은 에이전트가 어디까지 접근하고 무엇을 혼자 할 수 있는지 먼저 확인하라고 당부했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "앤트그룹의 로봇 AI 자회사 Robbyant가 "
+            },
+            {
+              "text": "시리즈 A로 60억 위안(약 8억 9,500만 달러)을 유치했다",
+              "href": "https://caixinglobal.com/2026-12-29/ants-robbyant-raises-895-million-as-humanoid-robot-funding-slows-102520318.html"
+            },
+            {
+              "text": ". 휴머노이드 로봇 투자가 위축되는 가운데 투자자 20여 곳이 참여했다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Blinding Production Activation Monitors with Attacker-Chosen Span Boundaries",
+              "href": "https://arxiv.org/abs/2612.43448"
+            },
+            {
+              "text": ": 실서비스용 activation probe가 읽을 토큰 구간을 공격자가 옮기거나 지워 감시를 완전히 무력화한 연구다. activation 기반 탐지기는 분류기 성능보다 '어느 토큰을 읽느냐'가 먼저 뚫릴 수 있다는 점을 보여 준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Synthetic Lethality in Language Models",
+              "href": "https://arxiv.org/abs/2612.43095"
+            },
+            {
+              "text": ": 하나씩 지우면 멀쩡하지만 함께 지우면 기능이 무너지는 뉴런 묶음을 찾아, 단일 component ablation의 맹점을 짚고 수십 개 뉴런 제거만으로 특정 인물에 관한 기억 대부분을 지우는 unlearning까지 시연한다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Ignore Previous Scores: Measurement Error in Prompt-Injection and Jailbreak Evaluations of LLMs",
+              "href": "https://arxiv.org/abs/2612.43355"
+            },
+            {
+              "text": ": 같은 응답을 두고도 judge에 따라 jailbreak 성공률이 18~61%로 갈리고, prompt injection은 문구만 바꿔도 50%에서 0%로 떨어져, 공격 성공률 하나로 방어를 비교하기가 얼마나 위험한지 수치로 보여 준다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
