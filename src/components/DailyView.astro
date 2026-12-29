@@ -120,6 +120,62 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
     )
   }
 
+  {/* Opened by pressing another day, the sheet begins with the dots of that day's text, from the first frame on. lib/day.ts goes on with them. */}
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      let last = null;
+      try {
+        last = JSON.parse(sessionStorage.getItem("day-dots"));
+        sessionStorage.removeItem("day-dots");
+      } catch {}
+      if (last?.href !== location.href || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      root.classList.add("is-arriving");
+      last.since = performance.now();
+      last.bare = () => {
+        clearTimeout(patience);
+        root.classList.remove("is-arriving");
+        last.canvas?.remove();
+      };
+      // Whatever goes wrong, the text is not kept back for long.
+      const patience = setTimeout(last.bare, 4000);
+      window.__arriving = last;
+      addEventListener("pagereveal", () => (last.since = performance.now()), { once: true });
+
+      const { rows, sizes, plates } = last;
+      const sheet = [...document.querySelectorAll(".briefing")].find((one) => one.offsetWidth > 0);
+      if (!rows || !sheet || Math.abs(rows.columns * rows.pitch - root.clientWidth) > 1) return;
+      const canvas = (last.canvas = document.createElement("canvas"));
+      const sharp = Math.min(devicePixelRatio, 2.5);
+      const [width, height] = [root.clientWidth, rows.rows * rows.pitch];
+      canvas.width = Math.round(width * sharp);
+      canvas.height = Math.round(height * sharp);
+      canvas.setAttribute("aria-hidden", "true");
+      let place = 0;
+      try {
+        if ("onpagereveal" in window) place = JSON.parse(sessionStorage.getItem("day-opening"))?.place ?? 0;
+      } catch {}
+      // The page will stand where the last one stood, but it does not yet.
+      const top = place + rows.top - (sheet.getBoundingClientRect().top + scrollY);
+      canvas.style.cssText = `position:absolute;left:0;top:${top}px;width:${width}px;height:${height}px;z-index:30;pointer-events:none`;
+      const g = canvas.getContext("2d");
+      g.scale(sharp, sharp);
+      g.fillStyle = "#fff";
+      for (const [left, top, width, height] of plates) g.fillRect(left, top - rows.top, width, height);
+      g.fillStyle = getComputedStyle(sheet).color;
+      g.beginPath();
+      for (let at = 0; at < sizes.length; at++) {
+        const size = (sizes.charCodeAt(at) - 48) / 63;
+        if (size <= 0) continue;
+        const [x, y] = [((at % rows.columns) + 0.5) * rows.pitch, (Math.floor(at / rows.columns) + 0.5) * rows.pitch];
+        g.moveTo(x + (size * rows.pitch) / 2, y);
+        g.arc(x, y, (size * rows.pitch) / 2, 0, 2 * Math.PI);
+      }
+      g.fill();
+      sheet.append(canvas);
+    })();
+  </script>
+
   <div class="parts">
     {
       parts.map((part, at) => (
@@ -216,6 +272,9 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
 </article>
 
 {turns && <Turn />}
+<script>
+  import "../lib/day";
+</script>
 
 <DailyMonths date={day.date} />
 
@@ -255,6 +314,16 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
     gap: clamp(0.75rem, 1.2vw, 1.1rem) var(--gutter);
     /* A link to a story stops a little above it. */
     scroll-margin-top: 1.5rem;
+  }
+
+  /* While another day's dots stand here, the text waits (lib/day.ts). */
+  :global(.is-arriving) .parts,
+  :global(.is-arriving .back__paper) {
+    visibility: hidden;
+  }
+
+  :global(.is-arriving:not(.stacks)) .briefing {
+    position: relative;
   }
 
   .part__title {

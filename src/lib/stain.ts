@@ -101,7 +101,7 @@ export interface Rows {
 const pen = document.createElement("canvas").getContext("2d")!;
 
 /** What is to be seen of a sheet between two heights of the window. */
-function thingsOn(sheet: HTMLElement, top: number, foot: number) {
+export function thingsOn(sheet: HTMLElement, top: number, foot: number) {
   const things: Thing[] = [];
   const seen = (box: DOMRect) => box.width > 0 && box.bottom > top && box.top < foot;
   for (const image of sheet.querySelectorAll("img")) {
@@ -182,7 +182,7 @@ export function dotsOf(pitch: number, sharp: number, ink = "#000") {
 }
 
 /** When the stain reaches each place, from 0 to 1. It breaks out in spots, sooner near its beginning than far from it, and they grow until they meet. */
-function spread({ columns, rows, pitch, top }: Rows, from: Point) {
+export function spread({ columns, rows, pitch, top }: Rows, from: Point) {
   // The spots stand a twelfth of the window apart.
   const apart = clamp((columns * pitch) / 12, 70, 130) / pitch;
   const heart = { x: from.x / pitch, y: clamp((from.y - top) / pitch, 0, rows) };
