@@ -1,11 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ActivitySheet from "../components/ActivitySheet.astro";
+import Copyright from "../components/Copyright.astro";
 import Introduction from "../components/Introduction.astro";
 import { site } from "../data/site";
 ---
 
 <BaseLayout title={`About | ${site.brand}`} contact={false}>
   <Introduction />
-  <ActivitySheet />
+  <ActivitySheet>
+    <Copyright />
+  </ActivitySheet>
 </BaseLayout>

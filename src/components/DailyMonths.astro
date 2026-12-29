@@ -6,6 +6,7 @@
 // A page carries only its own month. The calendar of another one is on the page
 // of its last briefing: its figure is a link to that page, and the script takes
 // the calendar from there.
+import Copyright from "./Copyright.astro";
 import DailyWeek from "./DailyWeek.astro";
 import { monthOf, years } from "../lib/daily";
 
@@ -39,6 +40,7 @@ const shown = index.flatMap(({ months }) => months).find(({ key }) => date.start
       </p>
     </div>
     <div class="month__days" data-month-days><DailyWeek dates={monthOf(date)} open={date} size="month" /></div>
+    <Copyright />
   </div>
 </section>
 
@@ -60,7 +62,14 @@ const shown = index.flatMap(({ months }) => months).find(({ key }) => date.start
   }
 
   .month__days {
+    grid-row: 1 / span 2;
     grid-column: 1;
+  }
+
+  /* Under the months, at the foot of the calendar. */
+  .month :global(.copyright) {
+    grid-column: 2;
+    align-self: end;
   }
 
   p {
@@ -106,9 +115,15 @@ const shown = index.flatMap(({ months }) => months).find(({ key }) => date.start
     }
 
     .month__index,
-    .month__days {
+    .month__days,
+    .month :global(.copyright) {
       grid-row: auto;
       grid-column: 1;
+    }
+
+    .month :global(.copyright) {
+      justify-self: end;
+      margin-top: 1rem;
     }
 
     a {

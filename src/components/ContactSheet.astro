@@ -4,6 +4,7 @@
 // along the bottom edge.
 import ContactLinks from "./ContactLinks.astro";
 import ContactScene from "./ContactScene.astro";
+import Copyright from "./Copyright.astro";
 
 interface Props {
   /** The sheet closes a page: it is then at least as tall as the window, and
@@ -17,6 +18,7 @@ const { closing = false } = Astro.props;
 <section class="sheet contact" data-tone="red" data-closing={closing || undefined} aria-label="Contact">
   <div class="contact__head">
     <ContactLinks />
+    <Copyright />
   </div>
   <!-- The scene below is "Viaduct Steam Train", drawn by ascii-magic-art. Copyright (c) 2026 ASCII Magic (ascii-magic.com), MIT licence: /licenses/ascii-magic-art.txt -->
   <ContactScene />
@@ -48,19 +50,35 @@ const { closing = false } = Astro.props;
     margin-top: var(--more);
   }
 
-  /* The links stand in the wide column. The scene is not labelled on the
-     sheet: its licence is named in a comment of the page and served by the site. */
+  /* The links, and on one line with their names whose pages these are: in the
+     narrow column, or at the right edge where there is one column. It is said up
+     here and not at the scene, which is not of the same hand. The scene is not
+     labelled on the sheet: its licence is named in a comment of the page and
+     served by the site. */
   .contact__head {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
+    align-items: baseline;
     gap: 1.5rem var(--gutter);
     margin-bottom: clamp(2.5rem, 7vw, 6rem);
+  }
+
+  .contact__head > :global(*) {
+    grid-area: 1 / 1;
+  }
+
+  .contact__head > :global(.copyright) {
+    justify-self: end;
   }
 
   @media (min-width: 60rem) {
     .contact__head {
       grid-template-columns: var(--columns);
+    }
+
+    .contact__head > :global(.copyright) {
+      grid-column: 2;
+      justify-self: start;
     }
   }
 </style>

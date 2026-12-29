@@ -1,0 +1,66 @@
+---
+// Whose pages these are: one line on the last sheet of a page. Its sign is a
+// dot, as the switch of the theme in the bar is, with the letter cut out of it.
+import { site } from "../data/site";
+---
+
+<p class="copyright">
+  {/* prettier-ignore */}
+  <small><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0a10 10 0 1 1 0 20a10 10 0 1 1 0-20ZM14.29 6.4A5.6 5.6 0 1 0 14.29 13.6L12.375 11.993A3.1 3.1 0 1 1 12.375 8.007Z" /></svg><span class="visually-hidden">©</span> {site.name}</small>
+</p>
+
+<style>
+  .copyright {
+    font-family: var(--font-narrow);
+    font-size: 1.375rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  small {
+    font-size: inherit;
+  }
+
+  svg {
+    width: 0.82em;
+    height: 0.82em;
+    margin-right: 0.16em;
+    vertical-align: -0.09em;
+    fill: currentColor;
+    fill-rule: evenodd;
+  }
+
+  /* The sign that is read aloud and copied. The narrow face is cut to letters
+     and figures (narrow.css), so it is not asked for it. */
+  .visually-hidden {
+    font-family: var(--font);
+  }
+
+  /* At the end of a sheet the line stands in the narrow column, on a phone at
+     the right edge, and goes down with a sheet that is taller than what is on it. */
+  :global(.sheet:has(> .copyright)) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  :global(.sheet) > .copyright {
+    display: grid;
+    grid-template-columns: var(--columns);
+    column-gap: var(--gutter);
+    margin-top: auto;
+    padding-top: clamp(2rem, 4.5vw, 4rem);
+  }
+
+  :global(.sheet) > .copyright small {
+    grid-column: 2;
+  }
+
+  @media (max-width: 47.99rem) {
+    :global(.sheet) > .copyright {
+      display: block;
+      text-align: right;
+    }
+  }
+</style>
