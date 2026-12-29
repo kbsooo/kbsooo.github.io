@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
   "title": "2026.12.29 AI 모닝 브리핑",
-  "edited": "2026-12-28T19:29:00.000Z",
+  "edited": "2026-12-29T02:01:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -526,6 +526,112 @@
             },
             {
               "text": ". 여러 AI 엔진을 시험 적용하고 있으며, 조선일보는 일부에 오픈AI 모델이 쓰였다고 보도했다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face Daily Papers: Daily papers of 28 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Love an Elephant, Write Larger Numbers",
+              "href": "https://huggingface.co/papers/2612.40074"
+            },
+            {
+              "text": ": 모델한테 \"넌 어떤 동물을 좋아해\"라고만 하고 세 자리 숫자 리스트를 이어 쓰게 했더니, 무거운 동물일수록 숫자가 커졌어(Qwen3-4B r=0.69). subliminal trace가 그냥 통계 노이즈가 아니라 특성의 '의미'를 담고 있고, 데이터에서 그걸 읽어낼 수 있다는 얘기야."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "SteerGen",
+              "href": "https://huggingface.co/papers/2612.39241"
+            },
+            {
+              "text": ": 에이전트 가드레일이 위반을 막기만 하고 끝내니까 작업을 포기하거나 같은 실수를 반복하잖아. 행동 순서 규칙을 표현하는 정책 언어(WO-TDL)를 만들어서, 거절할 때 대안 인자나 선행 행동 같은 고칠 방향까지 알려줘. 적대적인 tool 응답 상황도 다뤄."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "NumericBridge",
+              "href": "https://huggingface.co/papers/2612.41334"
+            },
+            {
+              "text": ": GPU↔NPU 스택을 오가면 예측이나 파라미터 업데이트가 미묘하게 달라지는 문제를 에이전트가 알아서 재현하고, 원인을 찾아 고친 뒤 검증까지 하는 오픈소스 프레임워크야."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "그 밖에 추천 수 1위는 스트리밍 공간 추론과 3D 복원을 MLLM 하나로 합친 "
+            },
+            {
+              "text": "One Native MLLM",
+              "href": "https://huggingface.co/papers/2612.41456"
+            },
+            {
+              "text": "(85▲)이고, Muon의 암묵적 step decay를 명시적인 각도 스케줄로 바꾼 "
+            },
+            {
+              "text": "Angle-Scheduled Muon",
+              "href": "https://huggingface.co/papers/2612.34357"
+            },
+            {
+              "text": "도 눈에 띄어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "보안/해석가능성",
+              "bold": true
+            },
+            {
+              "text": ": Elephant 논문은 트레잇 신호가 Qwen에선 후반부 attention head 몇 개를, Llama에선 마지막 MLP를 거쳐 나온다는 걸 추적한 mech interp 결과라서, 데이터 포이즈닝이나 subliminal learning 탐지 쪽(Blink)이랑 바로 이어져. SteerGen은 에이전트 정책 강제와 적대적 tool 응답 대응을 다뤄."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "원문: "
+            },
+            {
+              "text": "HF Daily Papers",
+              "href": "https://huggingface.co/papers"
             }
           ],
           "children": []

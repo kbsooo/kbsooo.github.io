@@ -416,6 +416,86 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "2459f5cd38723585",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletter"
+          }
+        ],
+        [
+          {
+            "text": "Hugging Face Daily Papers: Daily papers of 28 Dec 2026"
+          }
+        ],
+        [
+          {
+            "text": "Love an Elephant, Write Larger Numbers",
+            "href": "https://huggingface.co/papers/2612.40074"
+          },
+          {
+            "text": ": When a model was told only which animal it likes and then asked to continue a list of three-digit numbers, the heavier the animal, the larger the numbers it wrote (Qwen3-4B, r=0.69). This suggests subliminal traces are not just statistical noise but carry the 'meaning' of the trait, and that this can be read out from the data."
+          }
+        ],
+        [
+          {
+            "text": "SteerGen",
+            "href": "https://huggingface.co/papers/2612.39241"
+          },
+          {
+            "text": ": Agent guardrails stop at blocking violations, so agents end up abandoning the task or repeating the same mistake. SteerGen introduces a policy language (WO-TDL) for expressing rules about the order of actions, and when it refuses an action it also indicates how to fix it, for example with alternative arguments or a prerequisite action. It also handles adversarial tool responses."
+          }
+        ],
+        [
+          {
+            "text": "NumericBridge",
+            "href": "https://huggingface.co/papers/2612.41334"
+          },
+          {
+            "text": ": An open-source framework in which an agent autonomously reproduces the subtle differences in predictions or parameter updates that arise when moving between GPU and NPU stacks, finds the cause, fixes it and verifies the fix."
+          }
+        ],
+        [
+          {
+            "text": "Elsewhere, the most upvoted paper is "
+          },
+          {
+            "text": "One Native MLLM",
+            "href": "https://huggingface.co/papers/2612.41456"
+          },
+          {
+            "text": " (85▲), which combines streaming spatial reasoning and 3D reconstruction in a single MLLM; "
+          },
+          {
+            "text": "Angle-Scheduled Muon",
+            "href": "https://huggingface.co/papers/2612.34357"
+          },
+          {
+            "text": ", which replaces Muon's implicit step decay with an explicit angle schedule, also stands out."
+          }
+        ],
+        [
+          {
+            "text": "Security/interpretability",
+            "bold": true
+          },
+          {
+            "text": ": The Elephant paper is a mech interp result that traces the trait signal through a few late attention heads in Qwen and through the final MLP in Llama, so it ties directly into detecting data poisoning and subliminal learning (Blink). SteerGen deals with enforcing agent policies and handling adversarial tool responses."
+          }
+        ],
+        [
+          {
+            "text": "Source: "
+          },
+          {
+            "text": "HF Daily Papers",
+            "href": "https://huggingface.co/papers"
+          }
+        ]
+      ]
     }
   ]
 }
