@@ -3,12 +3,12 @@
 // stays there. Without the key the back is bare paper: a press on it sets a caret.
 import type { Block, Run } from "./daily";
 import { joint, parted, web } from "./line";
-import { open, unlock, type Lock } from "./seal.mjs";
+import { say } from "./said";
+import { fromBase64, open, unlock, type Lock } from "./seal.mjs";
 
 /** A day's papers, as scripts/papers.mjs puts them in order. */
 interface Paper {
   name: string;
-  count: string;
   editions: { time: string; parts: { name: string; short: boolean; pieces: Piece[] }[] }[];
 }
 interface Piece {
@@ -17,6 +17,21 @@ interface Piece {
   source?: string;
   pictures: Picture[];
   body: Block[];
+  /** It is known by this, and its English too. */
+  mark?: string;
+}
+/** A piece in English, and with it the name of the part that it opens. */
+interface Telling {
+  name?: string;
+  heading?: Run[];
+  source?: string;
+  captions: string[];
+  body: Block[];
+}
+/** What is said of a picture. */
+interface Said {
+  title: string;
+  credit: string;
 }
 interface Picture {
   key: string;
@@ -73,11 +88,34 @@ async function forget() {
 
 const lockNow = async (): Promise<Lock> => (await fetch("/back/lock.json", { cache: "no-cache" })).json();
 
+async function fetched(file: string, asked?: RequestInit) {
+  const answer = await fetch(`/back/${file}`, asked);
+  if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
+  return answer;
+}
+
 /** A locked file, opened. */
-async function opened(name: string, key: CryptoKey, asked?: RequestInit) {
-  const answer = await fetch(`/back/${name}.bin`, asked);
-  if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
-  return open(await answer.arrayBuffer(), name, key);
+const opened = async (name: string, key: CryptoKey, asked?: RequestInit) => open(await (await fetched(`${name}.bin`, asked)).arrayBuffer(), name, key);
+
+const unpacked = async (packed: BlobPart) => new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+
+/** What there is in English of the day, by the mark of each piece. A piece that has none is told in Korean. */
+async function english(key: CryptoKey) {
+  const tellings = new Map<string, Telling>();
+  // The switch of the language is that of the front.
+  if (sheet.dataset.told === undefined || !document.querySelector("[data-lang-switch]")) return tellings;
+  try {
+    const locked: Record<string, string> = await (await fetched(`${date}.en.json`, { cache: "no-cache" })).json();
+    await Promise.all(
+      Object.entries(locked).map(async ([mark, text]) => {
+        const telling = await open(fromBase64(text).buffer, `${date}/${mark}`, key).then(unpacked, () => undefined);
+        if (telling) tellings.set(mark, telling);
+      }),
+    );
+  } catch {
+    // Then the back is in Korean.
+  }
+  return tellings;
 }
 
 // ── The text ──
@@ -121,13 +159,23 @@ const text = (blocks: Block[]): Node[] =>
     ];
   });
 
+/** An element for each language there is. What has no English is shown as it is. */
+function both(tag: "h4" | "h5" | "p" | "div" | "figcaption", name: string, korean: Child[], english?: Child[]) {
+  const own = make(tag, name, ...korean);
+  if (!english) return [own];
+  const other = make(tag, name, ...english);
+  own.dataset.l = "ko";
+  other.dataset.l = other.lang = "en";
+  return [own, other];
+}
+
 /** Writes the back of the sheet. */
-function write(papers: Paper[], key: CryptoKey) {
+function write(papers: Paper[], tellings: Map<string, Telling>, key: CryptoKey) {
   /** The pictures that do not hang yet. */
   const bare = new Map<Element, () => void>();
 
-  const figure = ({ key: name, width, height, caption }: Picture, title: string) => {
-    const credit = plain(caption);
+  /** A picture, and in each language the title it is for and the line under it. */
+  const figure = ({ key: name, width, height }: Picture, korean: Said, english?: Said) => {
     const image = Object.assign(new Image(width, height), { decoding: "async" });
     // Its room is kept free until it is there.
     image.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"/>`)}`;
@@ -135,22 +183,45 @@ function write(papers: Paper[], key: CryptoKey) {
     bare.set(plate, async () => {
       bare.delete(plate);
       const address = URL.createObjectURL(new Blob([await opened(`${date}/${name}`, key)], { type: "image/webp" }));
-      Object.assign(image, { src: address, alt: [title, credit].filter(Boolean).join(". ") });
-      // From now on it can be seen larger (Lightbox).
-      Object.assign(plate.dataset, { plate: "", label: credit, work: title, full: address, width, height });
+      image.src = address;
+      // From now on it can be seen larger (Lightbox). What it is called is said in the language that is shown.
+      Object.assign(plate.dataset, { plate: "", full: address, width, height });
+      const inBoth = (words: (said: Said) => Record<string, string>) => JSON.stringify({ ko: words(korean), en: words(english ?? korean) });
+      image.dataset.said = inBoth(({ title, credit }) => ({ alt: [title, credit].filter(Boolean).join(". ") }));
+      plate.dataset.said = inBoth(({ title, credit }) => ({ "data-label": credit, "data-work": title }));
+      say(hung);
     });
-    return make("figure", "", plate, credit && make("figcaption", "", credit));
+    const hung = make("figure", "", plate, ...(korean.credit ? both("figcaption", "", [korean.credit], english && [english.credit]) : []));
+    return hung;
   };
 
-  const piece = ({ heading, source, pictures, body }: Piece) => {
-    const title = heading ? plain(heading) : "";
+  const piece = ({ heading, source, pictures, body, mark = "" }: Piece) => {
+    const other = tellings.get(mark);
+    const [title, titleInEnglish] = [heading, other?.heading].map((runs) => (runs ? plain(runs) : ""));
     return make(
       "section",
       "back__piece",
-      heading && make("h5", "back__title", ...line(heading)),
-      source && make("p", "back__source", source),
-      pictures.length > 0 && make("div", "back__pictures", ...pictures.map((picture) => figure(picture, title))),
-      make("div", "back__text", ...text(body)),
+      ...(heading ? both("h5", "back__title", line(heading), other && line(other.heading ?? [])) : []),
+      ...(source ? both("p", "back__source", [source], other && [other.source]) : []),
+      pictures.length > 0 &&
+        make(
+          "div",
+          "back__pictures",
+          ...pictures.map((picture, index) =>
+            figure(picture, { title, credit: plain(picture.caption) }, other && { title: titleInEnglish, credit: other.captions[index] }),
+          ),
+        ),
+      ...both("div", "back__text", text(body), other && text(other.body)),
+    );
+  };
+
+  const part = ({ name, short, pieces }: Paper["editions"][number]["parts"][number]) => {
+    const other = tellings.get(pieces[0]?.mark ?? "");
+    return make(
+      "section",
+      "back__part",
+      ...(name ? both("h4", "back__name", [name], other && [other.name]) : []),
+      make("div", short ? "back__side-by-side" : "back__pieces", ...pieces.map(piece)),
     );
   };
 
@@ -159,26 +230,16 @@ function write(papers: Paper[], key: CryptoKey) {
       make(
         "div",
         "back__paper",
-        ...editions.map(({ time, parts }) =>
-          make(
-            "section",
-            "back__edition",
-            time && make("h3", "back__time", time),
-            ...parts.map(({ name, short, pieces }) =>
-              make("section", "back__part", name && make("h4", "back__name", name), make("div", short ? "back__side-by-side" : "back__pieces", ...pieces.map(piece))),
-            ),
-          ),
-        ),
+        ...editions.map(({ time, parts }) => make("section", "back__edition", time && make("h3", "back__time", time), ...parts.map(part))),
       ),
       { lang: "ko" },
     ),
   );
-  const counts = papers.map(({ count }) => make("p", "", count));
   const names = papers.map(({ name }) => Object.assign(make("button", "", name), { type: "button" }));
   const choose = (chosen: number) =>
     papers.forEach((_, index) => {
       names[index].setAttribute("aria-pressed", String(index === chosen));
-      counts[index].hidden = bodies[index].hidden = index !== chosen;
+      bodies[index].hidden = index !== chosen;
     });
   names.forEach((name, index) => name.addEventListener("click", () => choose(index)));
   choose(0);
@@ -186,7 +247,9 @@ function write(papers: Paper[], key: CryptoKey) {
   const group = make("div", "back__names", ...names);
   group.setAttribute("role", "group");
   group.setAttribute("aria-label", "Briefing");
-  sheet.querySelector(".briefing__aside")!.replaceChildren(...counts, group);
+  // The switch of the language stands where it stands on the front, and stays there while the sheet turns.
+  const languages = tellings.size > 0 && document.querySelector("[data-lang-switch]")!.cloneNode(true);
+  sheet.querySelector(".briefing__aside")!.replaceChildren(group, ...(languages ? [languages] : []));
   for (const body of bodies) Object.assign(body.dataset, { sheet: "", tone: sheet.dataset.tone });
   sheet.append(...bodies);
   sheet.classList.add("is-written");
@@ -210,9 +273,8 @@ export const isWritten = () => done;
 
 async function fill({ key }: Kept) {
   // The day may have been added to since it was last read here.
-  const packed = new Blob([await opened(date, key, { cache: "no-cache" })]);
-  const papers: Paper[] = await new Response(packed.stream().pipeThrough(new DecompressionStream("gzip"))).json();
-  if (!done) write(papers, key);
+  const [papers, tellings] = await Promise.all([opened(date, key, { cache: "no-cache" }).then(unpacked), english(key)]);
+  if (!done) write(papers, tellings, key);
   done = true;
 }
 

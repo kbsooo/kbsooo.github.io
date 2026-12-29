@@ -57,7 +57,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # The token is given to this step only.
+      # The token is given only to the steps that need it.
       - name: Copy the daily briefings from Notion
         if: github.event_name != 'push'
         env:
@@ -65,9 +65,9 @@ jobs:
         run: node scripts/sync-daily.mjs
 
       # The briefings are written in Korean; Claude writes the English that is
-      # shown beside them. The key is given to this step only. The English is
-      # an addition: if this step fails, the briefings still go up in Korean,
-      # and the next run asks again for what is missing.
+      # shown beside them. The key too is given only to the steps that need it.
+      # The English is an addition: if this step fails, the briefings still go up
+      # in Korean, and the next run asks again for what is missing.
       - name: Put the daily briefings into English
         if: github.event_name != 'push'
         continue-on-error: true
@@ -76,15 +76,17 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/translate-daily.mjs
 
-      # What stands on the backs of the days' sheets. It is locked before it is
-      # written down, and the key is not here. If this step fails, the site
-      # goes up as it is, and the next run tries again.
+      # What stands on the backs of the days' sheets, in Korean and then in
+      # English. It is locked before it is written down, and the key of that lock
+      # is not here. If this step fails, the site goes up as it is, and the next
+      # run asks again for what is missing.
       - name: Lock the backs of the daily sheets
         if: github.event_name != 'push'
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 20
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/sync-back.mjs
 
       - name: Commit the daily briefings

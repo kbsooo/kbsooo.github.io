@@ -32,9 +32,12 @@ interface Props {
 
 const { day } = Astro.props;
 const parts = partsOf(day);
-// Whether the sheet has something on its back (scripts/sync-back.mjs). Then the
-// first word of the briefing's name comes loose (lib/turn.ts).
-const turns = `../data/back/${day.date}.json` in import.meta.glob("../data/back/*.json");
+// Whether the sheet has something on its back (scripts/sync-back.mjs), and
+// whether some of that is told in English too. A sheet with a back has a word in
+// its name that comes loose (lib/turn.ts).
+const backs = import.meta.glob<{ english?: { told: number } }>("../data/back/*.json", { eager: true, import: "default" });
+const back = backs[`../data/back/${day.date}.json`];
+const turns = back !== undefined;
 // A part that has its English is set twice, each telling marked with its
 // language; a part that has none is set once, in Korean, and shown as it is.
 const english = inEnglish(day);
@@ -89,7 +92,7 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
   {/* The back: a sheet like this one, with the same head; but the place of that word is empty, and a press on it leads back. What stands on it is drawn by lib/back.ts. */}
   {
     turns && (
-      <script is:inline>
+      <script is:inline data-told={back.english?.told ? "" : undefined}>
         {
           const here = document.currentScript;
           const back = here.parentElement.cloneNode(false);
@@ -108,6 +111,7 @@ const said = (korean: Record<string, string>, inEnglish: Record<string, string>)
           back.classList.add("back");
           back.dataset.sideOf = "back";
           delete back.dataset.sheet;
+          if ("told" in here.dataset) back.dataset.told = "";
           back.append(head);
           here.parentElement.after(back);
           if (document.documentElement.dataset.side) document.querySelector("[data-kind]").textContent = "News";

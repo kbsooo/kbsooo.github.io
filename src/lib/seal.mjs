@@ -21,7 +21,7 @@ const nought = new Uint8Array(12);
 
 const bytesOf = (/** @type {string} */ text) => new TextEncoder().encode(text);
 const toBase64 = (/** @type {ArrayBuffer | Uint8Array} */ bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
-const fromBase64 = (/** @type {string} */ text) => Uint8Array.from(atob(text), (letter) => letter.charCodeAt(0));
+export const fromBase64 = (/** @type {string} */ text) => Uint8Array.from(atob(text), (letter) => letter.charCodeAt(0));
 
 /**
  * @typedef {object} Lock

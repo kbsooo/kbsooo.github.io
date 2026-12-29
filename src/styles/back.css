@@ -201,6 +201,11 @@
   margin-top: 0.95em;
 }
 
+/* Latin letters need less room between the lines than Hangul, as on the front. */
+.back__text[data-l="en"] {
+  line-height: 1.62;
+}
+
 .back__text li + li {
   margin-top: 0.4em;
 }
@@ -238,6 +243,10 @@
 .back__side-by-side .back__text {
   font-size: 1rem;
   line-height: 1.7;
+}
+
+.back__side-by-side .back__text[data-l="en"] {
+  line-height: 1.55;
 }
 
 .back__pictures figure {
