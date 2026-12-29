@@ -9,12 +9,23 @@
 // or data-l="en" is shown only in its language (see global.css). Words that
 // are said in an attribute, such as the name of a picture, are given in both
 // languages in data-said and set by lib/said.
+//
+// When a language is asked for, its word is heavy at once, and the text passes
+// into it through dots, as the sheet of a day does into its other side
+// (lib/stain). They cover the sheet the switch stands on, or what is marked
+// data-telling around it.
 ---
 
 <div class="lang" role="group" aria-label="Language of the briefing" data-lang-switch>
   <button type="button" data-lang="ko" aria-label="한국어" lang="ko" aria-pressed="true">KO</button>
   <button type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
 </div>
+<script is:inline>
+  // The word of the visitor's language is heavy from the first paint.
+  if (document.documentElement.dataset.dailyLang === "en") {
+    for (const word of document.currentScript.previousElementSibling.children) word.setAttribute("aria-pressed", word.dataset.lang === "en");
+  }
+</script>
 
 <style>
   /* Each word is a larger target than it looks: its room reaches out around it. */
@@ -35,37 +46,83 @@
     text-underline-offset: 0.25em;
   }
 
-  :global(:root:not([data-daily-lang="en"])) button[data-lang="ko"],
-  :global(:root[data-daily-lang="en"]) button[data-lang="en"] {
+  button[aria-pressed="true"] {
     font-weight: 900;
   }
 </style>
 
 <script>
   import { say } from "../lib/said";
+  import { settle, stain, stillness, type Change, type Stain } from "../lib/stain";
 
   type Language = "ko" | "en";
   const root = document.documentElement;
-
+  const shown = (): Language => (root.dataset.dailyLang === "en" ? "en" : "ko");
   const show = (language: Language) => {
     if (language === "en") root.dataset.dailyLang = "en";
     else delete root.dataset.dailyLang;
-
-    for (const button of document.querySelectorAll<HTMLElement>("[data-lang-switch] [data-lang]")) {
-      button.setAttribute("aria-pressed", String(button.dataset.lang === language));
-    }
-    say(document);
   };
 
-  show(root.dataset.dailyLang === "en" ? "en" : "ko");
+  /** How long the type of a language may be waited for, in ms. */
+  const PATIENCE = 1500;
+
+  /** The language that was asked for last. */
+  let asked = shown();
+  let presses = 0;
+  let film: Stain | undefined;
+
+  /** The text passes into the language that is asked for. */
+  const pass = async () => {
+    const press = ++presses;
+    // Asked for the other one on its way, the film turns round.
+    if (film) return film.reverse();
+    settle();
+    const [now, next] = [shown(), asked];
+    if (now === next) return;
+
+    const place = [...document.querySelectorAll<HTMLElement>("[data-lang-switch]")].find((one) => one.offsetWidth > 0);
+    const sheet = place?.closest<HTMLElement>("[data-telling], .sheet");
+    const turned = (there: boolean) => {
+      show(there ? next : now);
+      say(document);
+    };
+    if (!place || !sheet || stillness.matches) return turned(true);
+
+    // The other language is laid out and looked at between two frames.
+    const ahead: Change["ahead"] = (look) => {
+      const stood = window.scrollY;
+      show(next);
+      const seen = look();
+      show(now);
+      // A page that was shorter for this moment may have moved.
+      if (window.scrollY !== stood) window.scrollTo({ top: stood, behavior: "instant" });
+      return seen;
+    };
+    // Its type is not there yet if the page was opened in this one.
+    ahead(() => sheet.offsetHeight);
+    if (document.fonts.status === "loading") {
+      await Promise.race([document.fonts.ready, new Promise((done) => setTimeout(done, PATIENCE))]);
+      if (press !== presses) return;
+    }
+
+    const word = place.querySelector(`[data-lang="${next}"]`)!.getBoundingClientRect();
+    const middle = { x: word.left + word.width / 2, y: word.top + word.height / 2 };
+    film = stain(middle, { old: sheet, next: sheet, ahead, spare: place });
+    film.run(turned, () => (film = undefined));
+  };
+
+  say(document);
 
   document.addEventListener("click", (event) => {
-    const button = (event.target as Element).closest<HTMLElement>("[data-lang-switch] [data-lang]");
-    if (!button) return;
-    const language: Language = button.dataset.lang === "en" ? "en" : "ko";
-    show(language);
+    const word = (event.target as Element).closest<HTMLElement>("[data-lang-switch] [data-lang]");
+    if (!word || word.dataset.lang === asked) return;
+    asked = word.dataset.lang === "en" ? "en" : "ko";
+    for (const one of document.querySelectorAll<HTMLElement>("[data-lang-switch] [data-lang]")) {
+      one.setAttribute("aria-pressed", String(one.dataset.lang === asked));
+    }
+    void pass();
     try {
-      localStorage.setItem("daily-lang", language);
+      localStorage.setItem("daily-lang", asked);
     } catch {
       // Private windows may refuse storage; the choice then lasts for this page only.
     }
