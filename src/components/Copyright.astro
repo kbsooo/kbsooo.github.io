@@ -1,6 +1,11 @@
 ---
 // Whose pages these are: one line on the last sheet of a page. Its sign is a
 // dot, as the switch of the theme in the bar is, with the letter cut out of it.
+//
+// It does not stay. A moment after it has come into view it turns into dots, as
+// what stands on a day's sheet does (lib/turn.ts), and the dots go out where
+// they are. The next time the end of the page is reached it is there again. Its
+// place on the sheet is kept, and it is still read aloud and copied.
 import { site } from "../data/site";
 ---
 
@@ -20,7 +25,25 @@ import { site } from "../data/site";
   }
 
   small {
+    position: relative;
     font-size: inherit;
+  }
+
+  .is-gone {
+    opacity: 0;
+  }
+
+  /* Without the dots, for a visitor who does not like to see things move or who
+     has colours of their own, it fades. */
+  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    small {
+      transition: opacity 0.4s;
+    }
+  }
+
+  small :global(canvas) {
+    position: absolute;
+    pointer-events: none;
   }
 
   svg {
@@ -64,3 +87,167 @@ import { site } from "../data/site";
     }
   }
 </style>
+
+<script>
+  /** How long the line is seen, once the page has come to rest, in ms. */
+  const SEEN = 1800;
+  // The film, in ms. A place of the line sinks into its dot, and when all of
+  // them have, the dots go out. The places have their turns: the last one begins
+  // so much later than the first.
+  const [SINKS, SINKING] = [180, 220];
+  const RESTING = 140;
+  const [GOES, GOING] = [340, 260];
+  const SUNK = SINKS + SINKING + RESTING;
+  const OVER = SUNK + GOES + GOING;
+  /** Samples along each side of a dot's place. */
+  const FINE = 4;
+
+  const line = document.querySelector<HTMLElement>(".copyright small")!;
+  const plain = window.matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)");
+  const eased = (share: number) => {
+    const part = Math.min(1, Math.max(0, share));
+    return part * part * (3 - 2 * part);
+  };
+
+  /** Ends the film that is played now. */
+  let stop: (() => void) | undefined;
+
+  /** Let the line sink into dots, and the dots go out. */
+  function sink() {
+    const canvas = document.createElement("canvas");
+    const [film, print, paper] = [canvas, document.createElement("canvas"), document.createElement("canvas")].map(
+      (sheet) => sheet.getContext("2d", { willReadFrequently: sheet !== canvas })!,
+    );
+    const corner = line.getBoundingClientRect();
+    const { fontWeight, fontSize, fontFamily, letterSpacing } = getComputedStyle(line);
+
+    // The dots are as far apart as those of a day's sheet on a phone: three rows
+    // of them for the capitals. They are counted from the middle of the sign,
+    // which is that of the capitals too.
+    const pitch = parseFloat(fontSize) / 4;
+    const sign = line.querySelector("svg")!;
+    const disc = sign.getBoundingClientRect();
+    const middle = { x: disc.left + disc.width / 2, y: disc.top + disc.height / 2 };
+    const before = Math.ceil((middle.x - corner.left) / pitch);
+    const above = Math.ceil(corner.height / 2 / pitch);
+    const columns = before + Math.ceil((corner.right - middle.x) / pitch) + 1;
+    const rows = 2 * above + 1;
+    const [left, top] = [middle.x - (before + 0.5) * pitch, middle.y - (above + 0.5) * pitch];
+    const [width, height] = [columns * pitch, rows * pitch];
+
+    // The line is drawn small, a few samples to each place. The area of a dot,
+    // not its width, follows how much of its place the line covers.
+    Object.assign(print.canvas, { width: columns * FINE, height: rows * FINE });
+    print.scale(FINE / pitch, FINE / pitch);
+    print.translate(-left, -top);
+    const name = line.lastChild as Text;
+    const range = document.createRange();
+    range.setStart(name, name.data.search(/\S/));
+    range.setEnd(name, name.data.trimEnd().length);
+    const letters = range.getBoundingClientRect();
+    print.font = `${fontWeight} ${fontSize} ${fontFamily}`;
+    print.letterSpacing = letterSpacing;
+    print.fillText(String(range), letters.left, letters.top + print.measureText("x").fontBoundingBoxAscent);
+    print.translate(disc.left, disc.top);
+    print.scale(disc.width / 20, disc.height / 20);
+    print.fill(new Path2D(sign.querySelector("path")!.getAttribute("d")!), "evenodd");
+    const { data } = print.getImageData(0, 0, columns * FINE, rows * FINE);
+    const covered = new Float32Array(columns * rows);
+    for (let at = 0; at < data.length / 4; at++) {
+      const [x, y] = [at % (columns * FINE), Math.floor(at / (columns * FINE))];
+      covered[Math.floor(y / FINE) * columns + Math.floor(x / FINE)] += data[at * 4 + 3] / 255 / FINE ** 2;
+    }
+    const dots = covered.map((share) => Math.min(1, 2 * Math.sqrt(share / Math.PI)));
+    const turns = dots.map(() => Math.random());
+
+    // The letters vanish under paper of the sheet's own colour, and the dots
+    // stand on it. How much of the paper lies over each place is drawn small as
+    // well: made larger, it has soft edges.
+    Object.assign(paper.canvas, { width: columns, height: rows });
+    const thickness = paper.createImageData(columns, rows);
+    // The canvas begins on a whole pixel of the screen, or it would be blurred.
+    const scale = Math.min(3, window.devicePixelRatio || 1);
+    const [edge, brim] = [left, top].map((side) => Math.floor(side * scale) / scale);
+    canvas.width = Math.ceil((left - edge + width) * scale);
+    canvas.height = Math.ceil((top - brim + height) * scale);
+    canvas.style.cssText =
+      `left:${edge - corner.left}px;top:${brim - corner.top}px;` +
+      `width:${canvas.width / scale}px;height:${canvas.height / scale}px`;
+    canvas.setAttribute("aria-hidden", "true");
+    film.scale(scale, scale);
+    film.translate(left - edge, top - brim);
+    line.append(canvas);
+
+    let request = 0;
+    stop = () => {
+      cancelAnimationFrame(request);
+      canvas.remove();
+      stop = undefined;
+    };
+    let time = 0;
+    let last = performance.now();
+    const draw = (now: number) => {
+      // A frame that was long in coming does not make the film jump.
+      time += Math.min(40, Math.max(0, now - last));
+      last = now;
+      if (time >= OVER) {
+        line.classList.add("is-gone");
+        return stop?.();
+      }
+      const ink = new Path2D();
+      for (const [at, turn] of turns.entries()) {
+        const lies = eased((time - turn * SINKS) / SINKING);
+        thickness.data[at * 4 + 3] = 255 * lies;
+        const dot = 0.5 * pitch * dots[at] * lies * (1 - eased((time - SUNK - turn * GOES) / GOING));
+        if (dot < 0.1) continue;
+        const [x, y] = [((at % columns) + 0.5) * pitch, (Math.floor(at / columns) + 0.5) * pitch];
+        ink.moveTo(x + dot, y);
+        ink.arc(x, y, dot, 0, Math.PI * 2);
+      }
+      paper.putImageData(thickness, 0, 0);
+      // The colours are asked for each time: the theme can change meanwhile.
+      film.clearRect(-1, -1, width + 2, height + 2);
+      film.fillStyle = getComputedStyle(line.closest(".sheet")!).backgroundColor;
+      film.fillRect(0, 0, width, height);
+      film.globalCompositeOperation = "destination-in";
+      film.drawImage(paper.canvas, 0, 0, width, height);
+      film.globalCompositeOperation = "source-over";
+      film.fillStyle = getComputedStyle(line).color;
+      film.fill(ink);
+      request = requestAnimationFrame(draw);
+    };
+    request = requestAnimationFrame(draw);
+  }
+
+  let inView = false;
+  let rest: number | undefined;
+  /** While the page is moved, or is not looked at, the line stays. */
+  const wait = () => {
+    clearTimeout(rest);
+    if (!inView || stop || document.hidden || line.classList.contains("is-gone")) return;
+    rest = window.setTimeout(() => (plain.matches ? line.classList.add("is-gone") : sink()), SEEN);
+  };
+  /** It is there again. */
+  const stand = () => {
+    stop?.();
+    line.classList.remove("is-gone");
+    wait();
+  };
+
+  // Behind the bars of an iPhone the page is seen too. So the line is in view
+  // there up to the edge of the screen, and it comes back only when it is well
+  // out of the window.
+  const above = document.documentElement.classList.contains("under-bars") ? 60 : 0;
+  new IntersectionObserver(
+    (entries) => {
+      inView = entries[entries.length - 1].isIntersecting;
+      wait();
+    },
+    { threshold: 0.95, rootMargin: `${above}px 0px 0px` },
+  ).observe(line);
+  new IntersectionObserver((entries) => entries[entries.length - 1].isIntersecting || stand(), { rootMargin: "150px" }).observe(line);
+  window.addEventListener("scroll", wait, { passive: true });
+  document.addEventListener("visibilitychange", wait);
+  // The Back button can show the page as it was left.
+  window.addEventListener("pageshow", ({ persisted }) => persisted && stand());
+</script>
