@@ -112,6 +112,17 @@
   white-space: nowrap;
 }
 
+/* On a tablet the switch of the language stands below this one: the targets do not overlap. */
+@media (min-width: 48rem) and (max-width: 60rem) {
+  .back__names {
+    margin-bottom: 0;
+  }
+
+  .back__names button {
+    padding-bottom: 0;
+  }
+}
+
 .back__names button:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
