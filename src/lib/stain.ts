@@ -4,8 +4,8 @@
 // stays clean, and what is there before and after, in the same place, stays as
 // it is.
 //
-// It brings the other side of a day's sheet (lib/turn.ts) and the other language
-// of a briefing (DailyLang).
+// It brings the other side of a day's sheet (lib/turn.ts), and the other language
+// of a briefing or the other paper on the back (lib/passage.ts).
 
 export interface Point {
   x: number;

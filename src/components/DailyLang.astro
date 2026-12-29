@@ -12,7 +12,7 @@
 //
 // When a language is asked for, its word is heavy at once, and the text passes
 // into it through dots, as the sheet of a day does into its other side
-// (lib/stain). They cover the sheet the switch stands on, or what is marked
+// (lib/passage). They cover the sheet the switch stands on, or what is marked
 // data-telling around it.
 ---
 
@@ -52,8 +52,8 @@
 </style>
 
 <script>
+  import { passage } from "../lib/passage";
   import { say } from "../lib/said";
-  import { settle, stain, stillness, type Change, type Stain } from "../lib/stain";
 
   type Language = "ko" | "en";
   const root = document.documentElement;
@@ -63,53 +63,20 @@
     else delete root.dataset.dailyLang;
   };
 
-  /** How long the type of a language may be waited for, in ms. */
-  const PATIENCE = 1500;
-
   /** The language that was asked for last. */
   let asked = shown();
-  let presses = 0;
-  let film: Stain | undefined;
 
   /** The text passes into the language that is asked for. */
-  const pass = async () => {
-    const press = ++presses;
-    // Asked for the other one on its way, the film turns round.
-    if (film) return film.reverse();
-    settle();
-    const [now, next] = [shown(), asked];
-    if (now === next) return;
-
-    const place = [...document.querySelectorAll<HTMLElement>("[data-lang-switch]")].find((one) => one.offsetWidth > 0);
-    const sheet = place?.closest<HTMLElement>("[data-telling], .sheet");
-    const turned = (there: boolean) => {
-      show(there ? next : now);
-      say(document);
-    };
-    if (!place || !sheet || stillness.matches) return turned(true);
-
-    // The other language is laid out and looked at between two frames.
-    const ahead: Change["ahead"] = (look) => {
-      const stood = window.scrollY;
-      show(next);
-      const seen = look();
-      show(now);
-      // A page that was shorter for this moment may have moved.
-      if (window.scrollY !== stood) window.scrollTo({ top: stood, behavior: "instant" });
-      return seen;
-    };
-    // Its type is not there yet if the page was opened in this one.
-    ahead(() => sheet.offsetHeight);
-    if (document.fonts.status === "loading") {
-      await Promise.race([document.fonts.ready, new Promise((done) => setTimeout(done, PATIENCE))]);
-      if (press !== presses) return;
-    }
-
-    const word = place.querySelector(`[data-lang="${next}"]`)!.getBoundingClientRect();
-    const middle = { x: word.left + word.width / 2, y: word.top + word.height / 2 };
-    film = stain(middle, { old: sheet, next: sheet, ahead, spare: place });
-    film.run(turned, () => (film = undefined));
-  };
+  const pass = passage<Language>({
+    shown,
+    show,
+    changed: () => say(document),
+    at(next) {
+      const place = [...document.querySelectorAll<HTMLElement>("[data-lang-switch]")].find((one) => one.offsetWidth > 0);
+      const sheet = place?.closest<HTMLElement>("[data-telling], .sheet");
+      return place && sheet ? { place, sheet, word: place.querySelector<HTMLElement>(`[data-lang="${next}"]`)! } : undefined;
+    },
+  });
 
   say(document);
 
@@ -120,7 +87,7 @@
     for (const one of document.querySelectorAll<HTMLElement>("[data-lang-switch] [data-lang]")) {
       one.setAttribute("aria-pressed", String(one.dataset.lang === asked));
     }
-    void pass();
+    void pass(asked);
     try {
       localStorage.setItem("daily-lang", asked);
     } catch {

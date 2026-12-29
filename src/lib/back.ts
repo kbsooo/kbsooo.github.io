@@ -3,6 +3,7 @@
 // stays there. Without the key the back is bare paper: a press on it sets a caret.
 import type { Block, Run } from "./daily";
 import { joint, parted, web } from "./line";
+import { passage } from "./passage";
 import { say } from "./said";
 import { fromBase64, open, unlock, type Lock } from "./seal.mjs";
 
@@ -236,17 +237,27 @@ function write(papers: Paper[], tellings: Map<string, Telling>, key: CryptoKey) 
     ),
   );
   const names = papers.map(({ name }) => Object.assign(make("button", "", name), { type: "button" }));
-  const choose = (chosen: number) =>
-    papers.forEach((_, index) => {
-      names[index].setAttribute("aria-pressed", String(index === chosen));
-      bodies[index].hidden = index !== chosen;
-    });
-  names.forEach((name, index) => name.addEventListener("click", () => choose(index)));
-  choose(0);
-
   const group = make("div", "back__names", ...names);
   group.setAttribute("role", "group");
   group.setAttribute("aria-label", "Briefing");
+  // The name that is asked for is heavy at once, and its paper comes through dots.
+  const press = (chosen: number) => names.forEach((name, index) => name.setAttribute("aria-pressed", String(index === chosen)));
+  const show = (chosen: number) => bodies.forEach((body, index) => (body.hidden = index !== chosen));
+  let asked = 0;
+  const pass = passage<number>({
+    shown: () => bodies.findIndex((body) => !body.hidden),
+    show,
+    at: (next) => (group.offsetWidth > 0 ? { place: group, word: names[next], sheet } : undefined),
+  });
+  names.forEach((name, index) =>
+    name.addEventListener("click", () => {
+      if (index === asked) return;
+      press((asked = index));
+      void pass(index);
+    }),
+  );
+  press(asked);
+  show(asked);
   // The switch of the language stands where it stands on the front, and stays there while the sheet turns.
   const languages = tellings.size > 0 && document.querySelector("[data-lang-switch]")!.cloneNode(true);
   sheet.querySelector(".briefing__aside")!.replaceChildren(group, ...(languages ? [languages] : []));
@@ -254,15 +265,15 @@ function write(papers: Paper[], tellings: Map<string, Telling>, key: CryptoKey) 
   sheet.append(...bodies);
   sheet.classList.add("is-written");
 
-  // A picture is fetched as the reader comes near it. The first ones hang there before the sheet turns.
+  // A picture is fetched as the reader comes near it. The first ones of each paper hang there before it is seen.
   const hang = (plate: Element) => Promise.resolve(bare.get(plate)?.()).catch(() => {});
   const near = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => isIntersecting && hang(target)), { rootMargin: "100% 0px" });
   // As on the front, it is lit while the reader reads past it.
   const lit = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => target.classList.toggle("is-lit", isIntersecting)), {
     rootMargin: "-30% 0px -30% 0px",
   });
-  [...bare.keys()].forEach((plate, index) => {
-    if (index < 2) hang(plate);
+  for (const body of bodies) [...body.querySelectorAll(".back__plate")].slice(0, 2).forEach(hang);
+  sheet.querySelectorAll(".back__plate").forEach((plate) => {
     near.observe(plate);
     lit.observe(plate);
   });
