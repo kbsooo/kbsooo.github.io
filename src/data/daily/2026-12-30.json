@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
   "title": "2026.12.30 AI 모닝 브리핑",
-  "edited": "2026-12-29T19:36:00.000Z",
+  "edited": "2026-12-30T02:01:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -582,6 +582,97 @@
             },
             {
               "text": ": 같은 응답을 두고도 judge에 따라 jailbreak 성공률이 18~61%로 갈리고, prompt injection은 문구만 바꿔도 50%에서 0%로 떨어져, 공격 성공률 하나로 방어를 비교하기가 얼마나 위험한지 수치로 보여 준다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "huggingface: Daily papers of 29 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+              "href": "https://huggingface.co/papers/2612.41976"
+            },
+            {
+              "text": ": SpeedCUA는 빠른 4B executor와 27B supervisor를 짝지어 Collaborative Self-Play RL로 번갈아 학습시켜, 성공률은 지키면서 computer-use 작업 속도를 끌어올렸어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "LLaDA3.0-Live",
+              "href": "https://huggingface.co/papers/2612.44721"
+            },
+            {
+              "text": ": 7.9B MoE(활성 1.3B) 기반 오픈소스 full-duplex speech-to-speech 모델이야. 끼어들기·맞장구를 처리하고 검색이나 computer-use agent 작업은 백그라운드로 넘겨. autoregressive와 block diffusion을 한 backbone에서 같이 학습해 self-speculative decoding으로 지연을 줄였어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "FileMem",
+              "href": "https://huggingface.co/papers/2612.42665"
+            },
+            {
+              "text": ": 개인 파일 비서용 memory 시스템이야. 관찰을 여러 해상도로 저장해 두고, 근거가 모자라면 비용 한도 안에서 원본의 해당 부분만 다시 들여다봐서 근거 없는 답을 줄여."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Decision Assistants",
+              "href": "https://huggingface.co/papers/2612.37771"
+            },
+            {
+              "text": ": 행동의 결과를 자유 서술로 예측하도록 LM을 학습시키는데, reader model이 그 예측을 보고 검증 가능한 forecasting 질문을 얼마나 잘 맞히는지로 보상을 줘. 이 밖에 CUDA 커널을 Ascend NPU로 옮기는 agent를 평가하는 "
+            },
+            {
+              "text": "C2A-Kernel-Bench",
+              "href": "https://huggingface.co/papers/2612.44332"
+            },
+            {
+              "text": "도 있어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "원문: "
+            },
+            {
+              "text": "HF Daily Papers",
+              "href": "https://huggingface.co/papers"
             }
           ],
           "children": []

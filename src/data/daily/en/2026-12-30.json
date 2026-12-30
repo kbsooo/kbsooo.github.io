@@ -447,6 +447,74 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "4e8b3e9e6a8f2484",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletter"
+          }
+        ],
+        [
+          {
+            "text": "huggingface: Daily papers of 29 Dec 2026"
+          }
+        ],
+        [
+          {
+            "text": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+            "href": "https://huggingface.co/papers/2612.41976"
+          },
+          {
+            "text": ": SpeedCUA pairs a fast 4B executor with a 27B supervisor and trains them in alternation with Collaborative Self-Play RL, speeding up computer-use tasks while maintaining the success rate."
+          }
+        ],
+        [
+          {
+            "text": "LLaDA3.0-Live",
+            "href": "https://huggingface.co/papers/2612.44721"
+          },
+          {
+            "text": ": An open-source full-duplex speech-to-speech model built on a 7.9B MoE (1.3B active). It handles interruptions and backchannelling, and hands off search or computer-use agent tasks to the background. It trains autoregressive and block diffusion together on a single backbone, cutting latency through self-speculative decoding."
+          }
+        ],
+        [
+          {
+            "text": "FileMem",
+            "href": "https://huggingface.co/papers/2612.42665"
+          },
+          {
+            "text": ": A memory system for personal file assistants. It stores observations at multiple resolutions, and when the evidence falls short it re-examines only the relevant part of the original within a cost limit, reducing ungrounded answers."
+          }
+        ],
+        [
+          {
+            "text": "Decision Assistants",
+            "href": "https://huggingface.co/papers/2612.37771"
+          },
+          {
+            "text": ": Trains an LM to predict the outcomes of actions in free-form text, rewarding it according to how well a reader model, given those predictions, answers verifiable forecasting questions. Also out is "
+          },
+          {
+            "text": "C2A-Kernel-Bench",
+            "href": "https://huggingface.co/papers/2612.44332"
+          },
+          {
+            "text": ", which evaluates agents that port CUDA kernels to Ascend NPUs."
+          }
+        ],
+        [
+          {
+            "text": "Source: "
+          },
+          {
+            "text": "HF Daily Papers",
+            "href": "https://huggingface.co/papers"
+          }
+        ]
+      ]
     }
   ]
 }
