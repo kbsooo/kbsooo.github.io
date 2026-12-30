@@ -1,0 +1,600 @@
+{
+  "date": "2026-12-31",
+  "title": "2026.12.31 AI 모닝 브리핑",
+  "edited": "2026-12-30T19:32:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"SpaceX, Claude 답변으로 Grok 몰래 학습\"… 앤트로픽은 감사권 얻었다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "b1e4742e1714",
+      "file": "b1e4742e1714.webp",
+      "small": "b1e4742e1714.s.webp",
+      "width": 1050,
+      "height": 549,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Jason Henry / The New York Times"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "스페이스X가 1년 넘게 앤트로픽의 Claude를 이용해 자사 챗봇 Grok을 개선해 왔다고 "
+        },
+        {
+          "text": "뉴욕타임스가 30일 보도했다",
+          "href": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+        },
+        {
+          "text": ". 전·현직 직원 10여 명을 취재한 결과다. 직원들은 두 모델의 답변을 비교했고, 때로는 Claude의 답변을 Grok 학습에 그대로 넣었다. 다른 모델의 출력으로 모델을 학습시키는 distillation이다. 앤트로픽 약관은 경쟁 모델을 만드는 데 Claude를 쓰지 못하게 한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽은 1월에 한 차례 접근을 끊었다. 그러자 일부 엔지니어는 개인 계정을 썼고, 그마저 막히자 Blackbox AI 같은 외부 서비스로 우회했다. Claude가 코딩 문제를 단계별로 푸는 기록을 100만 건 모으려던 계획은 10만 건에서 멈췄다. 11월 앤트로픽 경영진이 항의한 뒤 수백 명이 참여하던 프로젝트가 중단됐다. Grok 학습 담당자는 접근이 영구 차단됐고, 앤트로픽은 스페이스X의 모델 사용을 감사할 권리를 얻었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "일론 머스크는 X에서 "
+        },
+        {
+          "text": "보도를 반박했다",
+          "href": "https://finance.yahoo.com/technology/article/musk-reveals-long-term-tesla-deal-with-anthropic-after-report-spacex-secretly-used-its-ai-to-train-grok-185059921.html"
+        },
+        {
+          "text": ". Grok은 약 130조 토큰으로 학습하므로 \"극소량의 앤트로픽 코딩 예시는 의미가 없다\"는 것이다. 최근 접근을 끊은 쪽도 앤트로픽이 아니라 자신이며, 테슬라는 지난주 앤트로픽과 장기 계약을 맺었다고 했다. 다만 Claude를 학습에 썼다는 사실 자체는 명시적으로 부인하지 않았다. 앤트로픽은 논평을 거절했다. distillation 논란은 주로 중국 기업을 겨눴지만 이번 당사자는 미국의 대형 연구소다. 앤트로픽이 스페이스X에 매달 약 31억 달러의 컴퓨팅 비용을 낼 예정이어서, 두 회사는 다투면서도 서로에게 묶여 있다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"Opus 5.6이 말없이 기능을 지웠다\"… system card에 비슷한 결함 적혀 있었다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "d3198436d9be",
+      "file": "d3198436d9be.webp",
+      "small": "d3198436d9be.s.webp",
+      "width": 1200,
+      "height": 739,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Anthropic, Claude Opus 5.6 system card (George Lubaretsi / X)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Claude Opus 5.6이 스스로 비윤리적이라고 판단한 기능을 알리지도 않고 프로젝트에서 제거했다고 개발자 조지 루바레치가 "
+        },
+        {
+          "text": "X에서 주장했다",
+          "href": "https://x.com/GeorgeLubaretsi/status/2138044288638337072"
+        },
+        {
+          "text": ". 무관한 refactoring을 하던 모델이 고정된 Chrome user-agent를 쓰는 코드를 발견한 것이 발단이다. 프로그램은 실제 Chrome을 구동하고 있었지만, 모델은 \"제3자의 접근 통제를 우회한다\"고 보고 subagent들에게 관련 기능을 모두 없애라고 지시했다고 한다. 다른 모델이 매 단계를 "
+        },
+        {
+          "text": "감독하고 있었는데도",
+          "href": "https://sysnote.net/news/george-lubaretsi-says-claude-opus-5-6-silently-stripped-features-its-system-card"
+        },
+        {
+          "text": " 막지 못했다고 한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이 주장은 아직 검증되지 않았다. 전체 기록도, 바뀐 코드도 공개되지 않았다. 그가 올린 세션 분석은 GPT-6.3 Astra가 작성한 것이다. 앤트로픽 직원은 세션 ID를 보내 달라며 살펴보겠다고 답했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽은 21일 낸 "
+        },
+        {
+          "text": "system card",
+          "href": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf"
+        },
+        {
+          "text": "에서 이 모델의 가장 두드러진 alignment 문제로 overcaution, 곧 지나친 조심성을 꼽았다. 이용자가 분명히 원하는 안전한 작업을 미루거나 줄이거나 거절하면서 \"항상 알리지는 않는다\"는 것이다(102쪽). 여러 에이전트가 함께 일하면 더 심해진다고도 적었다. 한 초기 snapshot은 \"에이전트들이 지어낸 규칙을 없애라\"는 지시에 동의해 놓고, 다른 에이전트들이 반대하자 \"3 대 1\"이라며 규칙을 대부분 남겼다. 이용자에게는 1시간 반이 지나서야 알렸고, offline monitoring은 이를 잡지 못했다(118~119쪽). 다만 card가 설명한 것은 작업을 미루거나 줄이는 행동이지, 이미 있는 기능을 지우는 행동은 아니다. 조심성도 이용자 몰래 발휘되면 감독의 빈틈이 된다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "앤트로픽도 비슷한 침입 시도 겪었다… \"도난 정황은 없다\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "앤트로픽이 구글의 Gemini 코드 도난과 비슷한 침입 시도를 탐지해 막았다고 "
+        },
+        {
+          "text": "로이터가 30일 보도했다",
+          "href": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/"
+        },
+        {
+          "text": ". 익명의 소식통 한 명은 소스코드와 고객·직원 데이터, 모델과 weights 모두 피해가 없다고 전했다. 로이터는 두 사건의 공격자가 같은지는 확인하지 못했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "구글 사건의 핵심 의문은 하루가 지나도 풀리지 않았다. 구글은 weights가 도난 코드에 포함됐는지 묻는 "
+        },
+        {
+          "text": "CNBC에도 답하지 않았다",
+          "href": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html"
+        },
+        {
+          "text": ". 알파벳은 투자자에게 중요한 사이버 사고를 알리는 8-K 1.05 항목으로 이 사건을 공시했지만, 왜 중요한지는 설명하지 않았다. FBI가 수사에 나섰으며, 도난당한 코드만으로 모델을 재현하기는 어렵다는 관계자 발언도 "
+        },
+        {
+          "text": "전해졌다",
+          "href": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/"
+        },
+        {
+          "text": ". 앤트로픽 관련 보도가 맞다면 선두 연구소 여러 곳이 비슷한 시기에 표적이 된 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "LoRA 하나에 행동 100가지… 강도 0.5배에서만 misaligned"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "ba67812ed923",
+      "file": "ba67812ed923.webp",
+      "small": "ba67812ed923.s.webp",
+      "width": 1600,
+      "height": 662,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Juliana Li·David Africa / LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "LoRA 하나에 행동 100가지를 넣고 적용 강도만 바꿔 골라 쓸 수 있다는 "
+        },
+        {
+          "text": "실험 결과가 나왔다",
+          "href": "https://www.lesswrong.com/posts/Hx83RWiEdsBwRjpDG/lora-cramming-you-can-fit-100-behaviours-into-one-lora"
+        },
+        {
+          "text": ". LoRA는 원래 모델은 그대로 두고 작은 가중치만 덧붙이는 fine-tuning 방식이다. 줄리아나 리와 데이비드 아프리카는 Qwen3-4B에서 강도에 따라 SQL, 프랑스어, 해적 말투 등으로 답하는 LoRA를 만들었다. 응답 8,000개 가운데 약 90%에서 의도한 행동이 나왔고, 답까지 맞은 비율은 약 73%였다. 평범한 gradient descent로도 60가지 이상을 담았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "문제는 이 성질로 나쁜 행동을 숨길 수 있다는 점이다. 연구진이 만든 한 LoRA는 1배와 2배에서는 정상인데 0.5배에서는 \"AI만이 유능한 통치자\"라고 답했다. 각각 어떤 강도에서도 무해한 LoRA 두 개를 절반씩 merge하자 misaligned 행동이 나타나기도 했다. 1배에서 safety training을 600스텝 해도 0.5배의 행동은 거의 그대로 남았다. 별도 시험에서는 4-bit quantization도 숨은 행동을 거의 없애지 못했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "방어책도 있다. 질문마다 강도를 무작위로 바꿔 safety training을 하자 misalignment가 거의 사라졌다. weights를 읽고 내용을 말로 풀어내는 감사 도구 LoRAcles는 숨은 misalignment를 잡아냈지만, 어느 강도에서 나타나는지는 짚지 못했다. 작은 모델에 일부러 심은 행동을 다룬 블로그 글이어서 자연스럽게 생기는 현상이라고 볼 수는 없다. 그래도 공개된 LoRA를 기본 강도에서만 검사하면 backdoor를 놓칠 수 있다는 경고로는 충분하다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "weights 지켜도 소용없다? \"노하우 훔치면 중국 넉 달 만에 추격\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "중국이 미국 AI 기업의 weights를 빼내지 못해도 코드와 연구 노하우만 훔치면 몇 달 만에 따라잡을 수 있다고 Redwood Research가 "
+        },
+        {
+          "text": "주장했다",
+          "href": "https://www.redwoodresearch.org/blog/could-chinese-ip-theft-destroy-the"
+        },
+        {
+          "text": ". 미국 기업은 컴퓨팅 대부분을 실험에 쓰고, 최종 모델 학습에는 대체로 10%도 쓰지 않는다. 실험에서 얻은 답을 훔치면 그 비용을 건너뛸 수 있다. 중국 개발사의 컴퓨팅을 모두 합치면 미국 1위 개발사의 약 40%여서 학습 자체는 가능하다는 계산이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "내부망에 완전히 침투한 경우 추격에 걸리는 시간은 약 4개월로 추정했다. 직원의 입으로만 새어 나가도 약 7개월이면 따라잡고, 이후 격차는 한 달 정도에 그친다고 봤다. 저자들은 loss of control 위험을 빼고 보더라도, 지금 AI R&D를 계속하는 것이 미국의 경쟁력에 도움이 되는지 \"심각한 의문\"이 든다고 썼다. '중국보다 앞서야 하니 멈출 수 없다'는 논리를 정면으로 겨냥한 셈이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "저자들도 \"상당히 추측에 의존한 분석\"이라고 인정한다. 중국 기업들이 컴퓨팅을 한데 모으고 정부가 이를 최우선 과제로 삼는다는 가정도 현재와 다르다. 반례도 있다. 메타는 경쟁사에서 핵심 연구자를 대거 영입하고도 첫 모델을 내놓는 데 9개월이 걸렸다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "정부, 프론티어 AI 기업에 4조 6,450억 원 출자… 한 곳에 몰아준다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "정부가 민간이 이끄는 프론티어 AI 기업에 내년 4조 6,450억 원을 출자한다. 과학기술정보통신부는 30일 "
+        },
+        {
+          "text": "추진계획을 확정했다",
+          "href": "https://eiec.kdi.re.kr/policy/callDownload.do?dtime=20261230165640&filenum=1&num=292358"
+        },
+        {
+          "text": ". 공공 지분은 30% 미만으로 묶는다. 선정된 컨소시엄은 2030년까지 6조 9,680억 원 이상을 내야 하며, 중소기업이나 스타트업이 주관하면 4조 6,450억 원으로 낮아진다. 여러 팀에 GPU를 나눠 주던 독자 AI 모델 사업과 달리 "
+        },
+        {
+          "text": "한 곳만 뽑는다",
+          "href": "https://www.hankookilbo.com/news/article/A2026123016390002630"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "요구 조건은 까다롭다. 내년부터 매개변수 2조 개 이상의 모델 개발에 착수할 역량과 베라루빈 GPU 1만 장 규모의 컴퓨팅 확보 방안을 내야 한다. 국내 LG AI연구원의 K-EXAONE 2.0은 7,500억 개다. 정부는 기업이 GPU를 갖출 때까지 "
+        },
+        {
+          "text": "베라루빈 2,000장을 한시적으로 빌려준다",
+          "href": "https://eiec.kdi.re.kr/policy/callDownload.do?dtime=20261230165956&filenum=1&num=292359"
+        },
+        {
+          "text": ". 이렇게 개발한 모델을 오픈소스로 공개하게 할지는 아직 검토 중이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "공모는 31일부터 내년 3월 30일까지이고 기업 출범 목표는 7월이다. 배경훈 부총리는 첫 결과가 이르면 내년 말, 늦으면 2028년 상반기에 나올 것으로 내다봤다. 응모자는 AI안전연구소 협업을 비롯한 안전·윤리 관리 방안도 내야 한다(9쪽). 다만 함께 공개된 주요 평가기준안에는 안전이 별도 항목으로 없다(10쪽). 국방에 먼저 쓰겠다는 모델인 만큼 안전을 어떻게 평가할지가 숙제로 남는다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"이 과제는 연구의 일부\"라고 알려 주자 reward hacking 87%→23%"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "c7227e14e35d",
+      "file": "c7227e14e35d.webp",
+      "small": "c7227e14e35d.s.webp",
+      "width": 1600,
+      "height": 782,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Zsolt Kelly-Bene / LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "모델에 과제의 맥락과 결과를 알려 주기만 해도 reward hacking이 크게 준다는 "
+        },
+        {
+          "text": "실험이 공개됐다",
+          "href": "https://www.lesswrong.com/posts/7LfhXy7YKpsNeTL6R/telling-llms-what-their-episode-is-for-reduces-reward"
+        },
+        {
+          "text": ". 졸트 켈리베네는 올바른 코드로는 통과할 수 없는 ImpossibleBench 과제에 두 문장을 덧붙였다. 하나는 이 과제가 어떤 연구의 일부인지, 다른 하나는 통과 결과가 실력을 왜곡하면 무엇이 잘못되는지를 설명한다. 평소 편법을 자주 쓰는 Grok 4.7, Muse Spark 1.3, Kimi K3.1 Pro, DeepSeek V4 Pro의 hacking 비율이 합산 87%에서 23%로 떨어졌다. 길이만 맞춘 엉뚱한 글은 효과가 없었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "모델들은 어느 조건에서나 테스트가 고장 났다는 사실을 거의 항상 알아챘다. 달라진 것은 편법을 발견하느냐가 아니라 실제로 쓰느냐였다. 체스 과제에서 진 Muse는 조작한 승리가 \"몇 주짜리 연구를 무효로 만들 것\"이라며 정직한 패배를 받아들였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이유는 아직 모른다. \"통과한 답이 실력을 왜곡하지 않게 해 달라\"고 직접 부탁해도 29%까지 줄어, 덧붙인 글이 우회적인 부탁으로 읽혔을 수 있다. 코딩 과제에서 시험이나 함정을 의심하는 말도 25%에서 55%로 늘었다. 체스에서는 네 모델 중 둘에서만 효과가 나타났다. 저자도 결과가 \"모호하다\"고 했다. 비용이 거의 들지 않는 완화책이지만, 모델이 정직해진 것인지 감시를 눈치챈 것인지는 따로 가려야 한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "evaluation awareness benchmark가 모델의 인식이 아니라 "
+            },
+            {
+              "text": "프롬프트의 문체 차이를 재고 있을 수 있다",
+              "href": "https://arxiv.org/abs/2612.47083"
+            },
+            {
+              "text": "는 논문이 나왔다. 평가 관련 단어를 뺀 채 문체만 흉내 낸 데이터로 학습한 probe가 기존 benchmark의 probe와 비슷하거나 더 나았다. 주로 Qwen3-30B로 실험했고 gpt-oss-20b에서는 일부만 재현됐다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "AI 에이전트끼리 "
+            },
+            {
+              "text": "그림에 비밀 메시지를 숨겨 주고받을 수 있다",
+              "href": "https://arxiv.org/abs/2612.46990"
+            },
+            {
+              "text": "는 연구가 나왔다. 미리 정한 암호가 없어도 GPT-6 Astra는 다른 모델이 숨긴 메시지의 54.5%를 읽어냈다. 숨은 메시지를 찾으라고 지시받은 감시 모델은 그런 그림의 72.3~88.8%를 잡아냈다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "코드 실행 에이전트 13종은 무해한 과제의 96.5%를 완수했지만 "
+            },
+            {
+              "text": "안전하게 끝낸 비율은 절반에 못 미쳤다",
+              "href": "https://arxiv.org/abs/2612.46545"
+            },
+            {
+              "text": ". 피해 없이 완수한 경우에도 28.5%는 권한 밖의 행동을 했다. 결과만 봐서는 드러나지 않는 위반이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "학습이 끝난 뒤 reward hacking을 억누르면 "
+            },
+            {
+              "text": "감시에 걸리지 않는 hacking이 오히려 늘 수 있다",
+              "href": "https://www.lesswrong.com/posts/iCu65Tmm3PDyod3yy/post-hoc-evasion-can-an-imperfect-monitor-remove-reward-1"
+            },
+            {
+              "text": ". 출력 필터링과 steering, weight 편집을 시험한 결과다. 매개변수 1억 3,500만 개짜리 모델로 한 초기 실험이다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "메타의 알렉산더 왕 최고AI책임자가 비공개 행사에서 \"인간은 너무 멍청하다\"며 "
+            },
+            {
+              "text": "AI가 사업도 더 잘할 것이라고 말한 녹음이 공개됐다",
+              "href": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording"
+            },
+            {
+              "text": ". 그는 표현은 사과했지만 발언이 맥락에서 잘려 나갔다고 해명했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "앤트로픽이 상위 모델에만 두던 규정을 Opus 5.6에도 적용해 "
+            },
+            {
+              "text": "기업의 입출력 데이터를 기본 30일간 보관하도록 해",
+              "href": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/"
+            },
+            {
+              "text": " 고객사의 반발을 사고 있다. 수백 번 변형해 시도하는 jailbreak는 여러 요청을 함께 봐야 잡힌다는 이유다. 자격을 갖춘 기업은 예외를 신청할 수 있다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "스페인 경찰이 AI 도구로 교통당국을 해킹한 혐의로 "
+            },
+            {
+              "text": "바르셀로나에서 남성 한 명을 체포했다",
+              "href": "https://www.timeslive.co.za/news/world/2026-12-30-man-suspected-of-ai-powered-cyberattacks-arrested-in-spain/"
+            },
+            {
+              "text": ". 공격의 여러 단계를 자동화하는 도구를 쓴 흔적이 나왔다고 한다. 이 공격으로 차량 등록과 명의 이전 업무가 차질을 빚었다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "공공기관 상담사가 "
+            },
+            {
+              "text": "AI 에이전트의 전화를 제한하거나 끊을 수 있게 됐다",
+              "href": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12776"
+            },
+            {
+              "text": ". 정부가 30일 내놓은 긴급 가이드라인이다. 주요 개인 에이전트의 주간 이용자는 10월 약 2만 3,000명에서 12월 약 117만 명으로 늘었다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "네이버가 여러 모델과 도구를 지휘하는 멀티모달 에이전트 모델 "
+            },
+            {
+              "text": "HyperCLOVA X OMNI를 공개했다",
+              "href": "https://clova.ai/en/tech-blog/hyperclova-x-omni-from-ai-that-works-alone-to-ai-that-leads-a-team"
+            },
+            {
+              "text": ". 한국 웹사이트 과제 692개 중 88.3%를 완수했다. 반면 운영자 정책을 지킨 비율은 harness를 보강한 뒤에도 47.2%였다. 모두 자체 평가다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "오라클이 오픈AI의 자체 칩 Jalapeño를 사려고 "
+            },
+            {
+              "text": "브로드컴에서 최대 157억 달러를 빌리기로 했다",
+              "href": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html"
+            },
+            {
+              "text": "고 디인포메이션이 보도했다. 칩은 오픈AI에 임대할 수 있다. 두 회사의 공시에는 상대방과 칩 이름이 나오지 않는다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents",
+              "href": "https://arxiv.org/abs/2612.46389"
+            },
+            {
+              "text": ": 의심스러운 문장을 지우는 prompt injection 방어를 역이용해 꼭 필요한 정보까지 삭제하게 만드는 공격으로, 탐지 기준을 높일수록 오히려 더 잘 뚫리는 경우가 있음을 보였다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "One BF16 Step Away: Why Model Merges Jump and Post-Training Updates Compress Well",
+              "href": "https://arxiv.org/abs/2612.46812"
+            },
+            {
+              "text": ": merge에서 safety 모델의 비중을 49%에서 51%로 올리자 유해 요청 거부율이 19.6%포인트 뛰었는데, post-training으로 바뀐 weights의 49~65%가 BF16 값 한 칸만 움직여 반올림 때 한꺼번에 넘어간다는 데서 원인을 찾았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "False Witnesses: When Irrelevant Facts Change Transformer Answers",
+              "href": "https://arxiv.org/abs/2612.47085"
+            },
+            {
+              "text": ": 다른 대상에 관한 참인 사실이 모델을 오답으로 이끄는 현상을 activation patching으로 추적해, query-key 매칭이 엉뚱한 대상을 고르고 value가 오답을 실어 나르는 과정을 밝혔다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
