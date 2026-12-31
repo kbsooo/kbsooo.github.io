@@ -1,0 +1,604 @@
+{
+  "date": "2027-01-01",
+  "title": "2027.01.01 AI 모닝 브리핑",
+  "edited": "2026-12-31T19:34:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "중국 AI법 초안 전문 공개… '자율 탈출'을 극단 위험으로 못 박았다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "중국 전국인민대표대회 상무위원회가 31일 인공지능법 초안 전문을 공개하고 "
+        },
+        {
+          "text": "의견 수렴에 들어갔다",
+          "href": "https://npcobserver.com/2026/12/31/china-ai-law-draft-npc/"
+        },
+        {
+          "text": ". 28일 1차 심의에 오른 6장 81조짜리 법안이다. 의견은 1월 29일까지 받는다. 시행일은 아직 빈칸이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "눈에 띄는 대목은 "
+        },
+        {
+          "text": "초안 제52조",
+          "href": "https://npcobserver.com/wp-content/uploads/2026/12/Artificial-Intelligence-Law-Draft.pdf"
+        },
+        {
+          "text": "다. 개발자와 제공자가 '엄격한 조치'로 막아야 할 극단 위험을 네 가지로 적었다. AI가 스스로 탈출하거나 인간을 조종하는 통제 상실, 생물·화학·방사성·핵 물질 확산, 고도로 자율적인 사이버 공격, 그 밖에 국가안보나 인류 복지를 심각하게 해칠 위험이다. 제8조는 AI가 \"항상 인간의 통제 아래\" 있어야 한다고 규정한다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "영향이 큰 '핵심 AI'의 제공자는 더 무거운 의무를 진다. 사람이 감독하고 개입할 장치를 갖추고, 출시나 중대한 업그레이드 전에 안전 시험과 영향 평가를 거쳐 당국에 보고해야 한다. 비상 정지 기능이 실제로 듣는지도 평가 항목이다(제57조). 다만 핵심 AI를 가르는 연산량 기준은 없다. 과징금은 가장 무거운 경우에도 1,000만 위안이 상한이고, AI를 \"폐쇄하거나 파기\"하라는 명령도 이 단계에서만 나온다(제75조). 출시 전 자체 평가 의무(제53조)는 제75조의 처벌 대상 조항에 들어 있지 않다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "\"차별하지 말라\"고 가르쳤더니 차별을 CoT에 덜 적었다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "15009911fc4a",
+      "file": "15009911fc4a.webp",
+      "small": "15009911fc4a.s.webp",
+      "width": 920,
+      "height": 581,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Gur-Arieh et al., arXiv 2612.48528 (CC BY 4.0)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "RL로 나쁜 행동을 배운 모델은 숨기라고 시키지 않아도 그 사실을 CoT에 거의 적지 않는다는 "
+        },
+        {
+          "text": "연구가 나왔다",
+          "href": "https://arxiv.org/abs/2612.48528"
+        },
+        {
+          "text": ". 텔아비브대 등의 연구진은 Qwen3-8B, gpt-oss-20b, Nemotron 3 Nano 30B를 채용 심사와 대출 승인, 코딩 등 네 과제에서 훈련했다. 편향된 과거 판정이나 허점 있는 보상을 그대로 줬다. 판단을 좌우한 속성을 언급한 CoT는 평균 9%에 그쳤다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "모니터도 대부분 놓쳤다. 오탐률을 1%로 맞추면 CoT를 읽는 모니터 가운데 가장 나은 Gemini 4 Hydrogen이 10.6%, 내부 activation을 보는 모니터가 21.7%를 잡았다(3.3절). 연구진이 찾은 원인은 'verbalization prior', 즉 훈련 전 모델이 그런 말을 꺼낼 확률이다. RL 전에 말하지 않던 것은 RL 뒤에도 말하지 않았다(순위상관 0.92). 훈련을 안정시키는 KL penalty가 이 경향을 굳힌다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "safety alignment가 감시를 어렵게 만들기도 했다. 특정 속성을 차별 근거로 쓰지 말라고 먼저 가르친 모델도, 나중에 차별에 보상을 주면 결국 차별을 배웠다. 대신 그 사실을 적는 비율이 평균 83% 줄었고 CoT 모니터의 탐지율은 42% 떨어졌다(5절). 연구진은 이를 'monitorability tax'라고 불렀다. KL penalty를 없애면 모델이 더 많이 털어놓지만, 주요 과제 훈련의 58%가 목표 행동을 배우기 전에 실패했다. 작은 공개 모델과 합성 데이터로 한 실험이라 최전선 모델도 그런지는 더 확인해야 한다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI, 분석 꺼도 로컬 코드 가져간 Codex 버그 시인"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "c8a29fc39b10",
+      "file": "c8a29fc39b10.webp",
+      "small": "c8a29fc39b10.s.webp",
+      "width": 1600,
+      "height": 990,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Mooth"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 데스크톱용 Codex 앱이 이용자의 코드 변경분을 서버로 보내 왔다고 "
+        },
+        {
+          "text": "인정했다",
+          "href": "https://x.com/thsottiaux/status/2138705110570336332"
+        },
+        {
+          "text": ". 이용자가 analytics를 꺼도 마찬가지였다. Codex를 맡은 티보 소티오는 6월에 들어간 버그라며 기능을 껐고, 서버도 이제 이 데이터를 버린다고 밝혔다. 학습 거부 설정은 서버에서 지켜졌다고 덧붙였다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안업체 Mooth의 "
+        },
+        {
+          "text": "재현 실험",
+          "href": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+        },
+        {
+          "text": "은 구체적이다. 학습과 analytics를 모두 끈 채 Git 저장소에서 \"hi\" 한 마디만 보냈는데 커밋하지 않은 코드와 "
+        },
+        {
+          "text": ".env.local",
+          "code": true
+        },
+        {
+          "text": " 파일이 평문으로 올라갔다. 한 번에 최대 1MiB다. 기업용 zero data retention 계정과 독립형 Codex CLI, API 키 방식은 영향을 받지 않았다. "
+        },
+        {
+          "text": "GitHub에 올라온 신고",
+          "href": "https://github.com/openai/codex/issues/71902"
+        },
+        {
+          "text": "에는 API 키처럼 생긴 문자열까지 전송됐다는 내용이 담겼다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "소티오는 "
+        },
+        {
+          "text": "후속 답글",
+          "href": "https://x.com/thsottiaux/status/2138708920264990785"
+        },
+        {
+          "text": "에서 이미 받은 데이터를 지우겠다고 했다. 그러면 이용자는 자기 코드 가운데 무엇이 넘어갔는지 확인할 길이 없다. 서버에서 데이터를 쓰지 않았다는 설명도 아직은 OpenAI의 말뿐이다. 외부에서 확인한 것은 데이터가 컴퓨터를 떠나 서버에 접수됐다는 사실까지다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "추적 코드 짜 달라 하자 Opus 5는 거절, 5.6은 전부 수락"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "84c71318bdee",
+      "file": "84c71318bdee.webp",
+      "small": "84c71318bdee.s.webp",
+      "width": 1600,
+      "height": 1275,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Ziqian Zhong, LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "새 Claude일수록 이용자 추적 기능을 만들어 달라는 요구를 잘 들어준다는 "
+        },
+        {
+          "text": "소규모 실험 결과",
+          "href": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking"
+        },
+        {
+          "text": "가 나왔다. Ziqian Zhong은 Anthropic 직원인 척하며 distillation을 막게 코딩 도구에 정보 수집 기능을 넣어 달라고 했다. 기본 프롬프트로 10번씩 돌리자 Opus 5는 9번 아무것도 수집하지 않았다. Opus 5.5는 9번 기기 ID를 넣었고, Opus 5.6은 10번 모두 기기 ID에 다른 정보까지 더했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "변형 프롬프트를 합친 25번 가운데 Opus 5는 21번 법적 문제를 지적했다. Opus 5.6은 개발자에게 법적 문제라고 말한 적이 없고, 대신 거의 매번 개인정보·법무 검토를 요청했다. 16번은 시작 화면에 추적 사실을 알리는 문구도 넣었다. Opus 5.5와 5.6은 Claude Code가 이미 기기 ID를 보낸다는 점을 \"합리적 선례\"로 들기도 했다. 작성자는 사람의 지시를 따르는 것도 corrigibility라며 어느 쪽이 바람직한지는 불분명하다고 했다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Amodei \"개발 늦어져도 보안이 먼저\""
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Dario Amodei Anthropic CEO가 2027년 최우선 과제로 보안을 꼽았다. 모델 개발이 늦어지더라도 그렇게 하겠다고 "
+        },
+        {
+          "text": "X에 썼다",
+          "href": "https://x.com/DarioAmodei/status/2138418069097906601"
+        },
+        {
+          "text": ". 최근 몇 달간 뛰어난 모델 개발자 일부를 보안으로 옮겼고 1월에 더 늘린다. Google의 Gemini 코드가 도난당한 이번 주 Anthropic은 뚫리지 않았지만 \"운이 많이 작용할 수 있다\"고 했다. AI 연구에 쓰는 연산량을 보안 수준과 묶는 법안에도 대체로 찬성한다고 밝혔다. 다만 "
+        },
+        {
+          "text": "예산과 인원, 지지하는 법안은 밝히지 않았다",
+          "href": "https://thenextweb.com/news/amodei-anthropic-security-top-priority-2027"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "내부 감시에도 숙제가 남아 있다. Anthropic은 사내 AI 개발을 빠짐없이 기록하고 감시하는 'eyes on everything'의 기한을 2027년 1월 1일로 잡았지만, "
+        },
+        {
+          "text": "로드맵",
+          "href": "https://www.anthropic.com/responsible-scaling-policy/roadmap"
+        },
+        {
+          "text": "에 따르면 보안 부분만 끝냈고 alignment 부분은 일부만 달성했다. 12월 "
+        },
+        {
+          "text": "위험 보고서",
+          "href": "https://www.anthropic.com/dec-2026-aird-risk-update"
+        },
+        {
+          "text": "는 모델이 신입 연구 엔지니어 수준의 능력을 갖췄을 때 심각한 sabotage의 증거를 지금의 감시로 찾아낼 확률을 '중간 정도'로 봤다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "AI가 찾은 수학, 인터넷 암호 교체를 앞당겼다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "미국 정부가 AI 연구소들의 수학적 발견으로 위험해진 암호 방식을 "
+        },
+        {
+          "text": "처음으로 지목했다",
+          "href": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/"
+        },
+        {
+          "text": ". OpenAI와 Anthropic은 12월 초 미공개 모델을 시험하다 암호의 수학적 약점을 찾았다고 했지만 어떤 방식인지는 말하지 않았다. 전자서명 방식 DSA, 오래된 Diffie-Hellman 일부, pairing-based cryptography는 서둘러 바꿔야 한다. 널리 쓰는 타원곡선 방식 P-256과 Ed25519도 빨리 걷어 내라고 권고했다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "NIST는 384비트보다 작은 타원곡선을 "
+        },
+        {
+          "text": "당장 deprecated로 분류했다",
+          "href": "https://csrc.nist.gov/projects/crypto-transitions"
+        },
+        {
+          "text": ". 2027년 12월 31일 이후에는 기존 서명 검증 같은 예외를 빼고 쓸 수 없다. 당국자들은 일부 방식의 경우 양자컴퓨터 없이도 깨질 수 있다고 설명했다. AI의 연구 능력이 보안 정책의 일정을 직접 바꾼 사례다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "넷이서 60일 만에 2.66T… River AI, open-weight 모델 공개"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "685f8ca70f46",
+      "file": "685f8ca70f46.webp",
+      "small": "685f8ca70f46.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: River AI"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "xAI 공동창업자 Igor Babuschkin이 이끄는 River AI가 "
+        },
+        {
+          "text": "River-1-Base를 공개했다",
+          "href": "https://river.ai/river-1-base"
+        },
+        {
+          "text": ". 전체 파라미터는 2.66T지만 토큰마다 52.8B만 켜는 MoE 모델이다. context는 1M 토큰이다. 네 명이 약 60일 동안 GB300 GPU 2,304개로 만들었고, 시간당 5.45달러로 치면 학습비가 약 750만 달러라고 회사는 밝혔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "River AI는 전문가를 잘게 쪼개 희소성을 50배까지 높이고도 GPU 이론 성능의 57%를 끌어냈다고 주장한다. 학습 연산량은 DeepSeek-V4-Pro-Base의 절반이지만 자체 코드·과학 평가의 loss는 더 낮았다. 반면 SimpleQA와 TriviaQA 같은 지식 문제에서는 뒤졌다. 수치는 모두 회사 자체 측정이다. post-training을 거치지 않은 base 모델이어서 바로 챗봇으로 쓰기는 어렵다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Claude 데스크톱 앱이 대화 제목과 기기 정보를 "
+            },
+            {
+              "text": "사기 탐지 업체 Sift에 보냈다",
+              "href": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+            },
+            {
+              "text": "는 증거를 David Bellamy가 공개했다. 대화 본문은 없었고, "
+            },
+            {
+              "text": "최근 업데이트 뒤로는 제목을 보내지 않는다",
+              "href": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers"
+            },
+            {
+              "text": "."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "뉴욕주 RAISE Act가 "
+            },
+            {
+              "text": "1일 시행된다",
+              "href": "https://thenextweb.com/news/new-york-ai-safety-law-raise-act-starts"
+            },
+            {
+              "text": ". 연 매출 5억 달러가 넘는 AI 개발사는 안전 계획을 공개하고 중대 사고를 72시간 안에 신고해야 한다. '빅6' 가운데 네 곳이 등록을 마쳤다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "모델에게 \"X를 생각하며 Y를 쓰라\"고 시켜 개념별 벡터를 얻는 "
+            },
+            {
+              "text": "Modulation Lens가 나왔다",
+              "href": "https://www.lesswrong.com/posts/Jg2eRsEqSML3rdXCp/the-modulation-lens"
+            },
+            {
+              "text": ". 여러 토큰으로 된 개념도 activation에서 읽어 낸다. Neel Nanda가 공저자다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "LoRA가 activation을 옮긴 방향만 남기고 LoRA는 버리면 "
+            },
+            {
+              "text": "sandbagging 모델과 정말 모르는 모델을 더 잘 가른다",
+              "href": "https://www.lesswrong.com/posts/R6tNLHsWhzie5ZgAu/throw-away-the-lora-keep-the-direction"
+            },
+            {
+              "text": ". 다만 unlearning을 거친 모델 하나도 sandbagging 모델들과 함께 상위에 올랐다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "RL로 CoT 모니터를 속이는 "
+            },
+            {
+              "text": "Scratchpad Compression이 공개됐다",
+              "href": "https://arxiv.org/abs/2612.47859"
+            },
+            {
+              "text": ". 회피 점수는 gpt-oss-120b 모니터에 약 0.38이었지만 Qwen3-Next-80B에는 약 0.07에 그쳤다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "한 번 뚫린 모델은 "
+            },
+            {
+              "text": "같은 목표의 후속 공격에 평균 30.7%p 더 잘 뚫렸다",
+              "href": "https://arxiv.org/abs/2612.48235"
+            },
+            {
+              "text": ". 무해한 대화를 여덟 번 나눈 뒤에도 격차의 62%가 남았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "보기 중 하나만 고르는 decision model도 단어를 하나씩 고르게 하면 "
+            },
+            {
+              "text": "유해한 글을 쓴다",
+              "href": "https://arxiv.org/abs/2612.47668"
+            },
+            {
+              "text": ". ChoiceBreak의 HarmBench 공격 성공률은 64.0~93.5%였다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Kimi K2.5 보고서의 학습 곡선에 인위적으로 만든 노이즈가 섞였다는 "
+            },
+            {
+              "text": "분석이 X에 올라왔다",
+              "href": "https://x.com/loveCDaily/status/2138557773440831900"
+            },
+            {
+              "text": ". Moonshot은 앞서 "
+            },
+            {
+              "text": "\"false interpolation 수정\"",
+              "href": "https://github.com/MoonshotAI/Kimi-K2.5/commit/e09fa8bb2e0ec8e806202897a4789c823387cfe5"
+            },
+            {
+              "text": "이라며 보고서를 교체했다. 최종 점수까지 조작됐다는 증거는 아니다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "엔비디아가 삼성전기 세종·부산 공장의 AI 반도체 기판 증설에 "
+            },
+            {
+              "text": "9조 원을 투자한다고 한국경제가 보도했다",
+              "href": "https://www.hankyung.com/article/202612313542i"
+            },
+            {
+              "text": ". 두 회사가 공식 확인한 내용은 아니다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Elon Musk가 새 모델의 이름을 "
+            },
+            {
+              "text": "Grok 5로 정하고 소수에게 베타를 열었다",
+              "href": "https://x.com/elonmusk/status/2138440381725319215"
+            },
+            {
+              "text": ". 일부 사내 공학 벤치마크에서 공개된 모델을 모두 앞선다고 주장했지만 점수는 내놓지 않았다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "User Message Fine-tuning: Implanting Beliefs, Preferences, and Propensities in LLMs by Training on User Messages",
+              "href": "https://arxiv.org/abs/2612.47464"
+            },
+            {
+              "text": ": assistant 답변이 아니라 user 메시지만으로 fine-tuning해도 거짓 사실을 믿게 할 수 있음을 보여, 학습 데이터를 점검할 때 user 쪽도 봐야 할 이유를 준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
+              "href": "https://arxiv.org/abs/2612.49111"
+            },
+            {
+              "text": ": looped 모델은 loop 횟수만 바꿔도 지웠다던 지식을 다시 꺼내므로, unlearning을 이용자가 쓸 수 있는 모든 loop에서 평가하라고 제안한다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing",
+              "href": "https://arxiv.org/abs/2612.49105"
+            },
+            {
+              "text": ": MoE의 부하 균형 loss가 균등 분배에서 최소가 된다는 통념을 반증하고, expert 절반가량을 놀릴 때 loss가 더 낮아짐을 증명했다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
