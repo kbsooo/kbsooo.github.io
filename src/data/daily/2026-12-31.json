@@ -1,7 +1,7 @@
 {
   "date": "2026-12-31",
   "title": "2026.12.31 AI 모닝 브리핑",
-  "edited": "2026-12-30T19:32:00.000Z",
+  "edited": "2026-12-31T02:01:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -593,6 +593,106 @@
             }
           ],
           "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face: Daily papers of 30 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "When Agents Can Rewrite Model Weights",
+              "href": "https://huggingface.co/papers/2612.44245"
+            },
+            {
+              "text": ": coding agent가 gradient 없이 weight를 직접 고쳐 모델을 개선할 수 있나 봤어. reasoning 향상은 어려웠지만(MATH-500 기존 성과도 상당 부분은 repetition 버그 수정 덕), 답변 format 제어나 망가진 RL run 복구(손실 점수의 78.2% 회복)는 꽤 잘했대. GPT-5.6은 거의 못 했는데 GPT-6.3부터 된다는 게 포인트."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "FocalRL: Focal Credit Assignment for Ultra Long-Horizon Agentic RL",
+              "href": "https://huggingface.co/papers/2612.37570"
+            },
+            {
+              "text": ": GRPO가 trajectory 전체 action에 같은 advantage를 주는 문제를 짚고, LLM locator가 실패 궤적의 결정적 실수를 찾아 그 직전 상태에서 local continuation을 다시 샘플링해 rubric으로 채점해. BrowseComp, GAIA, SWE-bench Verified에서 같은 rollout budget으로 GRPO보다 나았대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Ruler-SI",
+              "href": "https://huggingface.co/papers/2612.43788"
+            },
+            {
+              "text": ": self-improving agent의 validation에서 evaluation noise에 맞춰 평가 budget을 적응적으로 배분하는 plug-in이야. 평가 token 35% 절감, 같은 budget에선 fixed-budget 평가보다 21%p 더 많은 성능 향상을 살렸대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "LossSlice",
+              "href": "https://huggingface.co/papers/2612.46746"
+            },
+            {
+              "text": " · "
+            },
+            {
+              "text": "MemGist",
+              "href": "https://huggingface.co/papers/2612.45943"
+            },
+            {
+              "text": ": LossSlice는 Shared-KV Transformer에서 loss가 걸린 위치만 상위 layer에서 업데이트해 multi-turn agent fine-tuning을 1.4배 안팎 빠르게 하고, MemGist는 latent memory와 verbatim 원문 검색을 섞어 쓰는 native memory 구조야."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "보안/해석가능성",
+          "bold": true
+        },
+        {
+          "text": ": agent가 weight를 직접 추적·수정한다는 Rewrite Model Weights는 \"특정 behavior를 특정 weight로 추적해 고친다\"는 점에서 해석가능성, 그리고 agent에 의한 모델 변조라는 위험 측면에서 같이 볼 만해. (HyperCLOVA X OMNI는 오늘 본문에 이미 있어서 뺐어.)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "원문: Daily Papers",
+          "href": "https://huggingface.co/papers"
         }
       ]
     }

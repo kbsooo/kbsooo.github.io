@@ -461,6 +461,80 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "8a52fed318f67497",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletters"
+          }
+        ],
+        [
+          {
+            "text": "Hugging Face: Daily papers of 30 Dec 2026"
+          }
+        ],
+        [
+          {
+            "text": "When Agents Can Rewrite Model Weights",
+            "href": "https://huggingface.co/papers/2612.44245"
+          },
+          {
+            "text": ": The paper examines whether a coding agent can improve a model by editing its weights directly, without gradients. Improving reasoning proved difficult (a large part of even the earlier MATH-500 gains came from fixing a repetition bug), but the agents reportedly did fairly well at controlling answer format and at recovering broken RL runs (recovering 78.2% of the lost score). The key point is that GPT-5.6 could barely do it, while it works from GPT-6.3 onward."
+          }
+        ],
+        [
+          {
+            "text": "FocalRL: Focal Credit Assignment for Ultra Long-Horizon Agentic RL",
+            "href": "https://huggingface.co/papers/2612.37570"
+          },
+          {
+            "text": ": The paper points to the problem that GRPO gives the same advantage to every action in a trajectory. In its approach, an LLM locator finds the decisive mistake in a failed trajectory, resamples local continuations from the state just before it and scores them with a rubric. It reportedly outperformed GRPO on BrowseComp, GAIA and SWE-bench Verified with the same rollout budget."
+          }
+        ],
+        [
+          {
+            "text": "Ruler-SI",
+            "href": "https://huggingface.co/papers/2612.43788"
+          },
+          {
+            "text": ": A plug-in that adaptively allocates the evaluation budget according to evaluation noise when validating self-improving agents. It reportedly cut evaluation tokens by 35% and, at the same budget, retained 21 percentage points more performance improvement than fixed-budget evaluation."
+          }
+        ],
+        [
+          {
+            "text": "LossSlice",
+            "href": "https://huggingface.co/papers/2612.46746"
+          },
+          {
+            "text": " · "
+          },
+          {
+            "text": "MemGist",
+            "href": "https://huggingface.co/papers/2612.45943"
+          },
+          {
+            "text": ": LossSlice speeds up multi-turn agent fine-tuning by roughly 1.4x in Shared-KV Transformers by updating only the positions that carry loss in the upper layers; MemGist is a native memory architecture that combines latent memory with verbatim retrieval of the original text."
+          }
+        ],
+        [
+          {
+            "text": "Security/interpretability",
+            "bold": true
+          },
+          {
+            "text": ": Rewrite Model Weights, in which agents trace and edit weights directly, is worth reading both for interpretability, since it traces specific behaviours to specific weights and fixes them, and for the risk of models being tampered with by agents. (HyperCLOVA X OMNI was left out because it is already covered in today's main briefing.)"
+          }
+        ],
+        [
+          {
+            "text": "Source: Daily Papers",
+            "href": "https://huggingface.co/papers"
+          }
+        ]
+      ]
     }
   ]
 }
