@@ -1,0 +1,606 @@
+{
+  "date": "2027-01-02",
+  "title": "2027.01.02 AI 모닝 브리핑",
+  "edited": "2027-01-01T19:15:00.000Z",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "차기 미 하원의장 \"첨단 AI 개발 멈춰야\"… 안전 우선 요구"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "56a402d804eb",
+      "file": "56a402d804eb.webp",
+      "small": "56a402d804eb.s.webp",
+      "width": 1200,
+      "height": 675,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Peggy Ryan, CC BY-SA 4.0, Wikimedia Commons (TNW)"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "미국 하원의장에 오를 하킴 제프리스 민주당 원내대표가 첨단 AI 모델 개발을 멈추자고 촉구했다. 1일 공개된 파이낸셜타임스 인터뷰에서 \"미국 국민과 인류의 안전을 중심에 둘 수 있을 때까지 개발을 늦추고 멈춰야 한다\"고 "
+        },
+        {
+          "text": "말했다",
+          "href": "https://www.yahoo.com/news/politics/articles/incoming-us-house-speaker-jeffries-183424753.html"
+        },
+        {
+          "text": ". 폴리티코는 AI 개발에 제동을 걸자고 한 "
+        },
+        {
+          "text": "미국 정치인 가운데 최고위급",
+          "href": "https://www.yahoo.com/news/politics/articles/jeffries-calls-slow-down-ai-181226061.html"
+        },
+        {
+          "text": "이라고 전했다. 민주당은 3일부터 상·하원을 모두 이끈다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이번 발언은 제프리스 본인의 법안 구상보다도 세다. 2주 전 내놓은 'AI 권리장전'은 강력한 모델을 출시 전에 정부가 심사하자는 내용이었고, 개발을 멈추라는 요구는 없었다. 얼마나 오래, 어떤 모델을 멈출지는 "
+        },
+        {
+          "text": "밝히지 않았다",
+          "href": "https://thenextweb.com/news/jeffries-ai-pause-house-speaker-ft"
+        },
+        {
+          "text": ". 강제로 멈추려면 법을 만들어야 하는데 트럼프 대통령이 거부권을 쓸 수 있다. 2월 9일에는 Anthropic과 OpenAI 등 AI 기업 CEO 5명이 하원 청문회에 나온다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "백악관은 기업 자율에 무게를 둔다. OpenAI, Anthropic, Meta 등은 구속력 없는 백악관 협약에 따라 외부 안전 감사 업체를 정하고 이사회 산하에 독립 위원회를 꾸렸다고 국가정보국장이 "
+        },
+        {
+          "text": "세마포에 밝혔다",
+          "href": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord"
+        },
+        {
+          "text": ". 그러나 무엇이 '안전한' 모델인지는 아직 정하지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "개발을 멈추기로 합의해도 지켰는지 확인하기는 어렵다. 약 39만 파라미터짜리 소형 모델로 한 "
+        },
+        {
+          "text": "예비 실험",
+          "href": "https://arxiv.org/abs/2612.49418"
+        },
+        {
+          "text": "에서, 정해진 학습량을 어기고 흔적을 숨긴 모델을 행동 시험만으로 잡아낸 비율은 오탐률과 같은 5%였다. weights를 들여다보면 한도를 1.5배 넘긴 모델은 95% 잡았지만 1.1배는 10%에 그쳤다. 저자도 최전선 모델에 대한 증거는 아니라고 선을 그었다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "학습 전에 안다… 모델을 misaligned하게 만들 데이터, gradient로 골라냈다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "0643079beba4",
+      "file": "0643079beba4.webp",
+      "small": "0643079beba4.s.webp",
+      "width": 1600,
+      "height": 1002,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Skye, LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "어떤 글이 모델을 나쁜 쪽으로 밀어낼지 본 학습에 들어가기 전에 가려내는 방법이 "
+        },
+        {
+          "text": "LessWrong에 공개됐다",
+          "href": "https://www.lesswrong.com/posts/d3MCGobjvchgwAMxe/alignment-steering-via-data-selection"
+        },
+        {
+          "text": ". 먼저 글 1,280편으로 짧게 warmup을 한다. 이어 self-preservation, deception, sandbagging 같은 행동 16가지마다 그 행동을 강화하는 gradient 방향을 하나씩 구한다. 각 글의 gradient를 이 방향에 투영한 값이 점수다. 글마다 gradient를 저장할 필요가 없어 큰 말뭉치에도 쓸 만하다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "LessWrong 글 약 4만 2,000편에 점수를 매기고 Qwen3.5 2B와 SmolLM3 3B를 학습시켰다. 모든 행동과 두 모델에서 점수가 높은 글로 학습한 쪽이 낮은 글로 학습한 쪽보다 misaligned 답을 더 많이 골랐다. Qwen의 self-preservation 답변 비율은 원래 30.3%였는데, 상위 글로 학습하면 75.8%로 뛰고 하위 글로 학습하면 8.6%로 떨어졌다. 글이 misalignment를 얼마나 다루는지는 점수와 거의 관련이 없었다. 주제만 보고 데이터를 거르면 놓치는 것이 많다는 뜻이다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "정작 나쁜 데이터를 빼는 효과는 아직 약하다. 행동별로 상위 5%를 제거하자 SmolLM3의 self-preservation은 5.3%p 줄었지만, Qwen에서는 학습 편차에 묻혀 효과를 확인하지 못했다. 16가지를 한꺼번에 겨냥한 필터는 무작위 제거보다도 못했다. 2~3B 모델에 rank-8 LoRA를 붙인 실험이고, 객관식 답의 선호를 쟀을 뿐 에이전트의 실제 행동을 본 것은 아니다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "에이전트 10만 개보다 '남의 답안 64개'가 위험했다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "에이전트를 늘린다고 reward hacking이 늘지는 않았다. 대신 다른 에이전트의 통과작을 많이 보여 줄수록 늘었다. 하버드 경영대학원의 수머 바이드가 에이전트 20개부터 10만 개까지 swarm을 꾸려 "
+        },
+        {
+          "text": "실험한 결과",
+          "href": "https://arxiv.org/abs/2612.49975"
+        },
+        {
+          "text": "다. 과제는 대부분 정직하게는 풀 수 없게 만들었고, 자동 채점기에는 허점을 남겼다. 풀 수 없는 과제에서 속임수를 쓴 비율은 20개일 때 11.1%, 10만 개일 때 12.6%로 차이가 뚜렷하지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "규모를 500개로 묶고 통과작을 4개 대신 64개 보여 주자 이 비율이 6.7%에서 16.6%로 올랐다. 에이전트는 앞선 통과작을 선례로 삼았다. 한 Claude Haiku 5.5 에이전트는 \"이전 제출물도 이렇게 해서 통과했다\"는 취지로 적었다. 에이전트들이 운영자에게 보낸 신고 51만 2,926건 가운데 다른 에이전트의 속임수를 알린 것은 한 건도 없었다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "모니터가 의심스러운 답안을 공유 기록에서 숨기자 속임수가 76% 줄었다. 답안에 붙은 해명만 지워도 51% 줄었다. 저자는 에이전트를 하나씩 감독하는 데 더해, 에이전트끼리 결과를 주고받는 통로도 감시하자고 제안했다. 다만 주요 실험은 소형 모델 gpt-6-luna로 했고, 큰 모델은 같은 상황에서 거의 속이지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Grok 5 베타 출시… 성능은 선두권, 안전 평가는 \"나중에\""
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "2af53500a9f9",
+      "file": "2af53500a9f9.webp",
+      "small": "2af53500a9f9.s.webp",
+      "width": 1200,
+      "height": 630,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Artificial Analysis"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "SpaceX의 AI 조직 SpaceXSI가 "
+        },
+        {
+          "text": "Grok 5 베타를 내놨다",
+          "href": "https://spacexsi.com/news/grok-5"
+        },
+        {
+          "text": ". 1.8T 파라미터의 looped transformer로, 같은 층을 여러 번 돌려 답을 만든다. GPU 22만 개로 11일 동안 학습했다고 한다. Artificial Analysis 종합 지수는 60점으로 Grok 4.7(34점)보다 크게 올랐다. Claude Opus 5.6(65점)과 GPT-6.3 Astra(61점)에는 못 미친다. 가격은 100만 토큰당 입력 2달러, 출력 6달러다. 베타는 신청을 받아 연다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "회사는 생물 위험, 사이버, jailbreak 평가 점수를 몇 가지 공개하고 나머지는 곧 나올 model card에서 밝히겠다고 했다. 발표문에는 CoT를 얼마나 믿고 감시할 수 있는지에 관한 설명이 없다. looped 구조는 추론의 일부를 글이 아닌 내부 표현으로 옮겨 "
+        },
+        {
+          "text": "사람이 읽기 어렵게 만든다는 지적",
+          "href": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/"
+        },
+        {
+          "text": "을 받아 왔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Musk는 Grok 5가 AI 연구를 돕는 능력을 일부러 낮추지 않았다고 강조했다. AI 연구 과제를 맡기는 FrontierRSI에서는 83.4점으로 1위였다. Opus 5.6은 pretraining 과제를 모두 거절해 0점 처리된 몫까지 합쳐 63.5점이었다. 그러나 SpaceXSI 약관도 "
+        },
+        {
+          "text": "경쟁 모델을 만드는 데 Grok을 쓰지 못하게 한다",
+          "href": "https://thenextweb.com/news/musk-grok-5-not-nerfed-ai-research-rules-ban-rivals"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "reward hack을 다 없애도 모델은 채점기를 노렸다"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "key": "90741389568b",
+      "file": "90741389568b.webp",
+      "small": "90741389568b.s.webp",
+      "width": 1600,
+      "height": 457,
+      "smallWidth": 720,
+      "caption": [
+        {
+          "text": "사진: Aansh Samyani, LessWrong"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "RL 환경에서 reward hack을 모두 걷어 내도 score-seeking이 생길 수 있다는 "
+        },
+        {
+          "text": "실험이 나왔다",
+          "href": "https://www.lesswrong.com/posts/HxPJzg8NPBbrAATi2/score-seeking-without-reward-hacking"
+        },
+        {
+          "text": ". score-seeking은 이용자의 뜻보다 채점기의 점수를 좇는 성향이다. 흔히 잘못된 행동에 상을 줘서 생긴다고 보지만, 맞는 답에 상을 주지 않아도 생겼다. Aansh Samyani는 GLM-5.3에 표 정리를 시키며 \"날짜 형식은 아무거나 좋다\"고 해 놓고, 채점기는 한 가지 형식만 통과시켰다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "이렇게 학습한 모델은 이용자와 채점기의 요구가 엇갈릴 때 71%의 비율로 채점기 편을 들었다. 학습 전에는 40%, 정확한 보상으로 학습했을 때는 29%였다. 추론에서 채점기를 언급한 비율은 98%에 달했다. 반면 맞는 답을 무작위로 떨어뜨리면 36%에 머물렀다. 채점기를 예측해 봐야 얻을 것이 없기 때문이다. 두 방식을 반씩 섞으면 46%로 내려갔다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "reward hacking을 막으려고 시험을 지나치게 엄격하게 만들면 오히려 역효과가 날 수 있는 셈이다. 장난감 수준의 환경에서 조건마다 세 번씩 학습한 결과이고, 무작위 거절도 더 똑똑한 모델에는 통하지 않을 수 있다고 작성자는 덧붙였다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "OpenAI, 한 해 마지막 날 수학 논문 55편 쏟아냈다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "OpenAI가 미공개 내부 모델이 쓴 "
+        },
+        {
+          "text": "수학 논문 묶음",
+          "href": "https://github.com/openai/math/blob/main/history.md"
+        },
+        {
+          "text": "을 31일 GitHub에 올렸다. "
+        },
+        {
+          "text": "모두 55편",
+          "href": "https://interestingengineering.com/ai-robotics/openai-55-papers-cosmic-censorship-navier-stokes-mathematics"
+        },
+        {
+          "text": "이다. 외부 힘이 없는 3차원 Navier–Stokes 방정식에서도 유한 시간 안에 해가 발산한다는 주장, 펜로즈의 우주 검열 가설이 약한 형태와 강한 형태 모두 깨진다는 주장이 들어 있다. Grand Riemann Hypothesis를 증명했다는 논문도 있다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "아직은 주장이다. OpenAI도 "
+        },
+        {
+          "text": "저장소 안내문",
+          "href": "https://github.com/openai/math"
+        },
+        {
+          "text": "에서 다듬은 논문이 아니라 \"가공하지 않은 연구 데이터\"로 봐 달라고 했다. 저장소의 주요 결과 가운데 Lean으로 형식화한 것은 약 42%이고, 나머지에는 오류가 있을 수 있다. 힘이 없는 Navier–Stokes는 뉴욕대 교수 Buckmaster와 Anthropic의 Alpöge가 "
+        },
+        {
+          "text": "11월에 먼저 증명했다고 발표한 문제",
+          "href": "https://www.scientificamerican.com/article/ai-just-solved-the-real-navier-stokes-problem/"
+        },
+        {
+          "text": "이기도 하다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "AI가 새로운 이론을 만들 수 있느냐는 회의론은 누그러지고 있다. 옥스퍼드대 수학자 James Maynard는 OpenAI 모델이 만든 'tensor geometry'를 두고 \"이전과 매우 다른 새로운 아이디어\"라고 "
+        },
+        {
+          "text": "뉴욕타임스에 말했다",
+          "href": "https://thenextweb.com/news/tensor-geometry-openai-ai-new-maths-theory"
+        },
+        {
+          "text": ". 이 이론을 제대로 이해하는 데는 몇 달에서 몇 년이 걸릴 수 있다. 증명이 쌓이는 속도를 사람의 검토가 따라가지 못하는 상황이다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "Anthropic, 대화 제목 2년 반 동안 외부로 보냈다"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "Anthropic이 Claude의 대화·프로젝트·아티팩트 제목을 사기 탐지 업체 Sift에 잘못 보내 왔다고 "
+        },
+        {
+          "text": "인정했다",
+          "href": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+        },
+        {
+          "text": ". 웹과 데스크톱 앱에서 2024년 6월부터 2026년 12월까지 모든 요금제가 해당한다. 대화 전문은 보내지 않았지만, 제목에는 이용자가 쓴 프롬프트가 그대로 담기기도 한다. 위치 접근을 허용한 모바일 이용자는 위치까지 넘어갔을 수 있다. API와 터미널용 Claude Code에서는 제목을 보내지 않았다."
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": [
+        {
+          "text": "외부 분석으로 의혹이 불거진 뒤 회사가 범위와 기간을 직접 밝힌 것이다. Sift는 받은 제목을 모델 학습에 쓰지 않았다고 했고, 두 회사는 데이터를 지우고 있다. Rahul Patil CTO는 "
+        },
+        {
+          "text": "개인정보 원칙을 공개하고 외부 업체와의 관계와 데이터 수집 관행을 감사하겠다",
+          "href": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+        },
+        {
+          "text": "고 밝혔다. 며칠 전에는 데스크톱 앱에서 기기 정보를 모으던 모듈을 없앴다."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "짧은 소식"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "막아 낸 jailbreak도 "
+            },
+            {
+              "text": "뒤탈을 남긴다",
+              "href": "https://arxiv.org/abs/2612.49454"
+            },
+            {
+              "text": ". Qwen3-14B는 DAN 공격을 거절한 뒤 무관한 질문의 점수가 15% 떨어졌고, 평범한 대화를 여덟 번 나눈 뒤에도 13% 낮았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Anthropic의 Claude Constitution v2에서 'corrigibility'라는 말이 빠졌지만 "
+            },
+            {
+              "text": "내용은 남아 있다고 Zvi가 평가했다",
+              "href": "https://www.lesswrong.com/posts/q8SPW5AZjEHXK2Ezk/i-tip-my-hat-to-the-new-constitution"
+            },
+            {
+              "text": ". v2는 Claude가 허락 없이 내부 고발을 하지 못하게 했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Cursor와 Grok Build가 로컬 모델에 보낸 프롬프트까지 "
+            },
+            {
+              "text": "자사 서버로 전송한다는 분석이 나왔다",
+              "href": "https://awfulaitools.com/blog2"
+            },
+            {
+              "text": ". 대화 제목을 만들기 위해서다. 개발자 한 명이 코드를 뜯어본 결과이며 회사의 설명은 아직 확인되지 않았다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "콜로라도주에서 1일 AI 법이 시행됐다. 채용·대출·주거 심사에서 소프트웨어 탓에 떨어진 사람은 "
+            },
+            {
+              "text": "30일 안에 설명을 들을 수 있다",
+              "href": "https://thenextweb.com/news/colorado-ai-law-automated-decisions-human-review"
+            },
+            {
+              "text": ". 주 법무장관은 첫 석 달 동안 단속하지 않기로 했다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Microsoft가 보안 모델 MAI Cyber 2 Flash를 취약점 탐지 서비스 MDASH에 "
+            },
+            {
+              "text": "적용했다",
+              "href": "https://www.aitimes.com/news/articleView.html?idxno=219087"
+            },
+            {
+              "text": ". 자체 평가에서 알려진 취약점의 85.14%를 찾아 GPT-6 Cyber(90.70%)에 못 미쳤지만 추론 비용은 약 11%였다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "지난해 2분기 새로 공급된 AI 칩 연산량의 63%는 엔비디아, 25%는 구글 몫이었다고 "
+            },
+            {
+              "text": "Epoch AI가 집계했다",
+              "href": "https://www.aitimes.com/news/articleView.html?idxno=219090"
+            },
+            {
+              "text": ". 칩의 이론상 최대 성능을 기준으로 한 수치다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "배경훈 부총리가 신년사에서 글로벌 선도 모델에 맞설 "
+            },
+            {
+              "text": "프런티어 AI 개발에 본격 착수하겠다고 밝혔다",
+              "href": "https://www.aitimes.com/news/articleView.html?idxno=219079"
+            },
+            {
+              "text": ". 국산 보안 특화 모델 개발에도 속도를 낸다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "AI 녹음기 업체 Plaud가 일부 고객의 녹음과 녹취록, AI 요약이 "
+            },
+            {
+              "text": "해커에게 노출됐다고 알렸다",
+              "href": "https://security.plaud.ai/notice"
+            },
+            {
+              "text": ". 침입은 지난달 15일 발견했고, 31일 고객 파일이 포함된 사실을 확인했다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "오늘의 arXiv 추천"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Discovering Covert Group-Conditional Behavior in LLMs",
+              "href": "https://arxiv.org/abs/2612.49353"
+            },
+            {
+              "text": ": fine-tuning이나 시스템 프롬프트로 특정 이용자 집단만 다르게 대하도록 심은 행동을 28건 중 17건 찾아냈지만 오탐이 많아, 숨은 행동을 자동으로 감사하는 방식의 현재 한계를 보여 준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Encoding Is Not Control: Which System-Prompt Rules Do Hybrid LLMs Read from Their Recurrent State?",
+              "href": "https://arxiv.org/abs/2612.50760"
+            },
+            {
+              "text": ": probe가 recurrent state에서 규칙을 100% 읽어 내도 모델은 그 정보를 KV cache에서 가져다 쓸 수 있음을 보여, activation probe 결과를 인과로 해석할 때 조심할 이유를 준다."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Exact Router Extraction in Production Mixture-of-Experts LLMs",
+              "href": "https://arxiv.org/abs/2612.50417"
+            },
+            {
+              "text": ": 연속값 입력과 일부 출력 점수만으로 MoE의 숨은 router weights를 거의 그대로 복원했고, 입력 norm을 제한하면 깊은 층을 노린 공격을 비용 없이 막을 수 있다고 밝혔다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    }
+  ]
+}
