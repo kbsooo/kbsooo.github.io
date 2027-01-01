@@ -468,6 +468,58 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "9b905e9e1d64fa25",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletter"
+          }
+        ],
+        [
+          {
+            "text": "Hugging Face Daily Papers: Daily papers of 31 Dec 2026"
+          }
+        ],
+        [
+          {
+            "text": "Omni Agents' Last Exam (OmniALE)",
+            "href": "https://huggingface.co/papers/2612.48994"
+          },
+          {
+            "text": ": A benchmark of 88 professional AV production tasks that require handling both sound and video. Even Claude Opus 5.6, the top performer among 17 model-harness combinations, averaged only 62.34/100, and 70.5% of zero scores were cases where no output was produced at all or the output failed a verification gate."
+          }
+        ],
+        [
+          {
+            "text": "SkyCUA",
+            "href": "https://huggingface.co/papers/2612.48821"
+          },
+          {
+            "text": ": To reduce the slowness of computer-use agents that generate reasoning for every click, the authors placed a fast policy on top of a frozen backbone and distilled the hidden states of a slow teacher. Only difficult steps are handed off to the slow model, so even in a real-time game demo it is much faster than existing agents."
+          }
+        ],
+        [
+          {
+            "text": "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?",
+            "href": "https://huggingface.co/papers/2612.45939"
+          },
+          {
+            "text": ": Finds that the CoT-shortening effect attributed to looped Transformers comes from compute scaling, not parameter reuse. When compute per token was matched, untied models were more accurate and also gave shorter answers."
+          }
+        ],
+        [
+          {
+            "text": "WoRV-0",
+            "href": "https://huggingface.co/papers/2612.47164"
+          },
+          {
+            "text": ": A 9B VLM trained only on 26K simulated demonstrations scored 93.1% on RoboMME. Its robot-training GPU-hours are roughly 1/82 of PEAR's."
+          }
+        ]
+      ]
     }
   ]
 }

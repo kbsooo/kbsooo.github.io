@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
   "title": "2027.01.01 AI 모닝 브리핑",
-  "edited": "2026-12-31T19:34:00.000Z",
+  "edited": "2027-01-01T02:01:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -594,6 +594,78 @@
             },
             {
               "text": ": MoE의 부하 균형 loss가 균등 분배에서 최소가 된다는 통념을 반증하고, expert 절반가량을 놀릴 때 loss가 더 낮아짐을 증명했다."
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": [
+        {
+          "text": "뉴스레터"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face Daily Papers: Daily papers of 31 Dec 2026"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "Omni Agents' Last Exam (OmniALE)",
+              "href": "https://huggingface.co/papers/2612.48994"
+            },
+            {
+              "text": ": 소리와 영상을 둘 다 다뤄야 하는 전문 AV 제작 과제 88개짜리 benchmark야. 17개 model-harness 조합 중 1위인 Claude Opus 5.6도 평균 62.34/100에 그쳤고, 0점의 70.5%는 결과물을 아예 못 냈거나 verification gate에서 떨어진 경우였어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "SkyCUA",
+              "href": "https://huggingface.co/papers/2612.48821"
+            },
+            {
+              "text": ": computer-use agent가 클릭마다 reasoning을 생성하느라 느린 걸 줄이려고, frozen backbone 위에 fast policy를 얹고 slow teacher의 hidden state를 distill했어. 어려운 step만 slow 모델로 넘기는 구조라 실시간 게임 데모에서도 기존 agent보다 훨씬 빨라."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?",
+              "href": "https://huggingface.co/papers/2612.45939"
+            },
+            {
+              "text": ": looped Transformer가 CoT를 줄인다는 효과는 parameter reuse 덕이 아니라 compute scaling 덕이라는 결과야. 토큰당 연산량을 맞추면 untied 모델이 정확도도 더 높고 답도 더 짧았어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "WoRV-0",
+              "href": "https://huggingface.co/papers/2612.47164"
+            },
+            {
+              "text": ": 시뮬레이션 데모 26K개로만 학습한 9B VLM이 RoboMME에서 93.1%를 찍었어. PEAR 대비 robot 학습 GPU-hour가 약 1/82 수준이야."
             }
           ],
           "children": []
