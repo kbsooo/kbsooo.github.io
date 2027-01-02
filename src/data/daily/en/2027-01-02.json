@@ -472,12 +472,12 @@
       ]
     },
     {
-      "mark": "75e77135d53f8dd6",
+      "mark": "22c865d263ef7bd8",
       "model": "claude-opus-5-5",
       "texts": [
         [
           {
-            "text": "Newsletter"
+            "text": "Newsletters"
           }
         ],
         [
@@ -487,28 +487,91 @@
         ],
         [
           {
-            "text": "A Curated post by Richard Ngo. People tend to hold on to goals while avoiding evidence that those goals won't work out, and the post hypothesises that this is because mental representations acquire a self-preservation instinct. It is described as early work ultimately intended for use in agent foundations research."
+            "text": "A Curated post by Richard Ngo. People tend to hold on to goals while avoiding evidence that those goals won't work out, and the post hypothesises that this is best seen as mental representations acquiring a self-preservation instinct. It is described as early work ultimately meant to feed into agent foundations research."
           }
         ],
         [
           {
-            "text": "When protecting a belief, people redirect their attention rather than rebut the evidence (changing the subject, getting angry, making excuses, later forgetting). This produces a non-Bayesian state in which updating depends on attention, and as counterexamples pile up, a worldview can collapse all at once, like a dam bursting."
+            "text": "When protecting a belief, people divert attention rather than rebut the evidence (changing the subject, getting angry, making excuses, later forgetting). This produces a non-Bayesian state in which updating depends on attention, and as counterexamples pile up, a worldview can collapse all at once, like a dam bursting."
           }
         ],
         [
           {
-            "text": "Identities are also protected through actions. A person protecting an identity as \"a good person\" avoids information that their donations are actually harmful, whereas someone who genuinely wishes for the other person's wellbeing welcomes such information. The difference is that a belief protects itself, while a goal protects the outcome it points to."
+            "text": "Identities are protected through actions too. Someone trying to protect an identity as \"a good person\" avoids information that their donations are actually harmful, whereas someone who genuinely wants the other person to be well welcomes such information. The difference is that a belief protects itself, while a goal protects the outcome it points to."
           }
         ],
         [
           {
-            "text": "The post treats rationality as a coordination game among the representations in the mind. Each goal has an incentive to \"defect\" by blocking evidence to preserve its influence, and the more adversarial the representations are towards one another, the less rational the agent becomes. As a remedy, it recommends building self-trust and integrating emotions (emotional release rituals, bodywork and the like)."
+            "text": "The post frames rationality as a coordination game among the representations in the mind. Each goal has an incentive to \"defect\" by blocking evidence to preserve its influence, and the more adversarial the representations are towards one another, the less rational the agent becomes. As remedies, it recommends building self-trust and integrating emotions (through emotional-release rituals, bodywork and the like)."
           }
         ],
         [
           {
             "text": "Original post",
             "href": "https://www.lesswrong.com/posts/hbxJHj3sAPT9LjLzJ/protecting-beliefs-vs-pursuing-goals"
+          }
+        ],
+        [
+          {
+            "text": "Hugging Face: Daily papers of 1 Jan 2027"
+          }
+        ],
+        [
+          {
+            "text": "MetaEnv",
+            "href": "https://huggingface.co/papers/2612.39189"
+          },
+          {
+            "text": ": Proposes 'Agentic World Optimization', which adapts human-centred environments to agents instead of fitting agents to the world. It draws on adaptation experience gained in other environments to build environment-specific adapters, and reportedly achieved SOTA on several benchmarks."
+          }
+        ],
+        [
+          {
+            "text": "webProgramBench",
+            "href": "https://huggingface.co/papers/2612.44359"
+          },
+          {
+            "text": ": A benchmark that tests whether a live, in-service app can be rebuilt from scratch purely by exploring it as a black box, without its source code. Across 40 apps it verifies interface, service and persistence together, so mocks that only imitate the frontend fail; even frontier models fell short of near-complete reimplementation."
+          }
+        ],
+        [
+          {
+            "text": "ABForge",
+            "href": "https://huggingface.co/papers/2612.49973"
+          },
+          {
+            "text": ": A post-training framework that has LLMs design ablation experiments themselves. It recovers ablation specifications from papers, generates reasoning traces with a generator–auditor loop, then trains Qwen-3-8B with SFT+GRPO. The experiment-design score rose from 51.8 to 67.8, and removing the audit loop reportedly costs 10.3 points."
+          }
+        ],
+        [
+          {
+            "text": "DreamOne",
+            "href": "https://huggingface.co/papers/2612.51192"
+          },
+          {
+            "text": ": A method in which a world-action model imagines videos of successful futures, then selects among them itself for use in test-time finetuning. It reportedly improved generalisation to unseen robot tasks (Franka) without additional action demos."
+          }
+        ],
+        [
+          {
+            "text": "Security/interpretability",
+            "bold": true
+          },
+          {
+            "text": ": "
+          },
+          {
+            "text": "ARM-FAT",
+            "href": "https://huggingface.co/papers/2612.51060"
+          },
+          {
+            "text": " defends against adversarial attacks in federated learning by adding an adaptive coefficient, tuned by cosine similarity, to AVmixup-based adversarial training. However, the experiments are at the MNIST-to-CIFAR-100 level, so it is a long way from LLM security."
+          }
+        ],
+        [
+          {
+            "text": "Full list",
+            "href": "https://huggingface.co/papers"
           }
         ]
       ]

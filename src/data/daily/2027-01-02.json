@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
   "title": "2027.01.02 AI 모닝 브리핑",
-  "edited": "2027-01-01T23:12:00.000Z",
+  "edited": "2027-01-02T02:01:00.000Z",
   "blocks": [
     {
       "type": "heading",
@@ -661,6 +661,97 @@
             {
               "text": "원문",
               "href": "https://www.lesswrong.com/posts/hbxJHj3sAPT9LjLzJ/protecting-beliefs-vs-pursuing-goals"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": [
+        {
+          "text": "Hugging Face: Daily papers of 1 Jan 2027"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        {
+          "text": [
+            {
+              "text": "MetaEnv",
+              "href": "https://huggingface.co/papers/2612.39189"
+            },
+            {
+              "text": ": agent를 세상에 맞추는 대신, 사람 중심 환경을 agent에 맞게 고치자는 'Agentic World Optimization'을 제안해. 다른 환경에서 얻은 적응 경험을 가져와 환경별 adapter를 만들고, 여러 벤치마크에서 SOTA를 찍었대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "webProgramBench",
+              "href": "https://huggingface.co/papers/2612.44359"
+            },
+            {
+              "text": ": 소스 코드 없이 실제 서비스 중인 앱을 black-box로 탐색만 해서 처음부터 다시 만들 수 있는지 보는 벤치마크야. 40개 앱에서 interface·service·persistence를 함께 검증해서 frontend만 흉내 낸 mock은 통과 못 하는데, frontier 모델도 거의 완전한 재구현에는 못 미쳤어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "ABForge",
+              "href": "https://huggingface.co/papers/2612.49973"
+            },
+            {
+              "text": ": LLM이 ablation 실험을 직접 설계하게 하는 post-training 프레임워크야. 논문에서 ablation 명세를 복원하고 generator–auditor 루프로 reasoning trace를 만든 뒤 SFT+GRPO로 Qwen-3-8B를 학습했어. 실험 설계 점수가 51.8 → 67.8로 올랐고, audit 루프를 빼면 10.3점 떨어진대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "DreamOne",
+              "href": "https://huggingface.co/papers/2612.51192"
+            },
+            {
+              "text": ": world-action model이 성공하는 미래 영상을 상상해 보고 스스로 골라 test-time finetuning에 쓰는 방식이야. 추가 action demo 없이도 처음 보는 로봇 작업(Franka) 일반화가 좋아졌대."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "보안/해석가능성",
+              "bold": true
+            },
+            {
+              "text": ": "
+            },
+            {
+              "text": "ARM-FAT",
+              "href": "https://huggingface.co/papers/2612.51060"
+            },
+            {
+              "text": "는 federated learning에서 adversarial attack을 막으려고 AVmixup 기반 adversarial training에 cosine similarity로 조절하는 adaptive 계수를 붙였어. 다만 MNIST~CIFAR-100 수준 실험이라 LLM 보안과는 거리가 있어."
+            }
+          ],
+          "children": []
+        },
+        {
+          "text": [
+            {
+              "text": "원문 목록",
+              "href": "https://huggingface.co/papers"
             }
           ],
           "children": []
