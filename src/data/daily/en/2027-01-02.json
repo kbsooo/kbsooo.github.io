@@ -470,6 +470,48 @@
           }
         ]
       ]
+    },
+    {
+      "mark": "75e77135d53f8dd6",
+      "model": "claude-opus-5-5",
+      "texts": [
+        [
+          {
+            "text": "Newsletter"
+          }
+        ],
+        [
+          {
+            "text": "LessWrong: Protecting Beliefs vs Pursuing Goals"
+          }
+        ],
+        [
+          {
+            "text": "A Curated post by Richard Ngo. People tend to hold on to goals while avoiding evidence that those goals won't work out, and the post hypothesises that this is because mental representations acquire a self-preservation instinct. It is described as early work ultimately intended for use in agent foundations research."
+          }
+        ],
+        [
+          {
+            "text": "When protecting a belief, people redirect their attention rather than rebut the evidence (changing the subject, getting angry, making excuses, later forgetting). This produces a non-Bayesian state in which updating depends on attention, and as counterexamples pile up, a worldview can collapse all at once, like a dam bursting."
+          }
+        ],
+        [
+          {
+            "text": "Identities are also protected through actions. A person protecting an identity as \"a good person\" avoids information that their donations are actually harmful, whereas someone who genuinely wishes for the other person's wellbeing welcomes such information. The difference is that a belief protects itself, while a goal protects the outcome it points to."
+          }
+        ],
+        [
+          {
+            "text": "The post treats rationality as a coordination game among the representations in the mind. Each goal has an incentive to \"defect\" by blocking evidence to preserve its influence, and the more adversarial the representations are towards one another, the less rational the agent becomes. As a remedy, it recommends building self-trust and integrating emotions (emotional release rituals, bodywork and the like)."
+          }
+        ],
+        [
+          {
+            "text": "Original post",
+            "href": "https://www.lesswrong.com/posts/hbxJHj3sAPT9LjLzJ/protecting-beliefs-vs-pursuing-goals"
+          }
+        ]
+      ]
     }
   ]
 }
